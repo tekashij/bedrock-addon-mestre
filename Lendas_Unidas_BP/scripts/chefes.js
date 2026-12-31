@@ -65,7 +65,11 @@ const circulo = (dim, el, c, r, n = 10) => { for (let i = 0; i < n; i++) fx(dim,
 function alvosDe(u, centro, raio) {
   const dim = u.dimension;
   if (u.typeId === "minecraft:player")
-    return dim.getEntities({ location: centro, maxDistance: raio }).filter((e) => e.id !== u.id && e.typeId !== "minecraft:player" && e.getComponent("minecraft:health") && !e.getComponent("minecraft:is_tamed"));
+    return dim.getEntities({ location: centro, maxDistance: raio }).filter((e) => {
+      if (e.id === u.id || e.typeId === "minecraft:player" || e.typeId === "minecraft:villager" || e.typeId === "minecraft:wandering_trader") return false;
+      if (e.matches({ families: ["animal"] })) return false;
+      return e.getComponent("minecraft:health") && !e.getComponent("minecraft:is_tamed");
+    });
   return dim.getPlayers({ location: centro, maxDistance: raio }).filter((p) => p.getGameMode() !== GameMode.Creative && p.getGameMode() !== "Spectator");
 }
 function ferir(u, e, dano) {
@@ -93,7 +97,7 @@ function golpe(u, el, pos, raio, dano, depoisDe) {
 }
 // aviso no chão por "ticks" antes do impacto, para dar chance de desviar
 function marca(u, el, pos, raio, ticks, fim) {
-  for (let t = 0; t < ticks; t += 4) depois(t, () => vivo(u) && circulo(u.dimension, el, pos, raio * (0.4 + 0.6 * (t / ticks)), 12));
+  for (let t = 0; t < ticks; t += 6) depois(t, () => vivo(u) && circulo(u.dimension, el, pos, raio * (0.4 + 0.6 * (t / ticks)), 8));
   depois(ticks, () => vivo(u) && fim());
 }
 // desloca o chefe em arco, um passo por tick
@@ -412,12 +416,12 @@ const PODERES = {
     });
   } },
   tempestade: { dur: 70, usar(u, el, a, f) {
-    for (let t = 10; t <= (f > 1 ? 62 : 60); t += f > 1 ? 3 : 4) depois(t, () => {
+    for (let t = 10; t <= (f > 1 ? 62 : 60); t += 6) depois(t, () => {
       if (!vivo(u) || !vivo(a)) return;
       const d = plano(u.location, a.location);
       if (d.d > 1.5) tentar("tempestade", () => u.tryTeleport({ x: u.location.x + d.x * 0.9, y: u.location.y, z: u.location.z + d.z * 0.9 }));
-      for (let i = 0; i < (f > 1 ? 7 : 5); i++) fx(u.dimension, el, "trail", roda(u.location, t * 0.5 + i * 1.256, 4.5, 0.5 + (i % 3) * 0.7));
-      circulo(u.dimension, el, u.location, 4.5, 14);
+      for (let i = 0; i < 3; i++) fx(u.dimension, el, "trail", roda(u.location, t * 0.5 + i * 2.094, 4.5, 0.5 + (i % 3) * 0.7));
+      circulo(u.dimension, el, u.location, 4.5, 10);
       golpe(u, el, { ...u.location }, 4.7, 7 + f * 3, (x) => {
         const afastar = plano(u.location, x.location);
         empurra(x, afastar.x, afastar.z, f > 1 ? 0.62 : 0.38);
@@ -427,7 +431,7 @@ const PODERES = {
   } },
   julgamento_escarlate: { anim: "julgamento", dur: 40, usar(u, el, a, f) {
     const o = { ...u.location }, d = plano(o, a.location);
-    for (let t = 0; t < 20; t += 3) depois(t, () => vivo(u) && rastro(u.dimension, el, alto(o, 1), alto({ x: o.x + d.x * 18, y: o.y, z: o.z + d.z * 18 }, 1), 20));
+    for (let t = 0; t < 20; t += 5) depois(t, () => vivo(u) && rastro(u.dimension, el, alto(o, 1), alto({ x: o.x + d.x * 18, y: o.y, z: o.z + d.z * 18 }, 1), 12));
     depois(22, () => {
       if (!vivo(u)) return;
       const feitos = new Set();
@@ -496,8 +500,11 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage })
   else if (CHEFES[u.typeId] && jogador(e) && provocado.has(u.id)) provocado.set(u.id, system.currentTick);
 }));
 system.runInterval(() => {
-  for (const nome of ["overworld", "nether", "the_end"]) tentar("chefes", () => {
-    for (const u of world.getDimension(nome).getEntities({ families: ["lu_chefe"] })) {
+  const vistos = new Set();
+  for (const p of world.getAllPlayers()) tentar("chefes", () => {
+    for (const u of p.dimension.getEntities({ families: ["lu_chefe"], location: p.location, maxDistance: 40 })) {
+      if (vistos.has(u.id)) continue;
+      vistos.add(u.id);
       const c = CHEFES[u.typeId];
       if (!c || !vivo(u)) continue;
       if (system.currentTick - (provocado.get(u.id) ?? -CALMA) >= CALMA) {
@@ -686,3 +693,21 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
   for (const [id, min, max, chance] of DROPS[e.typeId] ?? []) if (Math.random() < chance) solta(id, min + Math.floor(Math.random() * (max - min + 1)));
   if (Math.random() < (PECA[e.typeId] ?? 0)) solta(`lu:${sorteia(COMUNS)}_${sorteia(PECAS)}`);
 }));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  for (const [bossId, contribuicoes] of danoPorJogador) {
+    contribuicoes.delete(playerId);
+    if (!contribuicoes.size) danoPorJogador.delete(bossId);
+  }
+  for (const key of espera.keys()) if (key.startsWith(`${playerId}|`)) espera.delete(key);
+});
+world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => {
+  const invocados = convocados.get(removedEntityId);
+  if (invocados) for (const invocado of invocados) if (invocado.isValid) tentar("limpeza após remoção", () => invocado.remove());
+  convocados.delete(removedEntityId);
+  relogio.delete(removedEntityId);
+  provocado.delete(removedEntityId);
+  danoPorJogador.delete(removedEntityId);
+  maleniaAtingida.delete(removedEntityId);
+  musicaEm.delete(removedEntityId);
+  ultimoSomDano.delete(removedEntityId);
+});

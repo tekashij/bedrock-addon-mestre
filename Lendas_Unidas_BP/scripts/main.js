@@ -45,6 +45,8 @@ function som(dim, id, pos, volume = 1, pitch = 1) {
 function ehAlvo(e, dono) {
   if (!e.isValid || e.id === dono.id || FORA.includes(e.typeId)) return false;
   if (e.typeId === "minecraft:player" && /creative|spectator/i.test(String(e.getGameMode?.() ?? ""))) return false;
+  if (e.typeId === "minecraft:villager" || e.typeId === "minecraft:wandering_trader") return false;
+  if (e.matches({ families: ["animal"] })) return false;
   if (!e.getComponent("minecraft:health")) return false;
   return !e.getComponent("minecraft:is_tamed");
 }
@@ -638,7 +640,7 @@ world.afterEvents.entitySpawn.subscribe(({ entity }) => {
     let n = 0;
     const id = system.runInterval(() => {
       if (!entity.isValid || n++ > 40) return system.clearRun(id);
-      fx(entity.dimension, "luz", "trail", entity.location);
+      if (n % 2 === 0) fx(entity.dimension, "luz", "trail", entity.location);
     }, 1);
   }));
 });
@@ -660,7 +662,7 @@ world.afterEvents.projectileHitBlock.subscribe((ev) => tentar("flecha", () => es
 
 // nome e efeito da arma ao pegá-la; depois a recarga de quem tem habilidade
 const naMao = new Map();
-system.runInterval(() => {
+function atualizaBarra() {
   for (const p of world.getAllPlayers()) {
     tentar("barra", () => {
       const id = mao(p)?.typeId, a = ARMAS[id];
@@ -684,10 +686,10 @@ system.runInterval(() => {
       p.onScreenDisplay.setActionBar(texto);
     });
   }
-}, 5);
+}
 
 // bônus de conjunto e passivas
-system.runInterval(() => {
+function atualizaPassivas() {
   for (const p of world.getAllPlayers()) {
     tentar("passivas", () => {
       const eq = p.getComponent("minecraft:equippable");
@@ -716,7 +718,7 @@ system.runInterval(() => {
       }
     });
   }
-}, 20);
+}
 
 
 // ================= 6.1: efeitos limpos, arremesso que volta e armas supremas =================
@@ -1162,7 +1164,7 @@ for (const [id, arma] of Object.entries(ARMAS_MOD)) {
 }
 // agachar com uma arma suprema troca o poder e mostra o nome
 const agachado = new Set();
-system.runInterval(() => {
+function atualizaAgachado() {
   for (const p of world.getAllPlayers()) tentar("troca de poder", () => {
     if (!p.isSneaking) return agachado.delete(p.id);
     if (agachado.has(p.id)) return;
@@ -1174,17 +1176,57 @@ system.runInterval(() => {
     p.onScreenDisplay.setTitle(" ", { subtitle: `§6${a.habs[n][0]}`, fadeInDuration: 0, stayDuration: 25, fadeOutDuration: 8 });
     som(p.dimension, `lu.${a.el}.hit`, p.location, 0.5, 1.4 + n * 0.2);
   });
-}, 2);
+}
 // se o jogador saiu com a arma no ar, a mão volta a aparecer
 world.afterEvents.playerSpawn.subscribe(({ player }) => { emVoo.delete(player.id); system.runTimeout(() => player.isValid && mostrarMao(player, false), 20); });
 
 // aura mágica das espadas na mão
 const AURA_ESPADAS = new Set(["lu:ashbringer", "lu:ashbringer_c", "lu:ashbringer_gsr", "lu:ashbringer_shat", "lu:warswordsupgrade", "lu:holy_sword", "lu:evocation_twinblade", "lu:draconic_splitter", "lu:excalibur", "lu:excalibur_hazen_style", "lu:flame_reaver", "lu:malice", "lu:meowmere", "lu:muramasa", "lu:nights_edge", "lu:o_fortuna", "lu:obsidian_claymore", "lu:provocation", "lu:spectrum", "lu:true_nights_edge", "lu:volcano"]);
-system.runInterval(() => {
+function atualizaAuras() {
   for (const p of world.getAllPlayers()) tentar("aura", () => {
     const id = mao(p)?.typeId, a = ARMAS[id];
     if (!a || !AURA_ESPADAS.has(id)) return;
     const v = p.getViewDirection(), t = system.currentTick / 8;
     fx(p.dimension, a.el, "trail", { x: p.location.x + v.x * 0.6 + Math.cos(t) * 0.5, y: p.location.y + 1 + Math.sin(t * 0.7) * 0.4, z: p.location.z + v.z * 0.6 + Math.sin(t) * 0.5 });
   });
-}, 6);
+}
+
+function salvarEstadoJogador(player) {
+  tentar("salvar estado do jogador", () => {
+    const prefixo = `${player.id}|`, agora = Date.now(), cooldowns = {}, habilidades = {};
+    for (const [key, fim] of recargas) if (key.startsWith(prefixo)) cooldowns[key.slice(prefixo.length)] = agora + Math.max(0, fim - system.currentTick) * 50;
+    for (const [key, valor] of escolhas) if (key.startsWith(prefixo)) habilidades[key.slice(prefixo.length)] = valor;
+    player.setDynamicProperty("lu:cooldowns", JSON.stringify(cooldowns));
+    player.setDynamicProperty("lu:abilities", JSON.stringify(habilidades));
+  });
+}
+function restaurarEstadoJogador(player) {
+  tentar("restaurar estado do jogador", () => {
+    const prefixo = `${player.id}|`, agora = Date.now();
+    const cooldowns = JSON.parse(player.getDynamicProperty("lu:cooldowns") ?? "{}");
+    const habilidades = JSON.parse(player.getDynamicProperty("lu:abilities") ?? "{}");
+    for (const [key, fim] of Object.entries(cooldowns)) {
+      const faltam = Math.ceil((Number(fim) - agora) / 50);
+      if (faltam > 0) recargas.set(prefixo + key, system.currentTick + faltam);
+    }
+    for (const [key, valor] of Object.entries(habilidades)) if (Number.isInteger(valor)) escolhas.set(prefixo + key, valor);
+  });
+}
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  for (const mapa of [recargas, contadores, escolhas, ultimoGolpe, combo, naMao, sequencia]) {
+    for (const key of mapa.keys()) if (key === playerId || key.startsWith(`${playerId}|`)) mapa.delete(key);
+  }
+  agachado.delete(playerId);
+  emVoo.delete(playerId);
+});
+world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => flechas.delete(removedEntityId));
+world.afterEvents.playerSpawn.subscribe(({ player }) => restaurarEstadoJogador(player));
+system.runInterval(() => {
+  if (system.currentTick % 5 === 0) atualizaBarra();
+  if (system.currentTick % 20 === 0) {
+    atualizaPassivas();
+    for (const player of world.getAllPlayers()) salvarEstadoJogador(player);
+  }
+  if (system.currentTick % 2 === 0) atualizaAgachado();
+  if (system.currentTick % 6 === 0) atualizaAuras();
+}, 1);
