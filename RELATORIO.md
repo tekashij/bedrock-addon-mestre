@@ -1,9 +1,10 @@
-# Relatório — Lendas Unidas 7.11.1
+# Relatório — Lendas Unidas 7.11.2
 
 ## Bugs corrigidos
 
 - Os cinco selos invocam o chefe correspondente, com som/efeito e recarga; cada um tem receita temática difícil.
 - Corrigida a IA: os alvos de perseguição só incluem outros chefes e jogadores marcados após atacar um chefe. Os comportamentos de ataque/movimento agora têm um alvo válido, sem selecionar mobs comuns.
+- As 63 armas têm `minecraft:max_stack_size: 1`; pilhas de 64 indicam que o Behavior Pack não foi carregado.
 - Corrigidos os IDs Bedrock `minecraft:magma` e `minecraft:slime`; a receita da Provocation mantém `minecraft:chain`.
 - Mjölnir, Leviatã e chakrams ignoram água/grama no retorno do arremesso. Chefes escolhem alvo próximo ou o jogador que mais contribuiu com dano.
 - Garras Rubra e Sombria têm efeitos próprios; adicionados seus sons de cast/hit. Animações mantêm as pontas para baixo e abaixam o encaixe nas duas perspectivas.
@@ -96,7 +97,7 @@ O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acim
 - Lore revisada em 63 armas e 188 peças de armadura; 15 materiais/selos receberam descrições. Nomes seguem a cor de raridade, e `pt_BR.lang`/`en_US.lang` têm chaves para os itens e mensagens.
 - Guia interativo com capítulos de armaduras, armas, chefes, selos e receitas; entregue na primeira entrada e craftável com papel/livro.
 - Grupos criativos: armas, armas divinas, comuns, fortes, Apocalipse, chefe, ADM, prismáticas e materiais/selos.
-- Versão 7.11.1 nos dois manifests. 258 ícones da atlas estão em 32×32 e nove em 16×16; `chefe_evocador.png` foi reduzido de 1024×8192 para 512×4096. Cinco texturas sem referência foram removidas.
+- Versão 7.11.2 nos dois manifests. O `.mcaddon` contém os dois `.mcpack` com `manifest.json` na raiz. As texturas de armas, armaduras, itens e chefes foram restauradas às imagens originais para preservar a renderização; apenas o ícone novo do guia foi mantido.
 
 ## Arquivos alterados e validação pendente
 
