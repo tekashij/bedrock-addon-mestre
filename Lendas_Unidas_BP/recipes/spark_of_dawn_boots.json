@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:spark_of_dawn_boots"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "X X",
+   "AMA"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:gold_ingot"
+   },
+   "A": {
+    "item": "minecraft:prismarine_shard"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   },
+   {
+    "item": "minecraft:prismarine_shard"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:spark_of_dawn_boots",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ronin_helmet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "X X",
+   " M "
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:copper_ingot"
+   },
+   "A": {
+    "item": "minecraft:clay_ball"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:clay_ball"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:ronin_helmet",
+   "count": 1
+  }
+ }
+}

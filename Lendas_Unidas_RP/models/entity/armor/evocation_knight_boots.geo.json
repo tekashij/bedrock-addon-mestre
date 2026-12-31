@@ -1,0 +1,143 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.evocation_knight_boots",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "leftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "rightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftBoot",
+     "parent": "leftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        -0.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        0,
+        106
+       ]
+      },
+      {
+       "origin": [
+        0.5,
+        2,
+        -3
+       ],
+       "size": [
+        3,
+        4,
+        1
+       ],
+       "pivot": [
+        2,
+        4,
+        -2.5
+       ],
+       "rotation": [
+        12.5,
+        0,
+        0
+       ],
+       "uv": [
+        88,
+        75
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorRightBoot",
+     "parent": "rightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        -0.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        100,
+        107
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        2,
+        -3
+       ],
+       "size": [
+        3,
+        4,
+        1
+       ],
+       "pivot": [
+        -2,
+        4,
+        -2.5
+       ],
+       "rotation": [
+        12.5,
+        0,
+        0
+       ],
+       "uv": [
+        68,
+        90
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

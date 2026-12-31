@@ -1,0 +1,242 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.fire_knight_leggings",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "leftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "rightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftLeg",
+     "parent": "leftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "left_leg",
+     "parent": "armorLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.5,
+        7.5,
+        -2.5
+       ],
+       "size": [
+        2,
+        4,
+        5
+       ],
+       "inflate": 0.21,
+       "pivot": [
+        2,
+        12,
+        -1
+       ],
+       "rotation": [
+        0,
+        0,
+        -15
+       ],
+       "uv": [
+        53,
+        71
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        3.30644,
+        4.60427,
+        -2.5
+       ],
+       "size": [
+        2,
+        2,
+        5
+       ],
+       "inflate": 0.21,
+       "pivot": [
+        2.80644,
+        7.10427,
+        -1
+       ],
+       "rotation": [
+        0,
+        0,
+        -15
+       ],
+       "uv": [
+        53,
+        82
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -0.5,
+        3.5,
+        -2.5251
+       ],
+       "size": [
+        5,
+        8,
+        5
+       ],
+       "inflate": 0.1,
+       "pivot": [
+        1,
+        11,
+        -0.25
+       ],
+       "rotation": [
+        0,
+        0,
+        -5
+       ],
+       "uv": [
+        45,
+        58
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "armorRightLeg",
+     "parent": "rightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "right_leg",
+     "parent": "armorRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        7.5,
+        -2.5
+       ],
+       "size": [
+        2,
+        4,
+        5
+       ],
+       "inflate": 0.21,
+       "pivot": [
+        -2,
+        12,
+        -1
+       ],
+       "rotation": [
+        0,
+        0,
+        15
+       ],
+       "uv": [
+        53,
+        71
+       ]
+      },
+      {
+       "origin": [
+        -5.30644,
+        4.60427,
+        -2.5
+       ],
+       "size": [
+        2,
+        2,
+        5
+       ],
+       "inflate": 0.21,
+       "pivot": [
+        -2.80644,
+        7.10427,
+        -1
+       ],
+       "rotation": [
+        0,
+        0,
+        15
+       ],
+       "uv": [
+        53,
+        82
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        3.5,
+        -2.5251
+       ],
+       "size": [
+        5,
+        8,
+        5
+       ],
+       "inflate": 0.1,
+       "pivot": [
+        -1,
+        11,
+        -0.25
+       ],
+       "rotation": [
+        0,
+        0,
+        5
+       ],
+       "uv": [
+        45,
+        58
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

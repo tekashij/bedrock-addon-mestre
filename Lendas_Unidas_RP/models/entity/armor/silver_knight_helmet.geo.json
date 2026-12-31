@@ -1,0 +1,240 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.silver_knight_helmet",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorHead",
+     "parent": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        22.5,
+        -4.5
+       ],
+       "size": [
+        9,
+        10,
+        9
+       ],
+       "inflate": 0.36,
+       "uv": [
+        0,
+        16
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        22.5,
+        -4.5
+       ],
+       "size": [
+        9,
+        10,
+        9
+       ],
+       "inflate": 0.6,
+       "uv": [
+        0,
+        35
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        32.65,
+        -4.5
+       ],
+       "size": [
+        9,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        54
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bone3",
+     "parent": "armorHead",
+     "pivot": [
+      0,
+      37,
+      0.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        36,
+        -3
+       ],
+       "size": [
+        2,
+        2,
+        6
+       ],
+       "inflate": 0.01,
+       "uv": [
+        0,
+        64
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        32,
+        -1
+       ],
+       "size": [
+        2,
+        2,
+        4
+       ],
+       "uv": [
+        10,
+        79
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        32.25,
+        -3
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "inflate": -0.01,
+       "pivot": [
+        0,
+        35.25,
+        -2
+       ],
+       "rotation": [
+        10,
+        0,
+        0
+       ],
+       "uv": [
+        0,
+        72
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        31.25,
+        3
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "inflate": -0.01,
+       "pivot": [
+        0,
+        34.25,
+        4
+       ],
+       "rotation": [
+        -10,
+        0,
+        0
+       ],
+       "uv": [
+        0,
+        72
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        36,
+        3
+       ],
+       "size": [
+        2,
+        2,
+        5
+       ],
+       "pivot": [
+        0,
+        38,
+        3
+       ],
+       "rotation": [
+        -37.5,
+        0,
+        0
+       ],
+       "uv": [
+        8,
+        72
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        36,
+        -7
+       ],
+       "size": [
+        2,
+        2,
+        4
+       ],
+       "pivot": [
+        0,
+        38,
+        -3
+       ],
+       "rotation": [
+        25,
+        0,
+        0
+       ],
+       "uv": [
+        10,
+        64
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

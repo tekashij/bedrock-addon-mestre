@@ -1,0 +1,151 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.lu.ender_sickle.first": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      90,
+      60,
+      -40
+     ],
+     "position": [
+      4,
+      10,
+      4
+     ],
+     "scale": 1.5
+    },
+    "lu_x": {
+     "rotation": [
+      26.28,
+      0,
+      0
+     ],
+     "position": [
+      -2.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      -3.61,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      -7.15
+     ]
+    }
+   }
+  },
+  "animation.lu.ender_sickle.third": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      80,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      13.55,
+      -3.26
+     ]
+    },
+    "lu_x": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      0.0,
+      -0.99,
+      1.58
+     ],
+     "scale": [
+      0.669,
+      0.669,
+      0.669
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.ender_sickle.first_off": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      90,
+      -60,
+      40
+     ],
+     "position": [
+      -4,
+      10,
+      4
+     ],
+     "scale": 1.5
+    },
+    "lu_x": {
+     "rotation": [
+      26.28,
+      0,
+      0
+     ],
+     "position": [
+      2.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      -3.61,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      -7.15
+     ]
+    }
+   }
+  }
+ }
+}

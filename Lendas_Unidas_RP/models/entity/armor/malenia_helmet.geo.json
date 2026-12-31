@@ -1,0 +1,469 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.malenia_helmet",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorHead",
+     "parent": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        23.5,
+        -4.5
+       ],
+       "size": [
+        9,
+        9,
+        9
+       ],
+       "inflate": 0.36,
+       "uv": [
+        0,
+        16
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        23.5,
+        -4.5
+       ],
+       "size": [
+        9,
+        9,
+        9
+       ],
+       "inflate": 0.6,
+       "uv": [
+        0,
+        34
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        32.65,
+        -4.5
+       ],
+       "size": [
+        9,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        52
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wings",
+     "parent": "armorHead",
+     "pivot": [
+      0,
+      24.5,
+      3.75
+     ],
+     "rotation": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "leftWing",
+     "parent": "wings",
+     "pivot": [
+      4.75,
+      30.5,
+      -0.25
+     ],
+     "rotation": [
+      0,
+      25,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4.75,
+        24.5,
+        -0.25
+       ],
+       "size": [
+        0,
+        16,
+        16
+       ],
+       "uv": [
+        36,
+        48
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "rightWing",
+     "parent": "wings",
+     "pivot": [
+      -4.75,
+      30.5,
+      -0.25
+     ],
+     "rotation": [
+      0,
+      -25,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.75,
+        24.5,
+        -0.25
+       ],
+       "size": [
+        0,
+        16,
+        16
+       ],
+       "uv": [
+        36,
+        48
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorBraid",
+     "parent": "armorHead",
+     "pivot": [
+      0,
+      27,
+      4
+     ]
+    },
+    {
+     "name": "braid_1",
+     "parent": "armorBraid",
+     "pivot": [
+      0,
+      27,
+      4
+     ],
+     "rotation": [
+      2.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        23,
+        4
+       ],
+       "size": [
+        11,
+        4,
+        0
+       ],
+       "uv": [
+        0,
+        62
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_2",
+     "parent": "braid_1",
+     "pivot": [
+      0,
+      23,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        18,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        66
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_3",
+     "parent": "braid_2",
+     "pivot": [
+      0,
+      18,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        13,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        71
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_4",
+     "parent": "armorBraid",
+     "pivot": [
+      0,
+      26.75,
+      4
+     ],
+     "rotation": [
+      7.48107,
+      -0.43523,
+      4.98107
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        22.75,
+        4
+       ],
+       "size": [
+        11,
+        4,
+        0
+       ],
+       "uv": [
+        0,
+        62
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_5",
+     "parent": "braid_4",
+     "pivot": [
+      0,
+      22.75,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        17.75,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        66
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_6",
+     "parent": "braid_5",
+     "pivot": [
+      0,
+      17.75,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        12.75,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        71
+       ]
+      }
+     ]
+    },
+    {
+     "name": "braid_7",
+     "parent": "armorBraid",
+     "pivot": [
+      0,
+      27,
+      4
+     ],
+     "rotation": [
+      9.98107,
+      0.43523,
+      -4.98107
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        23,
+        4
+       ],
+       "size": [
+        11,
+        4,
+        0
+       ],
+       "uv": [
+        0,
+        62
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "braid_8",
+     "parent": "braid_7",
+     "pivot": [
+      0,
+      23,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        18,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        66
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "braid_9",
+     "parent": "braid_8",
+     "pivot": [
+      0,
+      18,
+      4
+     ],
+     "rotation": [
+      7.5,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        13,
+        4
+       ],
+       "size": [
+        11,
+        5,
+        0
+       ],
+       "uv": [
+        0,
+        71
+       ],
+       "mirror": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

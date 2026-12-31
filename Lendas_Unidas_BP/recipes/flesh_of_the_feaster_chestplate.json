@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:flesh_of_the_feaster_chestplate"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "X X",
+   "XAX",
+   "XMX"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:copper_ingot"
+   },
+   "A": {
+    "item": "minecraft:string"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:string"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:flesh_of_the_feaster_chestplate",
+   "count": 1
+  }
+ }
+}

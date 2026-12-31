@@ -1,0 +1,287 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.lu.impacto.ashbringer": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "math.sin(v.impacto*180)*35",
+      0,
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.18"
+    }
+   }
+  },
+  "animation.lu.impacto.ashbringer_c": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      "v.impacto*360",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.12"
+    }
+   }
+  },
+  "animation.lu.impacto.ashbringer_gsr": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*180)*7",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.1"
+    }
+   }
+  },
+  "animation.lu.impacto.ashbringer_shat": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(v.impacto*540)*28"
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.15"
+    }
+   }
+  },
+  "animation.lu.impacto.blood_scythe": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "-math.sin(v.impacto*180)*45",
+      "math.sin(v.impacto*180)*60",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.impacto.bulwark": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*360)*5",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(v.impacto*180)*90",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.impacto.cloudsong": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "math.sin(v.impacto*180)*35",
+      0,
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.18"
+    }
+   }
+  },
+  "animation.lu.impacto.ender_sickle": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      "v.impacto*360",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.12"
+    }
+   }
+  },
+  "animation.lu.impacto.evocation_twinblade": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*180)*7",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.1"
+    }
+   }
+  },
+  "animation.lu.impacto.fire_chakram": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(v.impacto*540)*28"
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.15"
+    }
+   }
+  },
+  "animation.lu.impacto.holy_sword": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "-math.sin(v.impacto*180)*45",
+      "math.sin(v.impacto*180)*60",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.impacto.ice_hammer": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*360)*5",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(v.impacto*180)*90",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.impacto.leviata": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "math.sin(v.impacto*180)*35",
+      0,
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.18"
+    }
+   }
+  },
+  "animation.lu.impacto.libram": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      "v.impacto*360",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.12"
+    }
+   }
+  },
+  "animation.lu.impacto.lightning_bident": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*180)*7",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.1"
+    }
+   }
+  },
+  "animation.lu.impacto.machado_runico": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(v.impacto*540)*28"
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.15"
+    }
+   }
+  },
+  "animation.lu.impacto.mjolnir": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "math.sin(v.impacto*180)*35",
+      0,
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.18"
+    }
+   }
+  },
+  "animation.lu.impacto.nature_spear": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      "v.impacto*360",
+      0
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.12"
+    }
+   }
+  },
+  "animation.lu.impacto.thoridal": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(v.impacto*540)*28"
+     ],
+     "scale": "1+math.sin(v.impacto*180)*0.15"
+    }
+   }
+  },
+  "animation.lu.impacto.underlightangler": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "-math.sin(v.impacto*180)*45",
+      "math.sin(v.impacto*180)*60",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.impacto.warswordsupgrade": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(v.impacto*360)*5",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(v.impacto*180)*90",
+      0
+     ]
+    }
+   }
+  }
+ }
+}

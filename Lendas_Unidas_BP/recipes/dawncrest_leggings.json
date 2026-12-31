@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:dawncrest_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "XMX",
+   "X X"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:iron_ingot"
+   },
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:amethyst_shard"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:dawncrest_leggings",
+   "count": 1
+  }
+ }
+}

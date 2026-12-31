@@ -1,0 +1,804 @@
+{
+ "resource_pack_name": "lendas_unidas",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "lu_chess_board_knight_helmet": {
+   "textures": "textures/items/lu/chess_board_knight_helmet"
+  },
+  "lu_chess_board_knight_chestplate": {
+   "textures": "textures/items/lu/chess_board_knight_chestplate"
+  },
+  "lu_chess_board_knight_leggings": {
+   "textures": "textures/items/lu/chess_board_knight_leggings"
+  },
+  "lu_chess_board_knight_boots": {
+   "textures": "textures/items/lu/chess_board_knight_boots"
+  },
+  "lu_crucible_knight_helmet": {
+   "textures": "textures/items/lu/crucible_knight_helmet"
+  },
+  "lu_crucible_knight_chestplate": {
+   "textures": "textures/items/lu/crucible_knight_chestplate"
+  },
+  "lu_crucible_knight_leggings": {
+   "textures": "textures/items/lu/crucible_knight_leggings"
+  },
+  "lu_crucible_knight_boots": {
+   "textures": "textures/items/lu/crucible_knight_boots"
+  },
+  "lu_dark_cover_helmet": {
+   "textures": "textures/items/lu/dark_cover_helmet"
+  },
+  "lu_dark_cover_chestplate": {
+   "textures": "textures/items/lu/dark_cover_chestplate"
+  },
+  "lu_dark_cover_leggings": {
+   "textures": "textures/items/lu/dark_cover_leggings"
+  },
+  "lu_dark_cover_boots": {
+   "textures": "textures/items/lu/dark_cover_boots"
+  },
+  "lu_dark_lord_helmet": {
+   "textures": "textures/items/lu/dark_lord_helmet"
+  },
+  "lu_dark_lord_chestplate": {
+   "textures": "textures/items/lu/dark_lord_chestplate"
+  },
+  "lu_dark_lord_leggings": {
+   "textures": "textures/items/lu/dark_lord_leggings"
+  },
+  "lu_dark_lord_boots": {
+   "textures": "textures/items/lu/dark_lord_boots"
+  },
+  "lu_dawncrest_helmet": {
+   "textures": "textures/items/lu/dawncrest_helmet"
+  },
+  "lu_dawncrest_chestplate": {
+   "textures": "textures/items/lu/dawncrest_chestplate"
+  },
+  "lu_dawncrest_leggings": {
+   "textures": "textures/items/lu/dawncrest_leggings"
+  },
+  "lu_dawncrest_boots": {
+   "textures": "textures/items/lu/dawncrest_boots"
+  },
+  "lu_dead_gladiator_helmet": {
+   "textures": "textures/items/lu/dead_gladiator_helmet"
+  },
+  "lu_dead_gladiator_chestplate": {
+   "textures": "textures/items/lu/dead_gladiator_chestplate"
+  },
+  "lu_dead_gladiator_leggings": {
+   "textures": "textures/items/lu/dead_gladiator_leggings"
+  },
+  "lu_dead_gladiator_boots": {
+   "textures": "textures/items/lu/dead_gladiator_boots"
+  },
+  "lu_dragonslayer_helmet": {
+   "textures": "textures/items/lu/dragonslayer_helmet"
+  },
+  "lu_dragonslayer_chestplate": {
+   "textures": "textures/items/lu/dragonslayer_chestplate"
+  },
+  "lu_dragonslayer_leggings": {
+   "textures": "textures/items/lu/dragonslayer_leggings"
+  },
+  "lu_dragonslayer_boots": {
+   "textures": "textures/items/lu/dragonslayer_boots"
+  },
+  "lu_eclipse_soldier_helmet": {
+   "textures": "textures/items/lu/eclipse_soldier_helmet"
+  },
+  "lu_eclipse_soldier_chestplate": {
+   "textures": "textures/items/lu/eclipse_soldier_chestplate"
+  },
+  "lu_eclipse_soldier_leggings": {
+   "textures": "textures/items/lu/eclipse_soldier_leggings"
+  },
+  "lu_eclipse_soldier_boots": {
+   "textures": "textures/items/lu/eclipse_soldier_boots"
+  },
+  "lu_evening_ghost_helmet": {
+   "textures": "textures/items/lu/evening_ghost_helmet"
+  },
+  "lu_evening_ghost_chestplate": {
+   "textures": "textures/items/lu/evening_ghost_chestplate"
+  },
+  "lu_evening_ghost_leggings": {
+   "textures": "textures/items/lu/evening_ghost_leggings"
+  },
+  "lu_evening_ghost_boots": {
+   "textures": "textures/items/lu/evening_ghost_boots"
+  },
+  "lu_flesh_of_the_feaster_helmet": {
+   "textures": "textures/items/lu/flesh_of_the_feaster_helmet"
+  },
+  "lu_flesh_of_the_feaster_chestplate": {
+   "textures": "textures/items/lu/flesh_of_the_feaster_chestplate"
+  },
+  "lu_flesh_of_the_feaster_leggings": {
+   "textures": "textures/items/lu/flesh_of_the_feaster_leggings"
+  },
+  "lu_flesh_of_the_feaster_boots": {
+   "textures": "textures/items/lu/flesh_of_the_feaster_boots"
+  },
+  "lu_fog_guard_helmet": {
+   "textures": "textures/items/lu/fog_guard_helmet"
+  },
+  "lu_fog_guard_chestplate": {
+   "textures": "textures/items/lu/fog_guard_chestplate"
+  },
+  "lu_fog_guard_leggings": {
+   "textures": "textures/items/lu/fog_guard_leggings"
+  },
+  "lu_fog_guard_boots": {
+   "textures": "textures/items/lu/fog_guard_boots"
+  },
+  "lu_forgotten_trace_helmet": {
+   "textures": "textures/items/lu/forgotten_trace_helmet"
+  },
+  "lu_forgotten_trace_chestplate": {
+   "textures": "textures/items/lu/forgotten_trace_chestplate"
+  },
+  "lu_forgotten_trace_leggings": {
+   "textures": "textures/items/lu/forgotten_trace_leggings"
+  },
+  "lu_forgotten_trace_boots": {
+   "textures": "textures/items/lu/forgotten_trace_boots"
+  },
+  "lu_gilded_hunt_helmet": {
+   "textures": "textures/items/lu/gilded_hunt_helmet"
+  },
+  "lu_gilded_hunt_chestplate": {
+   "textures": "textures/items/lu/gilded_hunt_chestplate"
+  },
+  "lu_gilded_hunt_leggings": {
+   "textures": "textures/items/lu/gilded_hunt_leggings"
+  },
+  "lu_gilded_hunt_boots": {
+   "textures": "textures/items/lu/gilded_hunt_boots"
+  },
+  "lu_golden_execution_helmet": {
+   "textures": "textures/items/lu/golden_execution_helmet"
+  },
+  "lu_golden_execution_chestplate": {
+   "textures": "textures/items/lu/golden_execution_chestplate"
+  },
+  "lu_golden_execution_leggings": {
+   "textures": "textures/items/lu/golden_execution_leggings"
+  },
+  "lu_golden_execution_boots": {
+   "textures": "textures/items/lu/golden_execution_boots"
+  },
+  "lu_golden_horns_helmet": {
+   "textures": "textures/items/lu/golden_horns_helmet"
+  },
+  "lu_golden_horns_chestplate": {
+   "textures": "textures/items/lu/golden_horns_chestplate"
+  },
+  "lu_golden_horns_leggings": {
+   "textures": "textures/items/lu/golden_horns_leggings"
+  },
+  "lu_golden_horns_boots": {
+   "textures": "textures/items/lu/golden_horns_boots"
+  },
+  "lu_grave_sentinel_helmet": {
+   "textures": "textures/items/lu/grave_sentinel_helmet"
+  },
+  "lu_grave_sentinel_chestplate": {
+   "textures": "textures/items/lu/grave_sentinel_chestplate"
+  },
+  "lu_grave_sentinel_leggings": {
+   "textures": "textures/items/lu/grave_sentinel_leggings"
+  },
+  "lu_grave_sentinel_boots": {
+   "textures": "textures/items/lu/grave_sentinel_boots"
+  },
+  "lu_hero_helmet": {
+   "textures": "textures/items/lu/hero_helmet"
+  },
+  "lu_hero_chestplate": {
+   "textures": "textures/items/lu/hero_chestplate"
+  },
+  "lu_hero_leggings": {
+   "textures": "textures/items/lu/hero_leggings"
+  },
+  "lu_hero_boots": {
+   "textures": "textures/items/lu/hero_boots"
+  },
+  "lu_lady_maria_helmet": {
+   "textures": "textures/items/lu/lady_maria_helmet"
+  },
+  "lu_lady_maria_chestplate": {
+   "textures": "textures/items/lu/lady_maria_chestplate"
+  },
+  "lu_lady_maria_leggings": {
+   "textures": "textures/items/lu/lady_maria_leggings"
+  },
+  "lu_lady_maria_boots": {
+   "textures": "textures/items/lu/lady_maria_boots"
+  },
+  "lu_malenia_helmet": {
+   "textures": "textures/items/lu/malenia_helmet"
+  },
+  "lu_malenia_chestplate": {
+   "textures": "textures/items/lu/malenia_chestplate"
+  },
+  "lu_malenia_leggings": {
+   "textures": "textures/items/lu/malenia_leggings"
+  },
+  "lu_malenia_boots": {
+   "textures": "textures/items/lu/malenia_boots"
+  },
+  "lu_old_knight_helmet": {
+   "textures": "textures/items/lu/old_knight_helmet"
+  },
+  "lu_old_knight_chestplate": {
+   "textures": "textures/items/lu/old_knight_chestplate"
+  },
+  "lu_old_knight_leggings": {
+   "textures": "textures/items/lu/old_knight_leggings"
+  },
+  "lu_old_knight_boots": {
+   "textures": "textures/items/lu/old_knight_boots"
+  },
+  "lu_ornstein_helmet": {
+   "textures": "textures/items/lu/ornstein_helmet"
+  },
+  "lu_ornstein_chestplate": {
+   "textures": "textures/items/lu/ornstein_chestplate"
+  },
+  "lu_ornstein_leggings": {
+   "textures": "textures/items/lu/ornstein_leggings"
+  },
+  "lu_ornstein_boots": {
+   "textures": "textures/items/lu/ornstein_boots"
+  },
+  "lu_redeemer_helmet": {
+   "textures": "textures/items/lu/redeemer_helmet"
+  },
+  "lu_redeemer_chestplate": {
+   "textures": "textures/items/lu/redeemer_chestplate"
+  },
+  "lu_redeemer_leggings": {
+   "textures": "textures/items/lu/redeemer_leggings"
+  },
+  "lu_redeemer_boots": {
+   "textures": "textures/items/lu/redeemer_boots"
+  },
+  "lu_ronin_helmet": {
+   "textures": "textures/items/lu/ronin_helmet"
+  },
+  "lu_ronin_chestplate": {
+   "textures": "textures/items/lu/ronin_chestplate"
+  },
+  "lu_ronin_leggings": {
+   "textures": "textures/items/lu/ronin_leggings"
+  },
+  "lu_ronin_boots": {
+   "textures": "textures/items/lu/ronin_boots"
+  },
+  "lu_silver_knight_helmet": {
+   "textures": "textures/items/lu/silver_knight_helmet"
+  },
+  "lu_silver_knight_chestplate": {
+   "textures": "textures/items/lu/silver_knight_chestplate"
+  },
+  "lu_silver_knight_leggings": {
+   "textures": "textures/items/lu/silver_knight_leggings"
+  },
+  "lu_silver_knight_boots": {
+   "textures": "textures/items/lu/silver_knight_boots"
+  },
+  "lu_spark_of_dawn_helmet": {
+   "textures": "textures/items/lu/spark_of_dawn_helmet"
+  },
+  "lu_spark_of_dawn_chestplate": {
+   "textures": "textures/items/lu/spark_of_dawn_chestplate"
+  },
+  "lu_spark_of_dawn_leggings": {
+   "textures": "textures/items/lu/spark_of_dawn_leggings"
+  },
+  "lu_spark_of_dawn_boots": {
+   "textures": "textures/items/lu/spark_of_dawn_boots"
+  },
+  "lu_sunset_wings_helmet": {
+   "textures": "textures/items/lu/sunset_wings_helmet"
+  },
+  "lu_sunset_wings_chestplate": {
+   "textures": "textures/items/lu/sunset_wings_chestplate"
+  },
+  "lu_sunset_wings_leggings": {
+   "textures": "textures/items/lu/sunset_wings_leggings"
+  },
+  "lu_sunset_wings_boots": {
+   "textures": "textures/items/lu/sunset_wings_boots"
+  },
+  "lu_thief_helmet": {
+   "textures": "textures/items/lu/thief_helmet"
+  },
+  "lu_thief_chestplate": {
+   "textures": "textures/items/lu/thief_chestplate"
+  },
+  "lu_thief_leggings": {
+   "textures": "textures/items/lu/thief_leggings"
+  },
+  "lu_thief_boots": {
+   "textures": "textures/items/lu/thief_boots"
+  },
+  "lu_twinned_helmet": {
+   "textures": "textures/items/lu/twinned_helmet"
+  },
+  "lu_twinned_chestplate": {
+   "textures": "textures/items/lu/twinned_chestplate"
+  },
+  "lu_twinned_leggings": {
+   "textures": "textures/items/lu/twinned_leggings"
+  },
+  "lu_twinned_boots": {
+   "textures": "textures/items/lu/twinned_boots"
+  },
+  "lu_wandering_wizard_helmet": {
+   "textures": "textures/items/lu/wandering_wizard_helmet"
+  },
+  "lu_wandering_wizard_chestplate": {
+   "textures": "textures/items/lu/wandering_wizard_chestplate"
+  },
+  "lu_wandering_wizard_leggings": {
+   "textures": "textures/items/lu/wandering_wizard_leggings"
+  },
+  "lu_wandering_wizard_boots": {
+   "textures": "textures/items/lu/wandering_wizard_boots"
+  },
+  "lu_wind_worshipper_helmet": {
+   "textures": "textures/items/lu/wind_worshipper_helmet"
+  },
+  "lu_wind_worshipper_chestplate": {
+   "textures": "textures/items/lu/wind_worshipper_chestplate"
+  },
+  "lu_wind_worshipper_leggings": {
+   "textures": "textures/items/lu/wind_worshipper_leggings"
+  },
+  "lu_wind_worshipper_boots": {
+   "textures": "textures/items/lu/wind_worshipper_boots"
+  },
+  "lu_divinite_shard": {
+   "textures": "textures/items/lu/divinite_shard"
+  },
+  "lu_ice_shard": {
+   "textures": "textures/items/lu/ice_shard"
+  },
+  "lu_hemalite_shard": {
+   "textures": "textures/items/lu/hemalite_shard"
+  },
+  "lu_voidstone_shard": {
+   "textures": "textures/items/lu/voidstone_shard"
+  },
+  "lu_volcanite_shard": {
+   "textures": "textures/items/lu/volcanite_shard"
+  },
+  "lu_floralite_shard": {
+   "textures": "textures/items/lu/floralite_shard"
+  },
+  "lu_voltite_shard": {
+   "textures": "textures/items/lu/voltite_shard"
+  },
+  "lu_avaricite_shard": {
+   "textures": "textures/items/lu/avaricite_shard"
+  },
+  "lu_holy_knight_helmet": {
+   "textures": "textures/items/lu/holy_knight_helmet"
+  },
+  "lu_holy_knight_chestplate": {
+   "textures": "textures/items/lu/holy_knight_chestplate"
+  },
+  "lu_holy_knight_leggings": {
+   "textures": "textures/items/lu/holy_knight_leggings"
+  },
+  "lu_holy_knight_boots": {
+   "textures": "textures/items/lu/holy_knight_boots"
+  },
+  "lu_ice_knight_helmet": {
+   "textures": "textures/items/lu/ice_knight_helmet"
+  },
+  "lu_ice_knight_chestplate": {
+   "textures": "textures/items/lu/ice_knight_chestplate"
+  },
+  "lu_ice_knight_leggings": {
+   "textures": "textures/items/lu/ice_knight_leggings"
+  },
+  "lu_ice_knight_boots": {
+   "textures": "textures/items/lu/ice_knight_boots"
+  },
+  "lu_blood_knight_helmet": {
+   "textures": "textures/items/lu/blood_knight_helmet"
+  },
+  "lu_blood_knight_chestplate": {
+   "textures": "textures/items/lu/blood_knight_chestplate"
+  },
+  "lu_blood_knight_leggings": {
+   "textures": "textures/items/lu/blood_knight_leggings"
+  },
+  "lu_blood_knight_boots": {
+   "textures": "textures/items/lu/blood_knight_boots"
+  },
+  "lu_ender_mage_helmet": {
+   "textures": "textures/items/lu/ender_mage_helmet"
+  },
+  "lu_ender_mage_chestplate": {
+   "textures": "textures/items/lu/ender_mage_chestplate"
+  },
+  "lu_ender_mage_leggings": {
+   "textures": "textures/items/lu/ender_mage_leggings"
+  },
+  "lu_ender_mage_boots": {
+   "textures": "textures/items/lu/ender_mage_boots"
+  },
+  "lu_fire_knight_helmet": {
+   "textures": "textures/items/lu/fire_knight_helmet"
+  },
+  "lu_fire_knight_chestplate": {
+   "textures": "textures/items/lu/fire_knight_chestplate"
+  },
+  "lu_fire_knight_leggings": {
+   "textures": "textures/items/lu/fire_knight_leggings"
+  },
+  "lu_fire_knight_boots": {
+   "textures": "textures/items/lu/fire_knight_boots"
+  },
+  "lu_nature_knight_helmet": {
+   "textures": "textures/items/lu/nature_knight_helmet"
+  },
+  "lu_nature_knight_chestplate": {
+   "textures": "textures/items/lu/nature_knight_chestplate"
+  },
+  "lu_nature_knight_leggings": {
+   "textures": "textures/items/lu/nature_knight_leggings"
+  },
+  "lu_nature_knight_boots": {
+   "textures": "textures/items/lu/nature_knight_boots"
+  },
+  "lu_lightning_knight_helmet": {
+   "textures": "textures/items/lu/lightning_knight_helmet"
+  },
+  "lu_lightning_knight_chestplate": {
+   "textures": "textures/items/lu/lightning_knight_chestplate"
+  },
+  "lu_lightning_knight_leggings": {
+   "textures": "textures/items/lu/lightning_knight_leggings"
+  },
+  "lu_lightning_knight_boots": {
+   "textures": "textures/items/lu/lightning_knight_boots"
+  },
+  "lu_evocation_knight_helmet": {
+   "textures": "textures/items/lu/evocation_knight_helmet"
+  },
+  "lu_evocation_knight_chestplate": {
+   "textures": "textures/items/lu/evocation_knight_chestplate"
+  },
+  "lu_evocation_knight_leggings": {
+   "textures": "textures/items/lu/evocation_knight_leggings"
+  },
+  "lu_evocation_knight_boots": {
+   "textures": "textures/items/lu/evocation_knight_boots"
+  },
+  "lu_prismatic_knight_helmet": {
+   "textures": "textures/items/lu/prismatic_knight_helmet"
+  },
+  "lu_prismatic_knight_chestplate": {
+   "textures": "textures/items/lu/prismatic_knight_chestplate"
+  },
+  "lu_prismatic_knight_leggings": {
+   "textures": "textures/items/lu/prismatic_knight_leggings"
+  },
+  "lu_prismatic_knight_boots": {
+   "textures": "textures/items/lu/prismatic_knight_boots"
+  },
+  "lu_ashbringer": {
+   "textures": "textures/items/lu/ashbringer"
+  },
+  "lu_ashbringer_c": {
+   "textures": "textures/items/lu/ashbringer_c"
+  },
+  "lu_ashbringer_gsr": {
+   "textures": "textures/items/lu/ashbringer_gsr"
+  },
+  "lu_ashbringer_shat": {
+   "textures": "textures/items/lu/ashbringer_shat"
+  },
+  "lu_warswordsupgrade": {
+   "textures": "textures/items/lu/warswordsupgrade"
+  },
+  "lu_cloudsong": {
+   "textures": "textures/items/lu/cloudsong"
+  },
+  "lu_thoridal": {
+   "textures": "textures/items/lu/thoridal"
+  },
+  "lu_bulwark": {
+   "textures": "textures/items/lu/bulwark"
+  },
+  "lu_libram": {
+   "textures": "textures/items/lu/libram"
+  },
+  "lu_underlightangler": {
+   "textures": "textures/items/lu/underlightangler"
+  },
+  "lu_holy_sword": {
+   "textures": "textures/items/lu/holy_sword"
+  },
+  "lu_ice_hammer": {
+   "textures": "textures/items/lu/ice_hammer"
+  },
+  "lu_blood_scythe": {
+   "textures": "textures/items/lu/blood_scythe"
+  },
+  "lu_ender_sickle": {
+   "textures": "textures/items/lu/ender_sickle"
+  },
+  "lu_fire_chakram": {
+   "textures": "textures/items/lu/fire_chakram"
+  },
+  "lu_nature_spear": {
+   "textures": "textures/items/lu/nature_spear"
+  },
+  "lu_lightning_bident": {
+   "textures": "textures/items/lu/lightning_bident"
+  },
+  "lu_evocation_twinblade": {
+   "textures": "textures/items/lu/evocation_twinblade"
+  },
+  "lu_mjolnir": {
+   "textures": "textures/items/lu/mjolnir"
+  },
+  "lu_leviata": {
+   "textures": "textures/items/lu/leviata"
+  },
+  "lu_machado_runico": {
+   "textures": "textures/items/lu/machado_runico"
+  },
+  "lu_prismatic_knight_nature_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_nature_leggings_cor"
+  },
+  "lu_prismatic_knight_lightning_boots": {
+   "textures": "textures/items/lu_prismatic_knight_lightning_boots_cor"
+  },
+  "lu_prismatic_knight_lightning_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_lightning_helmet_cor"
+  },
+  "lu_prismatic_knight_lightning_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_lightning_leggings_cor"
+  },
+  "lu_prismatic_knight_evocation_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_evocation_leggings_cor"
+  },
+  "lu_prismatic_knight_ender_boots": {
+   "textures": "textures/items/lu_prismatic_knight_ender_boots_cor"
+  },
+  "lu_prismatic_knight_nature_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_nature_helmet_cor"
+  },
+  "lu_prismatic_knight_nature_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_nature_chestplate_cor"
+  },
+  "lu_prismatic_knight_fire_boots": {
+   "textures": "textures/items/lu_prismatic_knight_fire_boots_cor"
+  },
+  "lu_prismatic_knight_evocation_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_evocation_helmet_cor"
+  },
+  "lu_prismatic_knight_holy_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_holy_chestplate_cor"
+  },
+  "lu_prismatic_knight_holy_boots": {
+   "textures": "textures/items/lu_prismatic_knight_holy_boots_cor"
+  },
+  "lu_prismatic_knight_ender_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_ender_leggings_cor"
+  },
+  "lu_prismatic_knight_fire_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_fire_chestplate_cor"
+  },
+  "lu_prismatic_knight_holy_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_holy_leggings_cor"
+  },
+  "lu_prismatic_knight_blood_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_blood_helmet_cor"
+  },
+  "lu_prismatic_knight_ice_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_ice_chestplate_cor"
+  },
+  "lu_prismatic_knight_fire_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_fire_helmet_cor"
+  },
+  "lu_prismatic_knight_ender_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_ender_helmet_cor"
+  },
+  "lu_prismatic_knight_ender_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_ender_chestplate_cor"
+  },
+  "lu_prismatic_knight_fire_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_fire_leggings_cor"
+  },
+  "lu_prismatic_knight_nature_boots": {
+   "textures": "textures/items/lu_prismatic_knight_nature_boots_cor"
+  },
+  "lu_prismatic_knight_blood_boots": {
+   "textures": "textures/items/lu_prismatic_knight_blood_boots_cor"
+  },
+  "lu_prismatic_knight_evocation_boots": {
+   "textures": "textures/items/lu_prismatic_knight_evocation_boots_cor"
+  },
+  "lu_prismatic_knight_blood_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_blood_leggings_cor"
+  },
+  "lu_prismatic_knight_blood_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_blood_chestplate_cor"
+  },
+  "lu_prismatic_knight_ice_leggings": {
+   "textures": "textures/items/lu_prismatic_knight_ice_leggings_cor"
+  },
+  "lu_prismatic_knight_lightning_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_lightning_chestplate_cor"
+  },
+  "lu_prismatic_knight_evocation_chestplate": {
+   "textures": "textures/items/lu_prismatic_knight_evocation_chestplate_cor"
+  },
+  "lu_prismatic_knight_ice_boots": {
+   "textures": "textures/items/lu_prismatic_knight_ice_boots_cor"
+  },
+  "lu_prismatic_knight_holy_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_holy_helmet_cor"
+  },
+  "lu_prismatic_knight_ice_helmet": {
+   "textures": "textures/items/lu_prismatic_knight_ice_helmet_cor"
+  },
+  "lu_ancient_warriors_axe": {
+   "textures": "textures/items/lu/ancient_warriors_axe"
+  },
+  "lu_astralite_cleaver": {
+   "textures": "textures/items/lu/astralite_cleaver"
+  },
+  "lu_beongae": {
+   "textures": "textures/items/lu/beongae"
+  },
+  "lu_devastator": {
+   "textures": "textures/items/lu/devastator"
+  },
+  "lu_draconic_splitter": {
+   "textures": "textures/items/lu/draconic_splitter"
+  },
+  "lu_excalibur": {
+   "textures": "textures/items/lu/excalibur"
+  },
+  "lu_excalibur_hazen_style": {
+   "textures": "textures/items/lu/excalibur_hazen_style"
+  },
+  "lu_fireblossom_rapier": {
+   "textures": "textures/items/lu/fireblossom_rapier"
+  },
+  "lu_firebrand": {
+   "textures": "textures/items/lu/firebrand"
+  },
+  "lu_flame_reaver": {
+   "textures": "textures/items/lu/flame_reaver"
+  },
+  "lu_frostburn_dagger": {
+   "textures": "textures/items/lu/frostburn_dagger"
+  },
+  "lu_hammush": {
+   "textures": "textures/items/lu/hammush"
+  },
+  "lu_ice_pike": {
+   "textures": "textures/items/lu/ice_pike"
+  },
+  "lu_legionnaire_warlock_axe": {
+   "textures": "textures/items/lu/legionnaire_warlock_axe"
+  },
+  "lu_malice": {
+   "textures": "textures/items/lu/malice"
+  },
+  "lu_meowmere": {
+   "textures": "textures/items/lu/meowmere"
+  },
+  "lu_muramasa": {
+   "textures": "textures/items/lu/muramasa"
+  },
+  "lu_nights_edge": {
+   "textures": "textures/items/lu/nights_edge"
+  },
+  "lu_o_fortuna": {
+   "textures": "textures/items/lu/o_fortuna"
+  },
+  "lu_obsidian_claymore": {
+   "textures": "textures/items/lu/obsidian_claymore"
+  },
+  "lu_provocation": {
+   "textures": "textures/items/lu/provocation"
+  },
+  "lu_ravens_bane": {
+   "textures": "textures/items/lu/ravens_bane"
+  },
+  "lu_soul_reaper": {
+   "textures": "textures/items/lu/soul_reaper"
+  },
+  "lu_spectrum": {
+   "textures": "textures/items/lu/spectrum"
+  },
+  "lu_true_nights_edge": {
+   "textures": "textures/items/lu/true_nights_edge"
+  },
+  "lu_vampire_knives": {
+   "textures": "textures/items/lu/vampire_knives"
+  },
+  "lu_volcano": {
+   "textures": "textures/items/lu/volcano"
+  },
+  "lu_war_flaming_lance": {
+   "textures": "textures/items/lu/war_flaming_lance"
+  },
+  "lu_blossom_of_the_enchantress": {
+   "textures": "textures/items/lu/blossom_of_the_enchantress"
+  },
+  "lu_enderconic_scepter": {
+   "textures": "textures/items/lu/enderconic_scepter"
+  },
+  "lu_frieren_staff": {
+   "textures": "textures/items/lu/frieren_staff"
+  },
+  "lu_insania_aeternus": {
+   "textures": "textures/items/lu/insania_aeternus"
+  },
+  "lu_soulcalling_scepter": {
+   "textures": "textures/items/lu/soulcalling_scepter"
+  },
+  "lu_white_lily_staff": {
+   "textures": "textures/items/lu/white_lily_staff"
+  },
+  "lu_wisewood_cane": {
+   "textures": "textures/items/lu/wisewood_cane"
+  },
+  "lu_garra_rubra": {
+   "textures": "textures/items/lu/garra_rubra"
+  },
+  "lu_garra_sombria": {
+   "textures": "textures/items/lu/garra_sombria"
+  },
+  "lu_essencia_sombria": {
+   "textures": "textures/items/lu_essencia_sombria"
+  },
+  "lu_nucleo_lendario": {
+   "textures": "textures/items/lu_nucleo_lendario"
+  },
+  "lu_selo_evocador": {
+   "textures": "textures/items/lu_selo_evocador"
+  },
+  "lu_selo_heroi": {
+   "textures": "textures/items/lu_selo_heroi"
+  },
+  "lu_selo_valquiria": {
+   "textures": "textures/items/lu_selo_valquiria"
+  },
+  "lu_selo_senhor": {
+   "textures": "textures/items/lu_selo_senhor"
+  },
+  "lu_selo_sentinela": {
+   "textures": "textures/items/lu_selo_sentinela"
+  },
+  "lu_lamina_evocador": {
+   "textures": "textures/items/lu_lamina_evocador"
+  },
+  "lu_lamina_heroi": {
+   "textures": "textures/items/lu_lamina_heroi"
+  },
+  "lu_lamina_valquiria": {
+   "textures": "textures/items/lu_lamina_valquiria"
+  },
+  "lu_lamina_senhor": {
+   "textures": "textures/items/lu_lamina_senhor"
+  },
+  "lu_lamina_sentinela": {
+   "textures": "textures/items/lu_lamina_sentinela"
+  }
+ }
+}

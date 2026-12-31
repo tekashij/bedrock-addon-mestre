@@ -1,0 +1,54 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lu:lamina_valquiria"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      "SNC",
+      " X "
+    ],
+    "key": {
+      "B": {
+        "item": "lu:war_flaming_lance"
+      },
+      "S": {
+        "item": "lu:hemalite_shard"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      },
+      "C": {
+        "item": "lu:nucleo_lendario"
+      },
+      "X": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "lu:war_flaming_lance"
+      },
+      {
+        "item": "lu:hemalite_shard"
+      },
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "lu:nucleo_lendario"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      }
+    ],
+    "result": {
+      "item": "lu:lamina_valquiria",
+      "count": 1
+    }
+  }
+}

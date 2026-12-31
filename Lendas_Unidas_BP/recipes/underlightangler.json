@@ -1,0 +1,47 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:underlightangler"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " AB",
+   " CB",
+   "C D"
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:heart_of_the_sea"
+   },
+   "B": {
+    "item": "minecraft:string"
+   },
+   "C": {
+    "item": "minecraft:prismarine_shard"
+   },
+   "D": {
+    "item": "minecraft:nautilus_shell"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:heart_of_the_sea"
+   },
+   {
+    "item": "minecraft:string"
+   },
+   {
+    "item": "minecraft:prismarine_shard"
+   },
+   {
+    "item": "minecraft:nautilus_shell"
+   }
+  ],
+  "result": {
+   "item": "lu:underlightangler"
+  }
+ }
+}

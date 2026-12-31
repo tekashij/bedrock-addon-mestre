@@ -1,0 +1,589 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.ornstein_chestplate",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "rightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "leftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "leftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "rightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorBody",
+     "parent": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        12,
+        -2
+       ],
+       "size": [
+        8,
+        12,
+        4
+       ],
+       "inflate": 0.41,
+       "uv": [
+        52,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        21,
+        -2.5
+       ],
+       "size": [
+        7,
+        3,
+        5
+       ],
+       "inflate": 0.41,
+       "uv": [
+        80,
+        77
+       ]
+      },
+      {
+       "origin": [
+        -4,
+        12,
+        -2
+       ],
+       "size": [
+        8,
+        12,
+        4
+       ],
+       "inflate": 0.6,
+       "uv": [
+        52,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorRightArm",
+     "parent": "rightArm",
+     "pivot": [
+      -4,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "inflate": 0.44,
+       "uv": [
+        76,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -8,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "inflate": 0.69,
+       "uv": [
+        76,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShoulder",
+     "parent": "armorRightArm",
+     "pivot": [
+      -7,
+      22.25,
+      0
+     ],
+     "rotation": [
+      -180,
+      0,
+      -180
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -10.5,
+        20.25,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "inflate": -0.25,
+       "pivot": [
+        -7.5,
+        22.75,
+        0
+       ],
+       "rotation": [
+        0,
+        180,
+        0
+       ],
+       "uv": [
+        92,
+        0
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -1.99,
+        21.25,
+        -2
+       ],
+       "size": [
+        3,
+        3,
+        4
+       ],
+       "inflate": -0.25,
+       "pivot": [
+        -2,
+        22.75,
+        0
+       ],
+       "rotation": [
+        0,
+        180,
+        0
+       ],
+       "uv": [
+        90,
+        28
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -1.99,
+        21.25,
+        -2
+       ],
+       "size": [
+        3,
+        3,
+        4
+       ],
+       "inflate": -0.15,
+       "pivot": [
+        -2,
+        22.75,
+        0
+       ],
+       "rotation": [
+        0,
+        180,
+        0
+       ],
+       "uv": [
+        90,
+        35
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -10.5,
+        20.25,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "inflate": 0.1,
+       "pivot": [
+        -7.5,
+        22.75,
+        0
+       ],
+       "rotation": [
+        0,
+        180,
+        0
+       ],
+       "uv": [
+        92,
+        11
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "armorLeftArm",
+     "parent": "leftArm",
+     "pivot": [
+      4,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "inflate": 0.44,
+       "uv": [
+        76,
+        0
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        4,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "inflate": 0.69,
+       "uv": [
+        76,
+        16
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "leftShoulder",
+     "parent": "armorLeftArm",
+     "pivot": [
+      7,
+      22.25,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.5,
+        20.25,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "inflate": -0.25,
+       "uv": [
+        92,
+        0
+       ]
+      },
+      {
+       "origin": [
+        8.99,
+        21.25,
+        -2
+       ],
+       "size": [
+        3,
+        3,
+        4
+       ],
+       "inflate": -0.25,
+       "uv": [
+        90,
+        28
+       ]
+      },
+      {
+       "origin": [
+        8.99,
+        21.25,
+        -2
+       ],
+       "size": [
+        3,
+        3,
+        4
+       ],
+       "inflate": 0.1,
+       "uv": [
+        90,
+        35
+       ]
+      },
+      {
+       "origin": [
+        3.5,
+        20.25,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "inflate": 0.1,
+       "uv": [
+        92,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorLeftLegCloth",
+     "parent": "leftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.6,
+        1,
+        -2.5
+       ],
+       "size": [
+        6,
+        11,
+        5
+       ],
+       "inflate": 0.12,
+       "pivot": [
+        2,
+        12,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -10
+       ],
+       "uv": [
+        68,
+        32
+       ]
+      },
+      {
+       "origin": [
+        -0.6,
+        1,
+        -2.5
+       ],
+       "size": [
+        6,
+        11,
+        5
+       ],
+       "inflate": 0.37,
+       "pivot": [
+        2,
+        12,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -10
+       ],
+       "uv": [
+        68,
+        48
+       ]
+      },
+      {
+       "origin": [
+        -0.6,
+        11.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        1,
+        5
+       ],
+       "inflate": -0.1,
+       "uv": [
+        32,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorRightLegCloth",
+     "parent": "rightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.4,
+        1,
+        -2.5
+       ],
+       "size": [
+        6,
+        11,
+        5
+       ],
+       "inflate": 0.13,
+       "pivot": [
+        -2,
+        12,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        10
+       ],
+       "uv": [
+        68,
+        32
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -5.4,
+        1,
+        -2.5
+       ],
+       "size": [
+        6,
+        11,
+        5
+       ],
+       "inflate": 0.38,
+       "pivot": [
+        -2,
+        12,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        10
+       ],
+       "uv": [
+        68,
+        48
+       ],
+       "mirror": true
+      },
+      {
+       "origin": [
+        -4.4,
+        11.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        1,
+        5
+       ],
+       "inflate": -0.11,
+       "uv": [
+        32,
+        0
+       ],
+       "mirror": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:leviata"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "SS ",
+   "SB ",
+   " B "
+  ],
+  "key": {
+   "S": {
+    "item": "lu:ice_shard"
+   },
+   "B": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:ice_shard"
+   }
+  ],
+  "result": {
+   "item": "lu:leviata"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.grave_sentinel_helmet",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorHead",
+     "parent": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        23.5,
+        -4.5
+       ],
+       "size": [
+        9,
+        9,
+        9
+       ],
+       "inflate": 0.36,
+       "uv": [
+        0,
+        16
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        23.4,
+        -4.25
+       ],
+       "size": [
+        9,
+        4,
+        9
+       ],
+       "inflate": 0.74,
+       "uv": [
+        0,
+        34
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        32.64,
+        -5
+       ],
+       "size": [
+        9,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        65
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        23.15,
+        -4.5
+       ],
+       "size": [
+        9,
+        9,
+        9
+       ],
+       "inflate": 0.5,
+       "uv": [
+        0,
+        47
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

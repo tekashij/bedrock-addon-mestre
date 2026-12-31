@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:avaricite_shard"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   "AQA",
+   " A "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:emerald"
+   },
+   "Q": {
+    "item": "minecraft:quartz"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:emerald"
+   },
+   {
+    "item": "minecraft:quartz"
+   }
+  ],
+  "result": {
+   "item": "lu:avaricite_shard"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:floralite_shard"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   "AQA",
+   " A "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:moss_block"
+   },
+   "Q": {
+    "item": "minecraft:quartz"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:moss_block"
+   },
+   {
+    "item": "minecraft:quartz"
+   }
+  ],
+  "result": {
+   "item": "lu:floralite_shard"
+  }
+ }
+}

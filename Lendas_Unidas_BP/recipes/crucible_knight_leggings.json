@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:crucible_knight_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "XMX",
+   "X X"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:gold_ingot"
+   },
+   "A": {
+    "item": "minecraft:lapis_lazuli"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   },
+   {
+    "item": "minecraft:lapis_lazuli"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:crucible_knight_leggings",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:eclipse_soldier_helmet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "X X",
+   " M "
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:iron_ingot"
+   },
+   "A": {
+    "item": "minecraft:leather"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:leather"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:eclipse_soldier_helmet",
+   "count": 1
+  }
+ }
+}

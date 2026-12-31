@@ -1,0 +1,48 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:sunset_wings_chestplate"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "D D",
+   "ENE",
+   "EAE"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:nether_brick"
+   },
+   "N": {
+    "item": "lu:nucleo_lendario"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:nether_brick"
+   },
+   {
+    "item": "lu:nucleo_lendario"
+   }
+  ],
+  "result": {
+   "item": "lu:sunset_wings_chestplate",
+   "count": 1
+  }
+ }
+}

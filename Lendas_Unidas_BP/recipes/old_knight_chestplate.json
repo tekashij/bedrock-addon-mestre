@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:old_knight_chestplate"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "X X",
+   "XAX",
+   "XMX"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:iron_ingot"
+   },
+   "A": {
+    "item": "minecraft:paper"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:paper"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:old_knight_chestplate",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:redeemer_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "EAE",
+   "D D",
+   "E E"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:ghast_tear"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:ghast_tear"
+   }
+  ],
+  "result": {
+   "item": "lu:redeemer_leggings",
+   "count": 1
+  }
+ }
+}

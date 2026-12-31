@@ -1,0 +1,39 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:lady_maria_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "EAE",
+   "D D",
+   "E E"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:lady_maria_leggings",
+   "count": 1
+  }
+ }
+}

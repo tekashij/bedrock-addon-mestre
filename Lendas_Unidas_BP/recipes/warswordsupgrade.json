@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:warswordsupgrade"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   " B ",
+   " C "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:dragon_breath"
+   },
+   "B": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "C": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:dragon_breath"
+   },
+   {
+    "item": "minecraft:netherite_ingot"
+   },
+   {
+    "item": "minecraft:blaze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:warswordsupgrade"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:blood_scythe"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " C ",
+   " C ",
+   " S "
+  ],
+  "key": {
+   "C": {
+    "item": "lu:hemalite_shard"
+   },
+   "S": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:hemalite_shard"
+   },
+   {
+    "item": "minecraft:blaze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:blood_scythe"
+  }
+ }
+}

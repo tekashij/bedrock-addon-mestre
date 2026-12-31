@@ -1,0 +1,39 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.lu.warswordsupgrade.parado": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "position": [
+      0,
+      "math.sin(q.life_time*110.0)*0.25",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(q.life_time*65.0)*3.0",
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.warswordsupgrade.golpe": {
+   "loop": true,
+   "bones": {
+    "lu_z": {
+     "rotation": [
+      "math.sin(v.golpe*180.0)*0 + math.sin(v.golpe*360.0)*0",
+      "math.sin(v.golpe*180.0)*-130 + math.sin(v.golpe*360.0)*40",
+      "math.sin(v.golpe*180.0)*20 + math.sin(v.golpe*360.0)*0"
+     ],
+     "position": [
+      "math.sin(v.golpe*180.0)*-4",
+      "math.sin(v.golpe*180.0)*0",
+      "math.sin(v.golpe*180.0)*0"
+     ]
+    }
+   }
+  }
+ }
+}

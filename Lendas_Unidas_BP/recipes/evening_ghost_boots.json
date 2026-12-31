@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:evening_ghost_boots"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "X X",
+   "AMA"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:gold_ingot"
+   },
+   "A": {
+    "item": "minecraft:feather"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   },
+   {
+    "item": "minecraft:feather"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:evening_ghost_boots",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:golden_horns_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "EAE",
+   "D D",
+   "E E"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:ender_pearl"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:ender_pearl"
+   }
+  ],
+  "result": {
+   "item": "lu:golden_horns_leggings",
+   "count": 1
+  }
+ }
+}

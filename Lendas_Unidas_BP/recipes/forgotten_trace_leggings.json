@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:forgotten_trace_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "XMX",
+   "X X"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:gold_ingot"
+   },
+   "A": {
+    "item": "minecraft:slime_ball"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   },
+   {
+    "item": "minecraft:slime_ball"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:forgotten_trace_leggings",
+   "count": 1
+  }
+ }
+}

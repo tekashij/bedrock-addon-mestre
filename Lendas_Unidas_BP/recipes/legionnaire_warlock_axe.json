@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:legionnaire_warlock_axe"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "E",
+   "N",
+   "I"
+  ],
+  "key": {
+   "E": {
+    "item": "minecraft:crying_obsidian"
+   },
+   "N": {
+    "item": "minecraft:nether_star"
+   },
+   "I": {
+    "item": "minecraft:netherite_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:nether_star"
+   }
+  ],
+  "result": {
+   "item": "lu:legionnaire_warlock_axe"
+  }
+ }
+}

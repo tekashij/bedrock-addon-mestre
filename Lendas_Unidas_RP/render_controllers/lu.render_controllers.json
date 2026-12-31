@@ -1,0 +1,1189 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.lu_armor": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.lu_armor_glow": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.glow"
+    }
+   ],
+   "textures": [
+    "Texture.glow"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.lu_armor_anim": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.q_default[math.mod(math.floor(q.life_time * 2), 20)]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.q_default": [
+      "Texture.default_0",
+      "Texture.default_1",
+      "Texture.default_2",
+      "Texture.default_3",
+      "Texture.default_4",
+      "Texture.default_5",
+      "Texture.default_6",
+      "Texture.default_7",
+      "Texture.default_8",
+      "Texture.default_9",
+      "Texture.default_10",
+      "Texture.default_11",
+      "Texture.default_12",
+      "Texture.default_13",
+      "Texture.default_14",
+      "Texture.default_15",
+      "Texture.default_16",
+      "Texture.default_17",
+      "Texture.default_18",
+      "Texture.default_19"
+     ]
+    }
+   }
+  },
+  "controller.render.lu_armor_anim_glow": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.glow"
+    }
+   ],
+   "textures": [
+    "Array.q_glow[math.mod(math.floor(q.life_time * 2), 20)]"
+   ],
+   "ignore_lighting": true,
+   "arrays": {
+    "textures": {
+     "Array.q_glow": [
+      "Texture.glow_0",
+      "Texture.glow_1",
+      "Texture.glow_2",
+      "Texture.glow_3",
+      "Texture.glow_4",
+      "Texture.glow_5",
+      "Texture.glow_6",
+      "Texture.glow_7",
+      "Texture.glow_8",
+      "Texture.glow_9",
+      "Texture.glow_10",
+      "Texture.glow_11",
+      "Texture.glow_12",
+      "Texture.glow_13",
+      "Texture.glow_14",
+      "Texture.glow_15",
+      "Texture.glow_16",
+      "Texture.glow_17",
+      "Texture.glow_18",
+      "Texture.glow_19"
+     ]
+    }
+   }
+  },
+  "controller.render.lu.ashbringer.t1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.t1"
+   ]
+  },
+  "controller.render.lu.ashbringer.t1e": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.t1e"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.lu.ashbringer_c.t1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.t1"
+   ]
+  },
+  "controller.render.lu.ashbringer_c.t1e": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.t1e"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.lu.bulwark.t0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.t0",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.lu.ashbringer.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.ashbringer_c.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.ashbringer_gsr.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g0_0_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_g0_1_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_g0_2_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_g0_3_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_g1_0_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 0)"
+    },
+    {
+     "c_g1_1_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 1)"
+    },
+    {
+     "c_g1_2_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 2)"
+    },
+    {
+     "c_g1_3_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.ashbringer_shat.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g1_0_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_g1_1_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_g1_2_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_g1_3_st0": "((math.floor((math.mod(math.floor(q.life_time * 10.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_g2_0_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 0)"
+    },
+    {
+     "c_g2_1_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 1)"
+    },
+    {
+     "c_g2_2_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 2)"
+    },
+    {
+     "c_g2_3_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 3)"
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.blood_scythe.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.cloudsong.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g1_0_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 0)"
+    },
+    {
+     "c_g1_1_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 1)"
+    },
+    {
+     "c_g1_2_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 2)"
+    },
+    {
+     "c_g1_3_st0": "((math.floor((math.mod(math.floor(q.life_time * 6.667), 8)) * 4 / 8)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.ender_sickle.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    }
+   ]
+  },
+  "controller.render.lu.evocation_twinblade.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    }
+   ]
+  },
+  "controller.render.lu.fire_chakram.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    }
+   ]
+  },
+  "controller.render.lu.holy_sword.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.ice_hammer.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.libram.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g1_0_st0": "((math.mod(math.floor(q.life_time * 0.625), 2)) == 0)"
+    },
+    {
+     "c_g1_1_st0": "((math.mod(math.floor(q.life_time * 0.625), 2)) == 1)"
+    }
+   ]
+  },
+  "controller.render.lu.lightning_bident.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    }
+   ]
+  },
+  "controller.render.lu.nature_spear.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    }
+   ]
+  },
+  "controller.render.lu.thoridal.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    },
+    {
+     "c_g1_*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g0_0_st0": "(q.main_hand_item_use_duration <= 0)"
+    },
+    {
+     "c_g0_0_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35)"
+    },
+    {
+     "c_g0_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8)"
+    },
+    {
+     "c_g0_0_st3": "(q.main_hand_item_use_duration > 0.8)"
+    },
+    {
+     "c_g1_0_st0": "(q.main_hand_item_use_duration <= 0)"
+    },
+    {
+     "c_g1_0_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35)"
+    },
+    {
+     "c_g1_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8)"
+    },
+    {
+     "c_g1_0_st3": "(q.main_hand_item_use_duration > 0.8)"
+    },
+    {
+     "c_g2_0_st0": "(q.main_hand_item_use_duration <= 0)"
+    },
+    {
+     "c_g3_0_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35)"
+    },
+    {
+     "c_g4_0_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 0)"
+    },
+    {
+     "c_g4_1_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 1)"
+    },
+    {
+     "c_g4_2_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 2)"
+    },
+    {
+     "c_g4_3_st1": "(q.main_hand_item_use_duration > 0 && q.main_hand_item_use_duration <= 0.35) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 3)"
+    },
+    {
+     "c_g5_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8)"
+    },
+    {
+     "c_g5_0_st3": "(q.main_hand_item_use_duration > 0.8)"
+    },
+    {
+     "c_g6_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 0)"
+    },
+    {
+     "c_g6_1_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 1)"
+    },
+    {
+     "c_g6_2_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 2)"
+    },
+    {
+     "c_g6_3_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.min(math.mod(math.floor(q.life_time * 20.0), 8), 3)) == 3)"
+    },
+    {
+     "c_g7_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.mod(math.floor(q.life_time * 10.0), 4)) == 0)"
+    },
+    {
+     "c_g7_1_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.mod(math.floor(q.life_time * 10.0), 4)) == 1)"
+    },
+    {
+     "c_g7_2_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.mod(math.floor(q.life_time * 10.0), 4)) == 2)"
+    },
+    {
+     "c_g7_3_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8) && ((math.mod(math.floor(q.life_time * 10.0), 4)) == 3)"
+    },
+    {
+     "c_g8_0_st2": "(q.main_hand_item_use_duration > 0.35 && q.main_hand_item_use_duration <= 0.8)"
+    },
+    {
+     "c_g9_0_st3": "(q.main_hand_item_use_duration > 0.8) && ((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 0)"
+    },
+    {
+     "c_g9_1_st3": "(q.main_hand_item_use_duration > 0.8) && ((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 1)"
+    },
+    {
+     "c_g9_2_st3": "(q.main_hand_item_use_duration > 0.8) && ((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 2)"
+    },
+    {
+     "c_g9_3_st3": "(q.main_hand_item_use_duration > 0.8) && ((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 3)"
+    },
+    {
+     "c_g10_0_st3": "(q.main_hand_item_use_duration > 0.8) && (((3 - math.abs(3 - math.mod(math.floor(q.life_time * 10.0), 6)))) == 0)"
+    },
+    {
+     "c_g10_1_st3": "(q.main_hand_item_use_duration > 0.8) && (((3 - math.abs(3 - math.mod(math.floor(q.life_time * 10.0), 6)))) == 1)"
+    },
+    {
+     "c_g10_2_st3": "(q.main_hand_item_use_duration > 0.8) && (((3 - math.abs(3 - math.mod(math.floor(q.life_time * 10.0), 6)))) == 2)"
+    },
+    {
+     "c_g10_3_st3": "(q.main_hand_item_use_duration > 0.8) && (((3 - math.abs(3 - math.mod(math.floor(q.life_time * 10.0), 6)))) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.underlightangler.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu.warswordsupgrade.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.atlas",
+    "Texture.enchanted"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "c_g1_0_st0": "((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 0)"
+    },
+    {
+     "c_g1_1_st0": "((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 1)"
+    },
+    {
+     "c_g1_2_st0": "((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 2)"
+    },
+    {
+     "c_g1_3_st0": "((math.floor(((7 - math.mod(math.floor(q.life_time * 10.0), 8))) * 4 / 8)) == 3)"
+    },
+    {
+     "c_orb_0_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_core": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_glow": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_a": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_ring_b": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    },
+    {
+     "c_orb_0_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 0)"
+    },
+    {
+     "c_orb_1_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 1)"
+    },
+    {
+     "c_orb_2_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 2)"
+    },
+    {
+     "c_orb_3_orb_orbit": "((math.floor((math.mod(math.floor(q.life_time * 14.0), 16)) * 4 / 16)) == 3)"
+    }
+   ]
+  },
+  "controller.render.lu_armor_glow_raio": {
+   "geometry": "Geometry.glow",
+   "materials": [
+    {
+     "*": "Material.glow"
+    }
+   ],
+   "textures": [
+    "Texture.glow"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.lu.mjolnir.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "arrays": {
+    "textures": {
+     "Array.q": [
+      "Texture.atlas0",
+      "Texture.atlas1",
+      "Texture.atlas2",
+      "Texture.atlas3"
+     ]
+    }
+   },
+   "textures": [
+    "Array.q[math.mod(math.floor(q.life_time * 6.0), 4)]",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.lu.leviata.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "arrays": {
+    "textures": {
+     "Array.q": [
+      "Texture.atlas0",
+      "Texture.atlas1",
+      "Texture.atlas2",
+      "Texture.atlas3"
+     ]
+    }
+   },
+   "textures": [
+    "Array.q[math.mod(math.floor(q.life_time * 6.0), 4)]",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.lu.machado_runico.full": {
+   "geometry": "Geometry.full",
+   "materials": [
+    {
+     "*": "v.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "arrays": {
+    "textures": {
+     "Array.q": [
+      "Texture.atlas0",
+      "Texture.atlas1",
+      "Texture.atlas2",
+      "Texture.atlas3"
+     ]
+    }
+   },
+   "textures": [
+    "Array.q[math.mod(math.floor(q.life_time * 6.0), 4)]",
+    "Texture.enchanted"
+   ]
+  }
+ }
+}

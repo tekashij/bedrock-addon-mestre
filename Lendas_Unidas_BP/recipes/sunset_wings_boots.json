@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:sunset_wings_boots"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "D D",
+   "EAE"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:nether_brick"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:nether_brick"
+   }
+  ],
+  "result": {
+   "item": "lu:sunset_wings_boots",
+   "count": 1
+  }
+ }
+}

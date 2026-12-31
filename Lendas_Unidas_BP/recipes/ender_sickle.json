@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ender_sickle"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "CC ",
+   " S ",
+   " S "
+  ],
+  "key": {
+   "C": {
+    "item": "lu:voidstone_shard"
+   },
+   "S": {
+    "item": "minecraft:end_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:voidstone_shard"
+   },
+   {
+    "item": "minecraft:end_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:ender_sickle"
+  }
+ }
+}

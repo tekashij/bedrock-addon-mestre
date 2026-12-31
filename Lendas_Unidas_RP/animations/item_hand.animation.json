@@ -1,0 +1,71 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.item_hand.first_person": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.08333,
+   "bones": {
+    "rightitem": {
+     "rotation": [
+      -22.5,
+      60,
+      -50
+     ],
+     "position": [
+      -0.81003,
+      0.31054,
+      3.57307
+     ]
+    }
+   }
+  },
+  "animation.item_hand.second_layer.casting": {
+   "animation_length": 60,
+   "bones": {
+    "second_layer": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "60.0": [
+       0,
+       0,
+       "query.anim_time * 3600"
+      ]
+     }
+    }
+   }
+  },
+  "animation.item_hand.second_layer.hover": {
+   "loop": true,
+   "bones": {
+    "second_layer": {
+     "rotation": [
+      0,
+      0,
+      "query.anim_time * 15"
+     ],
+     "position": [
+      0,
+      0,
+      "math.sin(query.anim_time * 45) * 0.5 - 1"
+     ]
+    }
+   }
+  },
+  "animation.item_hand.staff_size": {
+   "loop": "hold_on_last_frame",
+   "bones": {
+    "rightitem": {
+     "scale": [
+      1,
+      1.25,
+      1.25
+     ]
+    }
+   }
+  }
+ }
+}

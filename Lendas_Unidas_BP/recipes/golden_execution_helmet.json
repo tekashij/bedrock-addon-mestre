@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:golden_execution_helmet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "EAE",
+   "D D"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:blaze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:golden_execution_helmet",
+   "count": 1
+  }
+ }
+}

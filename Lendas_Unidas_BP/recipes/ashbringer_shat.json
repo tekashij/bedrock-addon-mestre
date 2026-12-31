@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ashbringer_shat"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   " B ",
+   " C "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:heart_of_the_sea"
+   },
+   "B": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "C": {
+    "item": "minecraft:lightning_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:heart_of_the_sea"
+   },
+   {
+    "item": "minecraft:netherite_ingot"
+   },
+   {
+    "item": "minecraft:lightning_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:ashbringer_shat"
+  }
+ }
+}

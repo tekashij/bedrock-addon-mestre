@@ -1,0 +1,54 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lu:lamina_heroi"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      "SNC",
+      " X "
+    ],
+    "key": {
+      "B": {
+        "item": "lu:excalibur"
+      },
+      "S": {
+        "item": "lu:divinite_shard"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      },
+      "C": {
+        "item": "lu:nucleo_lendario"
+      },
+      "X": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "lu:excalibur"
+      },
+      {
+        "item": "lu:divinite_shard"
+      },
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "lu:nucleo_lendario"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      }
+    ],
+    "result": {
+      "item": "lu:lamina_heroi",
+      "count": 1
+    }
+  }
+}

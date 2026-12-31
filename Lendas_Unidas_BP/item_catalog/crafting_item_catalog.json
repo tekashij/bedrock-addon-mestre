@@ -1,0 +1,675 @@
+{
+ "format_version": "1.21.60",
+ "minecraft:crafting_items_catalog": {
+  "categories": [
+   {
+    "category_name": "equipment",
+    "groups": [
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.armas",
+       "icon": "lu:excalibur"
+      },
+      "items": [
+       "lu:ancient_warriors_axe",
+       "lu:ashbringer",
+       "lu:ashbringer_c",
+       "lu:ashbringer_gsr",
+       "lu:ashbringer_shat",
+       "lu:astralite_cleaver",
+       "lu:beongae",
+       "lu:blood_scythe",
+       "lu:blossom_of_the_enchantress",
+       "lu:bulwark",
+       "lu:cloudsong",
+       "lu:devastator",
+       "lu:draconic_splitter",
+       "lu:ender_sickle",
+       "lu:enderconic_scepter",
+       "lu:evocation_twinblade",
+       "lu:excalibur",
+       "lu:excalibur_hazen_style",
+       "lu:fire_chakram",
+       "lu:fireblossom_rapier",
+       "lu:firebrand",
+       "lu:flame_reaver",
+       "lu:frieren_staff",
+       "lu:frostburn_dagger",
+       "lu:garra_rubra",
+       "lu:garra_sombria",
+       "lu:hammush",
+       "lu:holy_sword",
+       "lu:ice_hammer",
+       "lu:ice_pike",
+       "lu:insania_aeternus",
+       "lu:legionnaire_warlock_axe",
+       "lu:leviata",
+       "lu:libram",
+       "lu:lightning_bident",
+       "lu:machado_runico",
+       "lu:malice",
+       "lu:meowmere",
+       "lu:mjolnir",
+       "lu:muramasa",
+       "lu:nature_spear",
+       "lu:nights_edge",
+       "lu:o_fortuna",
+       "lu:obsidian_claymore",
+       "lu:provocation",
+       "lu:ravens_bane",
+       "lu:soul_reaper",
+       "lu:soulcalling_scepter",
+       "lu:spectrum",
+       "lu:thoridal",
+       "lu:true_nights_edge",
+       "lu:underlightangler",
+       "lu:vampire_knives",
+       "lu:volcano",
+       "lu:war_flaming_lance",
+       "lu:warswordsupgrade",
+       "lu:white_lily_staff",
+       "lu:wisewood_cane"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.wind_worshipper",
+       "icon": "lu:wind_worshipper_chestplate"
+      },
+      "items": [
+       "lu:wind_worshipper_helmet",
+       "lu:wind_worshipper_chestplate",
+       "lu:wind_worshipper_leggings",
+       "lu:wind_worshipper_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.ender_mage",
+       "icon": "lu:ender_mage_chestplate"
+      },
+      "items": [
+       "lu:ender_mage_helmet",
+       "lu:ender_mage_chestplate",
+       "lu:ender_mage_leggings",
+       "lu:ender_mage_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.sunset_wings",
+       "icon": "lu:sunset_wings_chestplate"
+      },
+      "items": [
+       "lu:sunset_wings_helmet",
+       "lu:sunset_wings_chestplate",
+       "lu:sunset_wings_leggings",
+       "lu:sunset_wings_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.dawncrest",
+       "icon": "lu:dawncrest_chestplate"
+      },
+      "items": [
+       "lu:dawncrest_helmet",
+       "lu:dawncrest_chestplate",
+       "lu:dawncrest_leggings",
+       "lu:dawncrest_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.flesh_of_the_feaster",
+       "icon": "lu:flesh_of_the_feaster_chestplate"
+      },
+      "items": [
+       "lu:flesh_of_the_feaster_helmet",
+       "lu:flesh_of_the_feaster_chestplate",
+       "lu:flesh_of_the_feaster_leggings",
+       "lu:flesh_of_the_feaster_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.silver_knight",
+       "icon": "lu:silver_knight_chestplate"
+      },
+      "items": [
+       "lu:silver_knight_helmet",
+       "lu:silver_knight_chestplate",
+       "lu:silver_knight_leggings",
+       "lu:silver_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.crucible_knight",
+       "icon": "lu:crucible_knight_chestplate"
+      },
+      "items": [
+       "lu:crucible_knight_helmet",
+       "lu:crucible_knight_chestplate",
+       "lu:crucible_knight_leggings",
+       "lu:crucible_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.chess_board_knight",
+       "icon": "lu:chess_board_knight_chestplate"
+      },
+      "items": [
+       "lu:chess_board_knight_helmet",
+       "lu:chess_board_knight_chestplate",
+       "lu:chess_board_knight_leggings",
+       "lu:chess_board_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.gilded_hunt",
+       "icon": "lu:gilded_hunt_chestplate"
+      },
+      "items": [
+       "lu:gilded_hunt_helmet",
+       "lu:gilded_hunt_chestplate",
+       "lu:gilded_hunt_leggings",
+       "lu:gilded_hunt_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.spark_of_dawn",
+       "icon": "lu:spark_of_dawn_chestplate"
+      },
+      "items": [
+       "lu:spark_of_dawn_helmet",
+       "lu:spark_of_dawn_chestplate",
+       "lu:spark_of_dawn_leggings",
+       "lu:spark_of_dawn_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.golden_horns",
+       "icon": "lu:golden_horns_chestplate"
+      },
+      "items": [
+       "lu:golden_horns_helmet",
+       "lu:golden_horns_chestplate",
+       "lu:golden_horns_leggings",
+       "lu:golden_horns_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.ice_knight",
+       "icon": "lu:ice_knight_chestplate"
+      },
+      "items": [
+       "lu:ice_knight_helmet",
+       "lu:ice_knight_chestplate",
+       "lu:ice_knight_leggings",
+       "lu:ice_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.nature_knight",
+       "icon": "lu:nature_knight_chestplate"
+      },
+      "items": [
+       "lu:nature_knight_helmet",
+       "lu:nature_knight_chestplate",
+       "lu:nature_knight_leggings",
+       "lu:nature_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.lady_maria",
+       "icon": "lu:lady_maria_chestplate"
+      },
+      "items": [
+       "lu:lady_maria_helmet",
+       "lu:lady_maria_chestplate",
+       "lu:lady_maria_leggings",
+       "lu:lady_maria_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.lightning_knight",
+       "icon": "lu:lightning_knight_chestplate"
+      },
+      "items": [
+       "lu:lightning_knight_helmet",
+       "lu:lightning_knight_chestplate",
+       "lu:lightning_knight_leggings",
+       "lu:lightning_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.evocation_knight",
+       "icon": "lu:evocation_knight_chestplate"
+      },
+      "items": [
+       "lu:evocation_knight_helmet",
+       "lu:evocation_knight_chestplate",
+       "lu:evocation_knight_leggings",
+       "lu:evocation_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.golden_execution",
+       "icon": "lu:golden_execution_chestplate"
+      },
+      "items": [
+       "lu:golden_execution_helmet",
+       "lu:golden_execution_chestplate",
+       "lu:golden_execution_leggings",
+       "lu:golden_execution_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.evening_ghost",
+       "icon": "lu:evening_ghost_chestplate"
+      },
+      "items": [
+       "lu:evening_ghost_helmet",
+       "lu:evening_ghost_chestplate",
+       "lu:evening_ghost_leggings",
+       "lu:evening_ghost_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.dead_gladiator",
+       "icon": "lu:dead_gladiator_chestplate"
+      },
+      "items": [
+       "lu:dead_gladiator_helmet",
+       "lu:dead_gladiator_chestplate",
+       "lu:dead_gladiator_leggings",
+       "lu:dead_gladiator_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.fog_guard",
+       "icon": "lu:fog_guard_chestplate"
+      },
+      "items": [
+       "lu:fog_guard_helmet",
+       "lu:fog_guard_chestplate",
+       "lu:fog_guard_leggings",
+       "lu:fog_guard_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.twinned",
+       "icon": "lu:twinned_chestplate"
+      },
+      "items": [
+       "lu:twinned_helmet",
+       "lu:twinned_chestplate",
+       "lu:twinned_leggings",
+       "lu:twinned_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.blood_knight",
+       "icon": "lu:blood_knight_chestplate"
+      },
+      "items": [
+       "lu:blood_knight_helmet",
+       "lu:blood_knight_chestplate",
+       "lu:blood_knight_leggings",
+       "lu:blood_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.hero",
+       "icon": "lu:hero_chestplate"
+      },
+      "items": [
+       "lu:hero_helmet",
+       "lu:hero_chestplate",
+       "lu:hero_leggings",
+       "lu:hero_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.thief",
+       "icon": "lu:thief_chestplate"
+      },
+      "items": [
+       "lu:thief_helmet",
+       "lu:thief_chestplate",
+       "lu:thief_leggings",
+       "lu:thief_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.wandering_wizard",
+       "icon": "lu:wandering_wizard_chestplate"
+      },
+      "items": [
+       "lu:wandering_wizard_helmet",
+       "lu:wandering_wizard_chestplate",
+       "lu:wandering_wizard_leggings",
+       "lu:wandering_wizard_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.malenia",
+       "icon": "lu:malenia_chestplate"
+      },
+      "items": [
+       "lu:malenia_helmet",
+       "lu:malenia_chestplate",
+       "lu:malenia_leggings",
+       "lu:malenia_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.dark_cover",
+       "icon": "lu:dark_cover_chestplate"
+      },
+      "items": [
+       "lu:dark_cover_helmet",
+       "lu:dark_cover_chestplate",
+       "lu:dark_cover_leggings",
+       "lu:dark_cover_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.dragonslayer",
+       "icon": "lu:dragonslayer_chestplate"
+      },
+      "items": [
+       "lu:dragonslayer_helmet",
+       "lu:dragonslayer_chestplate",
+       "lu:dragonslayer_leggings",
+       "lu:dragonslayer_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.ornstein",
+       "icon": "lu:ornstein_chestplate"
+      },
+      "items": [
+       "lu:ornstein_helmet",
+       "lu:ornstein_chestplate",
+       "lu:ornstein_leggings",
+       "lu:ornstein_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.holy_knight",
+       "icon": "lu:holy_knight_chestplate"
+      },
+      "items": [
+       "lu:holy_knight_helmet",
+       "lu:holy_knight_chestplate",
+       "lu:holy_knight_leggings",
+       "lu:holy_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.fire_knight",
+       "icon": "lu:fire_knight_chestplate"
+      },
+      "items": [
+       "lu:fire_knight_helmet",
+       "lu:fire_knight_chestplate",
+       "lu:fire_knight_leggings",
+       "lu:fire_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight",
+       "icon": "lu:prismatic_knight_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_helmet",
+       "lu:prismatic_knight_chestplate",
+       "lu:prismatic_knight_leggings",
+       "lu:prismatic_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_holy",
+       "icon": "lu:prismatic_knight_holy_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_holy_helmet",
+       "lu:prismatic_knight_holy_chestplate",
+       "lu:prismatic_knight_holy_leggings",
+       "lu:prismatic_knight_holy_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_evocation",
+       "icon": "lu:prismatic_knight_evocation_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_evocation_helmet",
+       "lu:prismatic_knight_evocation_chestplate",
+       "lu:prismatic_knight_evocation_leggings",
+       "lu:prismatic_knight_evocation_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_nature",
+       "icon": "lu:prismatic_knight_nature_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_nature_helmet",
+       "lu:prismatic_knight_nature_chestplate",
+       "lu:prismatic_knight_nature_leggings",
+       "lu:prismatic_knight_nature_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_fire",
+       "icon": "lu:prismatic_knight_fire_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_fire_helmet",
+       "lu:prismatic_knight_fire_chestplate",
+       "lu:prismatic_knight_fire_leggings",
+       "lu:prismatic_knight_fire_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_ice",
+       "icon": "lu:prismatic_knight_ice_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_ice_helmet",
+       "lu:prismatic_knight_ice_chestplate",
+       "lu:prismatic_knight_ice_leggings",
+       "lu:prismatic_knight_ice_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_blood",
+       "icon": "lu:prismatic_knight_blood_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_blood_helmet",
+       "lu:prismatic_knight_blood_chestplate",
+       "lu:prismatic_knight_blood_leggings",
+       "lu:prismatic_knight_blood_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_lightning",
+       "icon": "lu:prismatic_knight_lightning_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_lightning_helmet",
+       "lu:prismatic_knight_lightning_chestplate",
+       "lu:prismatic_knight_lightning_leggings",
+       "lu:prismatic_knight_lightning_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.prismatic_knight_ender",
+       "icon": "lu:prismatic_knight_ender_chestplate"
+      },
+      "items": [
+       "lu:prismatic_knight_ender_helmet",
+       "lu:prismatic_knight_ender_chestplate",
+       "lu:prismatic_knight_ender_leggings",
+       "lu:prismatic_knight_ender_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.forgotten_trace",
+       "icon": "lu:forgotten_trace_chestplate"
+      },
+      "items": [
+       "lu:forgotten_trace_helmet",
+       "lu:forgotten_trace_chestplate",
+       "lu:forgotten_trace_leggings",
+       "lu:forgotten_trace_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.redeemer",
+       "icon": "lu:redeemer_chestplate"
+      },
+      "items": [
+       "lu:redeemer_helmet",
+       "lu:redeemer_chestplate",
+       "lu:redeemer_leggings",
+       "lu:redeemer_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.ronin",
+       "icon": "lu:ronin_chestplate"
+      },
+      "items": [
+       "lu:ronin_helmet",
+       "lu:ronin_chestplate",
+       "lu:ronin_leggings",
+       "lu:ronin_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.dark_lord",
+       "icon": "lu:dark_lord_chestplate"
+      },
+      "items": [
+       "lu:dark_lord_helmet",
+       "lu:dark_lord_chestplate",
+       "lu:dark_lord_leggings",
+       "lu:dark_lord_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.grave_sentinel",
+       "icon": "lu:grave_sentinel_chestplate"
+      },
+      "items": [
+       "lu:grave_sentinel_helmet",
+       "lu:grave_sentinel_chestplate",
+       "lu:grave_sentinel_leggings",
+       "lu:grave_sentinel_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.eclipse_soldier",
+       "icon": "lu:eclipse_soldier_chestplate"
+      },
+      "items": [
+       "lu:eclipse_soldier_helmet",
+       "lu:eclipse_soldier_chestplate",
+       "lu:eclipse_soldier_leggings",
+       "lu:eclipse_soldier_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.old_knight",
+       "icon": "lu:old_knight_chestplate"
+      },
+      "items": [
+       "lu:old_knight_helmet",
+       "lu:old_knight_chestplate",
+       "lu:old_knight_leggings",
+       "lu:old_knight_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.laminas",
+       "icon": "lu:lamina_heroi"
+      },
+      "items": [
+       "lu:lamina_evocador",
+       "lu:lamina_heroi",
+       "lu:lamina_valquiria",
+       "lu:lamina_senhor",
+       "lu:lamina_sentinela"
+      ]
+     }
+    ]
+   },
+   {
+    "category_name": "items",
+    "groups": [
+     {
+      "group_identifier": {
+       "name": "lu:itemGroup.name.materiais",
+       "icon": "lu:nucleo_lendario"
+      },
+      "items": [
+       "lu:essencia_sombria",
+       "lu:nucleo_lendario",
+       "lu:selo_evocador",
+       "lu:selo_heroi",
+       "lu:selo_valquiria",
+       "lu:selo_senhor",
+       "lu:selo_sentinela"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

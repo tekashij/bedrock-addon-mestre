@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:mjolnir"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "SSS",
+   "SNS",
+   " B "
+  ],
+  "key": {
+   "S": {
+    "item": "lu:voltite_shard"
+   },
+   "B": {
+    "item": "minecraft:blaze_rod"
+   },
+   "N": {
+    "item": "minecraft:nether_star"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:voltite_shard"
+   }
+  ],
+  "result": {
+   "item": "lu:mjolnir"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:holy_sword"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " C ",
+   " C ",
+   " S "
+  ],
+  "key": {
+   "C": {
+    "item": "lu:divinite_shard"
+   },
+   "S": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:divinite_shard"
+   },
+   {
+    "item": "minecraft:blaze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:holy_sword"
+  }
+ }
+}

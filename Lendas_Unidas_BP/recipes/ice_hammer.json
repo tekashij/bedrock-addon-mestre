@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ice_hammer"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " C ",
+   " C ",
+   " S "
+  ],
+  "key": {
+   "C": {
+    "item": "lu:ice_shard"
+   },
+   "S": {
+    "item": "minecraft:blaze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:ice_shard"
+   },
+   {
+    "item": "minecraft:blaze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:ice_hammer"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.second_layer": {
+   "geometry": "Geometry.second_layer",
+   "materials": [
+    {
+     "*": "Material.second_layer"
+    }
+   ],
+   "textures": [
+    "Texture.second_layer"
+   ]
+  }
+ }
+}

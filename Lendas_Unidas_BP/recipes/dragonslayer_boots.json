@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:dragonslayer_boots"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "X X",
+   "AMA"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:copper_ingot"
+   },
+   "A": {
+    "item": "minecraft:bone"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:bone"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:dragonslayer_boots",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.lu.fire_chakram.first": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      90,
+      60,
+      -40
+     ],
+     "position": [
+      4,
+      10,
+      4
+     ],
+     "scale": 1.5
+    },
+    "lu_x": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      -2.83,
+      2.88,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      164
+     ]
+    }
+   }
+  },
+  "animation.lu.fire_chakram.third": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      13,
+      -3
+     ]
+    },
+    "lu_x": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      0.0,
+      -3.0,
+      1.5
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.lu.fire_chakram.first_off": {
+   "loop": true,
+   "bones": {
+    "lu_root": {
+     "rotation": [
+      90,
+      -60,
+      40
+     ],
+     "position": [
+      -4,
+      10,
+      4
+     ],
+     "scale": 1.5
+    },
+    "lu_x": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      1.17,
+      2.88,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lu_y": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lu_z": {
+     "rotation": [
+      0,
+      0,
+      164
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:dragonslayer_helmet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "X X",
+   " M "
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:copper_ingot"
+   },
+   "A": {
+    "item": "minecraft:bone"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:bone"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:dragonslayer_helmet",
+   "count": 1
+  }
+ }
+}

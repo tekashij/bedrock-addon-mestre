@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:dark_cover_leggings"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "XMX",
+   "X X"
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:copper_ingot"
+   },
+   "A": {
+    "item": "minecraft:quartz"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:quartz"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:dark_cover_leggings",
+   "count": 1
+  }
+ }
+}

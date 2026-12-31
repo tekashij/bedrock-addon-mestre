@@ -1,0 +1,54 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lu:lamina_sentinela"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      "SNC",
+      " X "
+    ],
+    "key": {
+      "B": {
+        "item": "lu:garra_sombria"
+      },
+      "S": {
+        "item": "lu:voidstone_shard"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      },
+      "C": {
+        "item": "lu:nucleo_lendario"
+      },
+      "X": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "lu:garra_sombria"
+      },
+      {
+        "item": "lu:voidstone_shard"
+      },
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "lu:nucleo_lendario"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      }
+    ],
+    "result": {
+      "item": "lu:lamina_sentinela",
+      "count": 1
+    }
+  }
+}

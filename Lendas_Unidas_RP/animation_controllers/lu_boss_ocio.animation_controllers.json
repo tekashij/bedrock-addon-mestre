@@ -1,0 +1,446 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.lu.boss.evocador.ocio": {
+   "initial_state": "espera",
+   "states": {
+    "espera": {
+     "transitions": [
+      {
+       "olhar": "v.acao == 1 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "arma": "v.acao == 2 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "desdem": "v.acao == 3 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "bocejo": "v.acao == 4 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "rir": "v.acao == 5 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "olhar": {
+     "animations": [
+      "olhar"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "arma": {
+     "animations": [
+      "arma"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "desdem": {
+     "animations": [
+      "desdem"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "bocejo": {
+     "animations": [
+      "bocejo"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "rir": {
+     "animations": [
+      "rir"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.lu.boss.heroi.ocio": {
+   "initial_state": "espera",
+   "states": {
+    "espera": {
+     "transitions": [
+      {
+       "olhar": "v.acao == 1 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "arma": "v.acao == 2 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "pescoco": "v.acao == 3 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "bocejo": "v.acao == 4 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "olhar": {
+     "animations": [
+      "olhar"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "arma": {
+     "animations": [
+      "arma"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "pescoco": {
+     "animations": [
+      "pescoco"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "bocejo": {
+     "animations": [
+      "bocejo"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.lu.boss.valquiria.ocio": {
+   "initial_state": "espera",
+   "states": {
+    "espera": {
+     "transitions": [
+      {
+       "asas": "v.acao == 1 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "arma": "v.acao == 2 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "olhar": "v.acao == 3 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "pescoco": "v.acao == 4 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "desdem": "v.acao == 5 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "asas": {
+     "animations": [
+      "asas"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "arma": {
+     "animations": [
+      "arma"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "olhar": {
+     "animations": [
+      "olhar"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "pescoco": {
+     "animations": [
+      "pescoco"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "desdem": {
+     "animations": [
+      "desdem"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.lu.boss.senhor.ocio": {
+   "initial_state": "espera",
+   "states": {
+    "espera": {
+     "transitions": [
+      {
+       "desdem": "v.acao == 1 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "rir": "v.acao == 2 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "olhar": "v.acao == 3 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "pescoco": "v.acao == 4 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "arma": "v.acao == 5 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "desdem": {
+     "animations": [
+      "desdem"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "rir": {
+     "animations": [
+      "rir"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "olhar": {
+     "animations": [
+      "olhar"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "pescoco": {
+     "animations": [
+      "pescoco"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "arma": {
+     "animations": [
+      "arma"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.lu.boss.sentinela.ocio": {
+   "initial_state": "espera",
+   "states": {
+    "espera": {
+     "transitions": [
+      {
+       "olhar": "v.acao == 1 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "pescoco": "v.acao == 2 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "arma": "v.acao == 3 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      },
+      {
+       "rir": "v.acao == 4 && (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "olhar": {
+     "animations": [
+      "olhar"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "pescoco": {
+     "animations": [
+      "pescoco"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "arma": {
+     "animations": [
+      "arma"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "rir": {
+     "animations": [
+      "rir"
+     ],
+     "on_entry": [
+      "v.acao = 0;"
+     ],
+     "transitions": [
+      {
+       "espera": "q.all_animations_finished || !(!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive)"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  }
+ }
+}

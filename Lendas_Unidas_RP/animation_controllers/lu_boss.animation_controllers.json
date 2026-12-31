@@ -1,0 +1,430 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.lu.boss.evocador.luta": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "a": "v.attack_time > 0.0 && v.alt < 0.5"
+      },
+      {
+       "b": "v.attack_time > 0.0 && v.alt >= 0.5"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "a": {
+     "animations": [
+      "atacar"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "b": {
+     "animations": [
+      "atacar2"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "morto": {
+     "animations": [
+      "morrer"
+     ],
+     "transitions": [
+      {
+       "normal": "q.is_alive"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.evocador.dor": {
+   "initial_state": "ok",
+   "states": {
+    "ok": {
+     "transitions": [
+      {
+       "dor": "q.hurt_time > 0"
+      }
+     ]
+    },
+    "dor": {
+     "animations": [
+      "ferido"
+     ],
+     "transitions": [
+      {
+       "ok": "q.hurt_time <= 0 && q.all_animations_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.heroi.luta": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "a": "v.attack_time > 0.0 && v.alt < 0.5"
+      },
+      {
+       "b": "v.attack_time > 0.0 && v.alt >= 0.5"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "a": {
+     "animations": [
+      "atacar"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "b": {
+     "animations": [
+      "atacar2"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "morto": {
+     "animations": [
+      "morrer"
+     ],
+     "transitions": [
+      {
+       "normal": "q.is_alive"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.heroi.dor": {
+   "initial_state": "ok",
+   "states": {
+    "ok": {
+     "transitions": [
+      {
+       "dor": "q.hurt_time > 0"
+      }
+     ]
+    },
+    "dor": {
+     "animations": [
+      "ferido"
+     ],
+     "transitions": [
+      {
+       "ok": "q.hurt_time <= 0 && q.all_animations_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.valquiria.luta": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "a": "v.attack_time > 0.0 && v.alt < 0.5"
+      },
+      {
+       "b": "v.attack_time > 0.0 && v.alt >= 0.5"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "a": {
+     "animations": [
+      "atacar"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "b": {
+     "animations": [
+      "atacar2"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "morto": {
+     "animations": [
+      "morrer"
+     ],
+     "transitions": [
+      {
+       "normal": "q.is_alive"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.valquiria.dor": {
+   "initial_state": "ok",
+   "states": {
+    "ok": {
+     "transitions": [
+      {
+       "dor": "q.hurt_time > 0"
+      }
+     ]
+    },
+    "dor": {
+     "animations": [
+      "ferido"
+     ],
+     "transitions": [
+      {
+       "ok": "q.hurt_time <= 0 && q.all_animations_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.senhor.luta": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "a": "v.attack_time > 0.0 && v.alt < 0.5"
+      },
+      {
+       "b": "v.attack_time > 0.0 && v.alt >= 0.5"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "a": {
+     "animations": [
+      "atacar"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "b": {
+     "animations": [
+      "atacar2"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "morto": {
+     "animations": [
+      "morrer"
+     ],
+     "transitions": [
+      {
+       "normal": "q.is_alive"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.senhor.dor": {
+   "initial_state": "ok",
+   "states": {
+    "ok": {
+     "transitions": [
+      {
+       "dor": "q.hurt_time > 0"
+      }
+     ]
+    },
+    "dor": {
+     "animations": [
+      "ferido"
+     ],
+     "transitions": [
+      {
+       "ok": "q.hurt_time <= 0 && q.all_animations_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.sentinela.luta": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "a": "v.attack_time > 0.0 && v.alt < 0.5"
+      },
+      {
+       "b": "v.attack_time > 0.0 && v.alt >= 0.5"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "a": {
+     "animations": [
+      "atacar"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "b": {
+     "animations": [
+      "atacar2"
+     ],
+     "transitions": [
+      {
+       "morto": "!q.is_alive"
+      },
+      {
+       "normal": "q.all_animations_finished && v.attack_time <= 0.0"
+      }
+     ],
+     "on_exit": [
+      "v.alt = math.random(0.0,1.0);"
+     ],
+     "blend_transition": 0.2
+    },
+    "morto": {
+     "animations": [
+      "morrer"
+     ],
+     "transitions": [
+      {
+       "normal": "q.is_alive"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.lu.boss.sentinela.dor": {
+   "initial_state": "ok",
+   "states": {
+    "ok": {
+     "transitions": [
+      {
+       "dor": "q.hurt_time > 0"
+      }
+     ]
+    },
+    "dor": {
+     "animations": [
+      "ferido"
+     ],
+     "transitions": [
+      {
+       "ok": "q.hurt_time <= 0 && q.all_animations_finished"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

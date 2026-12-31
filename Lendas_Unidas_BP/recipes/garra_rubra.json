@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"lu:garra_rubra"},"tags":["crafting_table"],"pattern":["SSS","SNS"," B "],"key":{"S":{"item":"lu:divinite_shard"},"N":{"item":"minecraft:nether_star"},"B":{"item":"minecraft:blaze_rod"}},"unlock":[{"item":"lu:divinite_shard"}],"result":{"item":"lu:garra_rubra"}}}

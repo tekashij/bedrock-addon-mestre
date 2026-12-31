@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:twinned_boots"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "D D",
+   "EAE"
+  ],
+  "key": {
+   "E": {
+    "item": "lu:essencia_sombria"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "A": {
+    "item": "minecraft:emerald"
+   }
+  },
+  "unlock": [
+   {
+    "item": "lu:essencia_sombria"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:emerald"
+   }
+  ],
+  "result": {
+   "item": "lu:twinned_boots",
+   "count": 1
+  }
+ }
+}

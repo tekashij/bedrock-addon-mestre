@@ -1,0 +1,62 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "lu:lamina_senhor",
+   "materials": {
+    "default": "entity_alphatest",
+    "enchanted": "entity_alphatest_glint",
+    "glow": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/lu/chefes/lamina_senhor_default",
+    "enchanted": "textures/misc/enchanted_item_glint",
+    "glow": "textures/lu/chefes/lamina_senhor_glow"
+   },
+   "geometry": {
+    "default": "geometry.lu.obsidian_claymore"
+   },
+   "animations": {
+    "first": "animation.lu.mod.obsidian_claymore.first",
+    "third": "animation.lu.mod.obsidian_claymore.third",
+    "parado": "animation.lu.mod.obsidian_claymore.parado",
+    "golpe": "animation.lu.punho.obsidian_claymore",
+    "oculto": "animation.lu.oculto",
+    "magia": "animation.lu.magia.obsidian_claymore",
+    "first_off": "animation.lu.mod.obsidian_claymore.first_off"
+   },
+   "scripts": {
+    "initialize": [
+     "v.golpe = 0.0;",
+     "v.fora = 0.0;"
+    ],
+    "pre_animation": [
+     "v.golpe = c.owning_entity->v.attack_time;",
+     "v.fora = c.owning_entity->v.lu_fora ?? 0.0;"
+    ],
+    "animate": [
+     {
+      "first": "c.is_first_person && c.item_slot != 'off_hand'"
+     },
+     {
+      "first_off": "c.is_first_person && c.item_slot == 'off_hand'"
+     },
+     {
+      "third": "!c.is_first_person"
+     },
+     "parado",
+     {
+      "golpe": "c.is_first_person && v.golpe > 0.0 && c.item_slot != 'off_hand'"
+     },
+     {
+      "oculto": "v.fora > 0.5"
+     },
+     "magia"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.lu.mod.1"
+   ]
+  }
+ }
+}

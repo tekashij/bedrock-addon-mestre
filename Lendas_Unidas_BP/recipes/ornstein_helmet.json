@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ornstein_helmet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "XAX",
+   "X X",
+   " M "
+  ],
+  "key": {
+   "X": {
+    "item": "minecraft:gold_ingot"
+   },
+   "A": {
+    "item": "minecraft:brick"
+   },
+   "M": {
+    "item": "minecraft:diamond"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   },
+   {
+    "item": "minecraft:brick"
+   },
+   {
+    "item": "minecraft:diamond"
+   }
+  ],
+  "result": {
+   "item": "lu:ornstein_helmet",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:white_lily_staff"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "E",
+   "N",
+   "I"
+  ],
+  "key": {
+   "E": {
+    "item": "minecraft:lily_of_the_valley"
+   },
+   "N": {
+    "item": "minecraft:nether_star"
+   },
+   "I": {
+    "item": "minecraft:netherite_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:nether_star"
+   }
+  ],
+  "result": {
+   "item": "lu:white_lily_staff"
+  }
+ }
+}

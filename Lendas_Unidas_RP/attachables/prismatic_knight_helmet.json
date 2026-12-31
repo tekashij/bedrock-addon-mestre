@@ -1,0 +1,66 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "lu:prismatic_knight_helmet",
+   "materials": {
+    "default": "entity_alphatest",
+    "enchanted": "entity_alphatest_glint",
+    "glow": "entity_alphatest"
+   },
+   "textures": {
+    "enchanted": "textures/misc/enchanted_item_glint",
+    "default_0": "textures/lu/armor/prismatic_knight_q0",
+    "default_1": "textures/lu/armor/prismatic_knight_q1",
+    "default_2": "textures/lu/armor/prismatic_knight_q2",
+    "default_3": "textures/lu/armor/prismatic_knight_q3",
+    "default_4": "textures/lu/armor/prismatic_knight_q4",
+    "default_5": "textures/lu/armor/prismatic_knight_q5",
+    "default_6": "textures/lu/armor/prismatic_knight_q6",
+    "default_7": "textures/lu/armor/prismatic_knight_q7",
+    "default_8": "textures/lu/armor/prismatic_knight_q8",
+    "default_9": "textures/lu/armor/prismatic_knight_q9",
+    "default_10": "textures/lu/armor/prismatic_knight_q10",
+    "default_11": "textures/lu/armor/prismatic_knight_q11",
+    "default_12": "textures/lu/armor/prismatic_knight_q12",
+    "default_13": "textures/lu/armor/prismatic_knight_q13",
+    "default_14": "textures/lu/armor/prismatic_knight_q14",
+    "default_15": "textures/lu/armor/prismatic_knight_q15",
+    "default_16": "textures/lu/armor/prismatic_knight_q16",
+    "default_17": "textures/lu/armor/prismatic_knight_q17",
+    "default_18": "textures/lu/armor/prismatic_knight_q18",
+    "default_19": "textures/lu/armor/prismatic_knight_q19",
+    "glow_0": "textures/lu/armor/prismatic_knight_glow_q0",
+    "glow_1": "textures/lu/armor/prismatic_knight_glow_q1",
+    "glow_2": "textures/lu/armor/prismatic_knight_glow_q2",
+    "glow_3": "textures/lu/armor/prismatic_knight_glow_q3",
+    "glow_4": "textures/lu/armor/prismatic_knight_glow_q4",
+    "glow_5": "textures/lu/armor/prismatic_knight_glow_q5",
+    "glow_6": "textures/lu/armor/prismatic_knight_glow_q6",
+    "glow_7": "textures/lu/armor/prismatic_knight_glow_q7",
+    "glow_8": "textures/lu/armor/prismatic_knight_glow_q8",
+    "glow_9": "textures/lu/armor/prismatic_knight_glow_q9",
+    "glow_10": "textures/lu/armor/prismatic_knight_glow_q10",
+    "glow_11": "textures/lu/armor/prismatic_knight_glow_q11",
+    "glow_12": "textures/lu/armor/prismatic_knight_glow_q12",
+    "glow_13": "textures/lu/armor/prismatic_knight_glow_q13",
+    "glow_14": "textures/lu/armor/prismatic_knight_glow_q14",
+    "glow_15": "textures/lu/armor/prismatic_knight_glow_q15",
+    "glow_16": "textures/lu/armor/prismatic_knight_glow_q16",
+    "glow_17": "textures/lu/armor/prismatic_knight_glow_q17",
+    "glow_18": "textures/lu/armor/prismatic_knight_glow_q18",
+    "glow_19": "textures/lu/armor/prismatic_knight_glow_q19"
+   },
+   "geometry": {
+    "default": "geometry.lu.prismatic_knight_helmet"
+   },
+   "scripts": {
+    "parent_setup": "variable.helmet_layer_visible = 0.0;"
+   },
+   "render_controllers": [
+    "controller.render.lu_armor_anim",
+    "controller.render.lu_armor_anim_glow"
+   ]
+  }
+ }
+}

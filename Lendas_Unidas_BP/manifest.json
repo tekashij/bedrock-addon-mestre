@@ -1,0 +1,54 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Lendas Unidas 7.8 (Comportamento)",
+  "description": "Armaduras, armas lendárias e magia numa só add-on",
+  "uuid": "1f8c4bf0-c3fe-5f06-87ff-01eb6735eb92",
+  "version": [
+   7,
+   8,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   90
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "6383217b-f08e-5a6c-841a-4603588b22bc",
+   "version": [
+    7,
+    8,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "entry": "scripts/main.js",
+   "uuid": "fe51a5f6-20ed-5891-b82f-7a265a08871e",
+   "version": [
+    7,
+    8,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "56820e32-3b5f-5e43-ade9-0a6c12c0a6ba",
+   "version": [
+    7,
+    8,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.0.0"
+  }
+ ]
+}

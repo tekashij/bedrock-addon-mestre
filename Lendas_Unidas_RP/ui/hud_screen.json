@@ -1,0 +1,632 @@
+{
+ "namespace": "hud",
+ "boss_health_panel": {
+  "controls": [
+   {
+    "lu_barra_evocador": {
+     "type": "panel",
+     "size": [
+      240,
+      56
+     ],
+     "offset": [
+      0,
+      8
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_name": "#bossName",
+       "binding_type": "collection",
+       "binding_collection_name": "boss_bars"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#bossName = 'Arquimago Evocador')",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "fundo": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/evocador_fundo",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 1,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle"
+       }
+      },
+      {
+       "vida": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/evocador_vida",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 2,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "bindings": [
+         {
+          "binding_name": "#progress_percentage",
+          "binding_type": "collection",
+          "binding_collection_name": "boss_bars",
+          "binding_name_override": "#clip_ratio"
+         }
+        ],
+        "clip_direction": "left",
+        "clip_pixelperfect": false,
+        "uv": "@hud.lu_fluxo_evocador",
+        "uv_size": [
+         336,
+         18
+        ],
+        "disable_anim_fast_forward": true
+       }
+      },
+      {
+       "moldura": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/evocador_moldura",
+        "size": [
+         240,
+         56
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 3,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "uv": "@hud.lu_brilho_evocador",
+        "uv_size": [
+         480,
+         112
+        ],
+        "disable_anim_fast_forward": true
+       }
+      }
+     ]
+    }
+   },
+   {
+    "lu_barra_heroi": {
+     "type": "panel",
+     "size": [
+      240,
+      56
+     ],
+     "offset": [
+      0,
+      8
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_name": "#bossName",
+       "binding_type": "collection",
+       "binding_collection_name": "boss_bars"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#bossName = 'Herói Caído')",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "fundo": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/heroi_fundo",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 1,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle"
+       }
+      },
+      {
+       "vida": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/heroi_vida",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 2,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "bindings": [
+         {
+          "binding_name": "#progress_percentage",
+          "binding_type": "collection",
+          "binding_collection_name": "boss_bars",
+          "binding_name_override": "#clip_ratio"
+         }
+        ],
+        "clip_direction": "left",
+        "clip_pixelperfect": false,
+        "uv": "@hud.lu_fluxo_heroi",
+        "uv_size": [
+         336,
+         18
+        ],
+        "disable_anim_fast_forward": true
+       }
+      },
+      {
+       "moldura": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/heroi_moldura",
+        "size": [
+         240,
+         56
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 3,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "uv": "@hud.lu_brilho_heroi",
+        "uv_size": [
+         480,
+         112
+        ],
+        "disable_anim_fast_forward": true
+       }
+      }
+     ]
+    }
+   },
+   {
+    "lu_barra_valquiria": {
+     "type": "panel",
+     "size": [
+      240,
+      56
+     ],
+     "offset": [
+      0,
+      8
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_name": "#bossName",
+       "binding_type": "collection",
+       "binding_collection_name": "boss_bars"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#bossName = 'Malenia')",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "fundo": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/valquiria_fundo",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 1,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle"
+       }
+      },
+      {
+       "vida": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/valquiria_vida",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 2,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "bindings": [
+         {
+          "binding_name": "#progress_percentage",
+          "binding_type": "collection",
+          "binding_collection_name": "boss_bars",
+          "binding_name_override": "#clip_ratio"
+         }
+        ],
+        "clip_direction": "left",
+        "clip_pixelperfect": false,
+        "uv": "@hud.lu_fluxo_valquiria",
+        "uv_size": [
+         336,
+         18
+        ],
+        "disable_anim_fast_forward": true
+       }
+      },
+      {
+       "moldura": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/valquiria_moldura",
+        "size": [
+         240,
+         56
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 3,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "uv": "@hud.lu_brilho_valquiria",
+        "uv_size": [
+         480,
+         112
+        ],
+        "disable_anim_fast_forward": true
+       }
+      }
+     ]
+    }
+   },
+   {
+    "lu_barra_senhor": {
+     "type": "panel",
+     "size": [
+      240,
+      56
+     ],
+     "offset": [
+      0,
+      8
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_name": "#bossName",
+       "binding_type": "collection",
+       "binding_collection_name": "boss_bars"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#bossName = 'Senhor das Trevas')",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "fundo": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/senhor_fundo",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 1,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle"
+       }
+      },
+      {
+       "vida": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/senhor_vida",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 2,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "bindings": [
+         {
+          "binding_name": "#progress_percentage",
+          "binding_type": "collection",
+          "binding_collection_name": "boss_bars",
+          "binding_name_override": "#clip_ratio"
+         }
+        ],
+        "clip_direction": "left",
+        "clip_pixelperfect": false,
+        "uv": "@hud.lu_fluxo_senhor",
+        "uv_size": [
+         336,
+         18
+        ],
+        "disable_anim_fast_forward": true
+       }
+      },
+      {
+       "moldura": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/senhor_moldura",
+        "size": [
+         240,
+         56
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 3,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "uv": "@hud.lu_brilho_senhor",
+        "uv_size": [
+         480,
+         112
+        ],
+        "disable_anim_fast_forward": true
+       }
+      }
+     ]
+    }
+   },
+   {
+    "lu_barra_sentinela": {
+     "type": "panel",
+     "size": [
+      240,
+      56
+     ],
+     "offset": [
+      0,
+      8
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_name": "#bossName",
+       "binding_type": "collection",
+       "binding_collection_name": "boss_bars"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#bossName = 'Sentinela do Túmulo')",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "fundo": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/sentinela_fundo",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 1,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle"
+       }
+      },
+      {
+       "vida": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/sentinela_vida",
+        "size": [
+         168,
+         9
+        ],
+        "offset": [
+         0,
+         24
+        ],
+        "layer": 2,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "bindings": [
+         {
+          "binding_name": "#progress_percentage",
+          "binding_type": "collection",
+          "binding_collection_name": "boss_bars",
+          "binding_name_override": "#clip_ratio"
+         }
+        ],
+        "clip_direction": "left",
+        "clip_pixelperfect": false,
+        "uv": "@hud.lu_fluxo_sentinela",
+        "uv_size": [
+         336,
+         18
+        ],
+        "disable_anim_fast_forward": true
+       }
+      },
+      {
+       "moldura": {
+        "type": "image",
+        "texture": "textures/ui/lu_boss/sentinela_moldura",
+        "size": [
+         240,
+         56
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 3,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "uv": "@hud.lu_brilho_sentinela",
+        "uv_size": [
+         480,
+         112
+        ],
+        "disable_anim_fast_forward": true
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "lu_fluxo_evocador": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 336,
+  "fps": 10,
+  "easing": "linear"
+ },
+ "lu_fluxo_heroi": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 336,
+  "fps": 10,
+  "easing": "linear"
+ },
+ "lu_fluxo_valquiria": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 336,
+  "fps": 10,
+  "easing": "linear"
+ },
+ "lu_fluxo_senhor": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 336,
+  "fps": 10,
+  "easing": "linear"
+ },
+ "lu_fluxo_sentinela": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 336,
+  "fps": 10,
+  "easing": "linear"
+ },
+ "lu_brilho_evocador": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 480,
+  "fps": 9,
+  "easing": "linear"
+ },
+ "lu_brilho_heroi": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 480,
+  "fps": 9,
+  "easing": "linear"
+ },
+ "lu_brilho_valquiria": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 480,
+  "fps": 9,
+  "easing": "linear"
+ },
+ "lu_brilho_senhor": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 480,
+  "fps": 9,
+  "easing": "linear"
+ },
+ "lu_brilho_sentinela": {
+  "anim_type": "flip_book",
+  "initial_uv": [
+   0,
+   0
+  ],
+  "frame_count": 8,
+  "frame_step": 480,
+  "fps": 9,
+  "easing": "linear"
+ }
+}

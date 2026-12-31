@@ -1,0 +1,67 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "lu:chefe_heroi",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/lu/chefe_heroi"
+   },
+   "geometry": {
+    "default": "geometry.lu.chefe_heroi"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "animations": {
+    "parado": "animation.lu.boss.heroi.parado",
+    "andar": "animation.lu.boss.heroi.andar",
+    "atacar": "animation.lu.boss.heroi.atacar",
+    "atacar2": "animation.lu.boss.heroi.atacar2",
+    "ferido": "animation.lu.boss.heroi.ferido",
+    "morrer": "animation.lu.boss.heroi.morrer",
+    "luta": "controller.animation.lu.boss.heroi.luta",
+    "dor": "controller.animation.lu.boss.heroi.dor",
+    "fis_capa": "animation.lu.fisica.capa",
+    "olhar": "animation.lu.boss.heroi.olhar",
+    "arma": "animation.lu.boss.heroi.arma",
+    "pescoco": "animation.lu.boss.heroi.pescoco",
+    "bocejo": "animation.lu.boss.heroi.bocejo",
+    "ocio": "controller.animation.lu.boss.heroi.ocio"
+   },
+   "scripts": {
+    "initialize": [
+     "v.alt = 0.0;",
+     "v.acao = 0;",
+     "v.tempo = 0.0;",
+     "v.prox = math.random(3.0, 7.0);"
+    ],
+    "animate": [
+     "parado",
+     "andar",
+     "luta",
+     "dor",
+     "fis_capa",
+     "ocio"
+    ],
+    "pre_animation": [
+     "v.dt = math.clamp(q.delta_time, 0.0, 0.05);",
+     "v.alvo = math.clamp(q.modified_move_speed * 62.0 - q.vertical_speed * 6.0 + (q.is_sneaking ? 14.0 : 0.0), 0.0, 100.0);",
+     "v.vel = (v.vel ?? 0.0) + ((v.alvo - (v.ang ?? 0.0)) * 48.0 - (v.vel ?? 0.0) * 6.5) * v.dt;",
+     "v.ang = math.clamp((v.ang ?? 0.0) + v.vel * v.dt, -4.0, 108.0);",
+     "v.alvo_l = math.clamp(q.yaw_speed * 0.08, -20.0, 20.0);",
+     "v.vel_l = (v.vel_l ?? 0.0) + ((v.alvo_l - (v.lado ?? 0.0)) * 40.0 - (v.vel_l ?? 0.0) * 5.0) * v.dt;",
+     "v.lado = math.clamp((v.lado ?? 0.0) + v.vel_l * v.dt, -24.0, 24.0);",
+     "v.tempo = (!q.has_target && q.modified_move_speed < 0.08 && v.attack_time <= 0.0 && q.hurt_time <= 0 && q.is_alive) && v.acao == 0 ? v.tempo + q.delta_time : 0.0;",
+     "(v.tempo > v.prox) ? { v.acao = math.die_roll_integer(1, 1, 4); v.prox = math.random(5.0, 10.0); v.tempo = 0.0; };"
+    ]
+   },
+   "spawn_egg": {
+    "base_color": "#e8c04a",
+    "overlay_color": "#101010"
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lu:evocation_knight_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "XAX",
+      "X X",
+      "X X"
+    ],
+    "key": {
+      "X": {
+        "item": "minecraft:diamond"
+      },
+      "A": {
+        "item": "lu:avaricite_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "lu:avaricite_shard"
+      }
+    ],
+    "result": {
+      "item": "lu:evocation_knight_leggings",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:cloudsong"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   " B ",
+   " C "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:breeze_rod"
+   },
+   "B": {
+    "item": "minecraft:diamond"
+   },
+   "C": {
+    "item": "minecraft:breeze_rod"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:breeze_rod"
+   },
+   {
+    "item": "minecraft:diamond"
+   },
+   {
+    "item": "minecraft:breeze_rod"
+   }
+  ],
+  "result": {
+   "item": "lu:cloudsong"
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.lu.lightning_knight_boots",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "leftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "rightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftBoot",
+     "parent": "leftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        -0.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        0,
+        81
+       ],
+       "mirror": true,
+       "inflate": 0.007
+      },
+      {
+       "origin": [
+        -1,
+        4.5,
+        -3
+       ],
+       "size": [
+        6,
+        2,
+        6
+       ],
+       "uv": [
+        78,
+        32
+       ],
+       "inflate": 0.014
+      },
+      {
+       "origin": [
+        1,
+        1,
+        0.5
+       ],
+       "size": [
+        2,
+        6,
+        4
+       ],
+       "pivot": [
+        2,
+        4,
+        2.5
+       ],
+       "rotation": [
+        -22.5,
+        0,
+        0
+       ],
+       "uv": [
+        18,
+        110
+       ],
+       "inflate": 0.021
+      },
+      {
+       "origin": [
+        0,
+        2,
+        -4
+       ],
+       "size": [
+        4,
+        5,
+        3
+       ],
+       "pivot": [
+        2,
+        4.5,
+        -2.5
+       ],
+       "rotation": [
+        22.5,
+        0,
+        0
+       ],
+       "uv": [
+        110,
+        82
+       ],
+       "inflate": 0.028
+      }
+     ]
+    },
+    {
+     "name": "lightningBoltLeft",
+     "parent": "armorLeftBoot",
+     "pivot": [
+      5,
+      3,
+      0.5
+     ],
+     "rotation": [
+      24.14867,
+      20.70481,
+      9.00717
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5,
+        0,
+        -1.5
+       ],
+       "size": [
+        0,
+        6,
+        8
+       ],
+       "uv": [
+        88,
+        0
+       ],
+       "inflate": 0.035
+      }
+     ]
+    },
+    {
+     "name": "armorRightBoot",
+     "parent": "rightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        4.5,
+        -3
+       ],
+       "size": [
+        6,
+        2,
+        6
+       ],
+       "uv": [
+        78,
+        48
+       ],
+       "inflate": 0.042
+      },
+      {
+       "origin": [
+        -4.5,
+        -0.5,
+        -2.5
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        0,
+        81
+       ],
+       "inflate": 0.049
+      },
+      {
+       "origin": [
+        -3,
+        1,
+        0.5
+       ],
+       "size": [
+        2,
+        6,
+        4
+       ],
+       "pivot": [
+        -2,
+        4,
+        2.5
+       ],
+       "rotation": [
+        -22.5,
+        0,
+        0
+       ],
+       "uv": [
+        92,
+        109
+       ],
+       "inflate": 0.056
+      },
+      {
+       "origin": [
+        -4,
+        2,
+        -4
+       ],
+       "size": [
+        4,
+        5,
+        3
+       ],
+       "pivot": [
+        -2,
+        4.5,
+        -2.5
+       ],
+       "rotation": [
+        22.5,
+        0,
+        0
+       ],
+       "uv": [
+        104,
+        109
+       ],
+       "inflate": 0.0
+      }
+     ]
+    },
+    {
+     "name": "lightningBoltRight",
+     "parent": "armorRightBoot",
+     "pivot": [
+      -5,
+      3,
+      0.5
+     ],
+     "rotation": [
+      24.14867,
+      -20.70481,
+      -9.00717
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        -1.5
+       ],
+       "size": [
+        0,
+        6,
+        8
+       ],
+       "uv": [
+        20,
+        87
+       ],
+       "inflate": 0.007
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "lu:ashbringer_c"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   " B ",
+   " C "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:wither_skeleton_skull"
+   },
+   "B": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "C": {
+    "item": "minecraft:bone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:wither_skeleton_skull"
+   },
+   {
+    "item": "minecraft:netherite_ingot"
+   },
+   {
+    "item": "minecraft:bone"
+   }
+  ],
+  "result": {
+   "item": "lu:ashbringer_c"
+  }
+ }
+}
