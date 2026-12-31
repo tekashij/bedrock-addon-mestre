@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:prismatic_knight_evocation_boots","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_prismatic_knight_evocation_boots","minecraft:display_name":{"value":"item.lu:prismatic_knight_evocation_boots"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.feet","protection":3},"minecraft:durability":{"max_durability":9000},"minecraft:enchantable":{"slot":"armor_feet","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:diamond"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fPRISMÁTICA IMORTAL","§7Resistência: §fConjunto completo: não recebe dano nem morre","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:prismatic_knight_evocation_boots",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_prismatic"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_prismatic_knight_evocation_boots",
+      "minecraft:display_name": {
+        "value": "item.lu:prismatic_knight_evocation_boots"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 3
+      },
+      "minecraft:durability": {
+        "max_durability": 9000
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_feet",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:diamond"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fPRISMÁTICA IMORTAL",
+          "§7Resistência: §fConjunto completo: não recebe dano nem morre",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}

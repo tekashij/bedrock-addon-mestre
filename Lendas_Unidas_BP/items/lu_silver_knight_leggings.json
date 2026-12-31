@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:silver_knight_leggings","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_silver_knight_leggings","minecraft:display_name":{"value":"item.lu:silver_knight_leggings"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.legs","protection":4},"minecraft:durability":{"max_durability":1800},"minecraft:enchantable":{"slot":"armor_legs","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:iron_block"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fCOMUM","§7Resistência: §f9 golpes de dano 20","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:silver_knight_leggings",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_common"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_silver_knight_leggings",
+      "minecraft:display_name": {
+        "value": "item.lu:silver_knight_leggings"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 4
+      },
+      "minecraft:durability": {
+        "max_durability": 1800
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_block"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fCOMUM",
+          "§7Resistência: §f9 golpes de dano 20",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}

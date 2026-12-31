@@ -25,6 +25,7 @@ const SELOS = {
 };
 const ESPADAS = Object.fromEntries(Object.values(CHEFES).map((c) => [c.espada, c]));
 const PECAS = ["helmet", "chestplate", "leggings", "boots"];
+const chefesAtivos = new Map();
 // conjuntos normais que podem cair de mobs vanilla fortes
 export const COMUNS = ["chess_board_knight", "crucible_knight", "dawncrest", "dead_gladiator", "evening_ghost", "flesh_of_the_feaster", "fog_guard", "forgotten_trace", "gilded_hunt", "ornstein", "ronin", "silver_knight", "spark_of_dawn", "thief", "wandering_wizard", "wind_worshipper", "nature_knight"];
 
@@ -34,12 +35,18 @@ const fxChefe = (u, el, tipo, pos) => {
   try { u.dimension.spawnParticle(`lu:boss_${tipo}`, pos); }
   catch { fx(u.dimension, el, "burst", pos); }
 };
-const avisoChefe = (u, nome, fase, mensagem) => {
+const avisoChefe = (u, fase, mensagem) => {
   tentar("aviso chefe", () => {
     somChefe(u, "hit", 0.5);
+    const aviso = mensagem === "ataque forte" ? "lu.message.strong_attack" : "lu.message.phase_change";
     for (const p of u.dimension.getPlayers({ location: u.location, maxDistance: 32 })) {
-      try { p.onScreenDisplay?.setTitle(`§6${nome}`, { subtitle: `§cFase ${fase} — ${mensagem}`, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }); }
-      catch { world.sendMessage(`§6${nome} - Fase ${fase} | ${mensagem}`); }
+      try {
+        p.onScreenDisplay?.setTitle(
+          { translate: `entity.${u.typeId}.name` },
+          { subtitle: { rawtext: [{ translate: "lu.message.phase_label", with: [String(fase)] }, { text: " — " }, { translate: aviso }] }, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }
+        );
+      }
+      catch { world.sendMessage({ translate: "lu.message.phase_warning" }); }
     }
   });
 };
@@ -51,10 +58,16 @@ function somChefe(u, tipo, volume = 1) {
 }
 world.afterEvents.entitySpawn.subscribe(({ entity }) => tentar("aparição de chefe", () => {
   if (!CHEFES[entity.typeId]) return;
+  chefesAtivos.set(entity.id, entity);
   somChefe(entity, "appear", 1.2);
   fx(entity.dimension, CHEFES[entity.typeId].el, "ring", entity.location);
   fx(entity.dimension, CHEFES[entity.typeId].el, "burst", alto(entity.location, 1));
 }));
+if (world.afterEvents.entityLoad?.subscribe) {
+  world.afterEvents.entityLoad.subscribe(({ entity }) => {
+    if (CHEFES[entity.typeId]) chefesAtivos.set(entity.id, entity);
+  });
+}
 const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const alto = (p, h = 1) => soma(p, { x: 0, y: h, z: 0 });
 const roda = (c, g, r, h = 0) => ({ x: c.x + Math.cos(g) * r, y: c.y + h, z: c.z + Math.sin(g) * r });
@@ -70,7 +83,15 @@ function alvosDe(u, centro, raio) {
       if (e.matches({ families: ["animal"] })) return false;
       return e.getComponent("minecraft:health") && !e.getComponent("minecraft:is_tamed");
     });
-  return dim.getPlayers({ location: centro, maxDistance: raio }).filter((p) => p.getGameMode() !== GameMode.Creative && p.getGameMode() !== "Spectator");
+  if (!CHEFES[u.typeId]) return [];
+  const contribuicoes = danoPorJogador.get(u.id);
+  const jogadoresAtivos = contribuicoes
+    ? dim.getPlayers({ location: centro, maxDistance: raio }).filter((p) =>
+        contribuicoes.has(p.id) && p.getGameMode() !== GameMode.Creative && p.getGameMode() !== "Spectator")
+    : [];
+  const outrosChefes = dim.getEntities({ families: ["lu_chefe"], location: centro, maxDistance: raio })
+    .filter((e) => e.id !== u.id && CHEFES[e.typeId] && vivo(e));
+  return [...outrosChefes, ...jogadoresAtivos];
 }
 function ferir(u, e, dano) {
   if (!u.isValid || !e.isValid) return;
@@ -463,7 +484,7 @@ function sortearPoder(c, u, alvo, fase, estado) {
   return poder;
 }
 const relogio = new Map();
-// chefes são neutros: só usam poderes depois que um jogador bate neles
+// Chefes enfrentam outros chefes próximos; jogador só entra no alvo após causar dano.
 const provocado = new Map();
 const maleniaAtingida = new Map();
 const danoPorJogador = new Map();
@@ -500,21 +521,28 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage })
   else if (CHEFES[u.typeId] && jogador(e) && provocado.has(u.id)) provocado.set(u.id, system.currentTick);
 }));
 system.runInterval(() => {
-  const vistos = new Set();
-  for (const p of world.getAllPlayers()) tentar("chefes", () => {
-    for (const u of p.dimension.getEntities({ families: ["lu_chefe"], location: p.location, maxDistance: 40 })) {
-      if (vistos.has(u.id)) continue;
-      vistos.add(u.id);
+  for (const p of world.getAllPlayers()) tentar("localizar chefes próximos", () => {
+    for (const u of p.dimension.getEntities({ families: ["lu_chefe"], location: p.location, maxDistance: 64 })) {
+      chefesAtivos.set(u.id, u);
+    }
+  });
+  for (const [id, u] of chefesAtivos) tentar("chefes", () => {
+      if (!u.isValid) {
+        chefesAtivos.delete(id);
+        return;
+      }
       const c = CHEFES[u.typeId];
-      if (!c || !vivo(u)) continue;
+      if (!c || !vivo(u)) {
+        chefesAtivos.delete(id);
+        return;
+      }
       if (system.currentTick - (provocado.get(u.id) ?? -CALMA) >= CALMA) {
         provocado.delete(u.id);
         danoPorJogador.delete(u.id);
         musicaEm.delete(u.id);
-        continue;
       }
       const alvo = escolherAlvo(u);
-      if (!alvo) continue;
+      if (!alvo) return;
       if (system.currentTick - (musicaEm.get(u.id) ?? -1000) >= 200) {
         somChefe(u, "music", 0.28);
         musicaEm.set(u.id, system.currentTick);
@@ -528,7 +556,7 @@ system.runInterval(() => {
       if (fase > est.fase) {
         est.fase = fase; est.t = system.currentTick + 50; est.n = 0;
         anima("rugido"); efeito(u, "resistance", 40, 3); efeito(u, "slowness", 40, 6);
-        avisoChefe(u, c.nome, fase, "mudança de fase");
+        avisoChefe(u, fase, "mudança de fase");
         if (u.typeId === "lu:chefe_valquiria") {
           efeito(u, "strength", 200, 2);
           efeito(u, "speed", 200, 1);
@@ -537,9 +565,10 @@ system.runInterval(() => {
         }
         som(u.dimension, `lu.${c.el}.cast`, u.location, 2, 0.6);
         depois(14, () => vivo(u) && golpe(u, c.el, { ...u.location }, 7, 6, (x) => { const d = plano(u.location, x.location); empurra(x, d.x * 2.5, d.z * 2.5, 0.6); }));
-        world.sendMessage(`§4§l${c.nome}§r§c ${c.falas[fase - 2]}`);
+        const fala = c.falas[fase - 2];
+        if (fala) world.sendMessage({ translate: `lu.boss.phase.${SOM_CHEFE[u.typeId]}.${fase}` });
         if (fase === 3) depois(30, () => { if (vivo(u)) curar(u, (v?.effectiveMax ?? 0) * 0.2); });
-        continue;
+        return;
       }
       if (est.fase > 1) { efeito(u, "speed", 15, est.fase - 2); fx(u.dimension, c.el, "aura", u.location); }
       if (u.typeId === "lu:chefe_valquiria") {
@@ -551,8 +580,8 @@ system.runInterval(() => {
           est.recuoAte = agora + 10;
         }
         if (distancia > 8 && agora % 10 === 0) efeito(u, "slowness", 12, 0);
-        if (ocupada || agora < est.t) continue;
-        if (distancia > 11) { est.t = agora + 10; continue; }
+        if (ocupada || agora < est.t) return;
+        if (distancia > 11) { est.t = agora + 10; return; }
 
         const revidou = agora - (maleniaAtingida.get(u.id) ?? -1000) <= 16 && distancia < 7;
         const saudeAlvo = alvo.getComponent("minecraft:health");
@@ -589,11 +618,11 @@ system.runInterval(() => {
         anima(P.anim ?? poder);
         som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
         fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-        if (P.dur >= 42) avisoChefe(u, c.nome, fase, "ataque forte");
+        if (P.dur >= 42) avisoChefe(u, fase, "ataque forte");
         tentar(poder, () => P.usar(u, c.el, alvo, fase));
-        continue;
+        return;
       }
-      if (system.currentTick < est.t) continue;
+      if (system.currentTick < est.t) return;
       const poder = sortearPoder(c, u, alvo, est.fase, est), P = PODERES[poder];
       est.n++;
       const recarga = u.typeId === "lu:chefe_senhor" ? [55, 24, 18][est.fase - 1] : [70, 45, 22][est.fase - 1];
@@ -604,9 +633,8 @@ system.runInterval(() => {
       efeito(u, "slowness", P.dur, 6);
       som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
       fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-      if (P.dur >= 42) avisoChefe(u, c.nome, est.fase, "ataque forte");
+      if (P.dur >= 42) avisoChefe(u, est.fase, "ataque forte");
       tentar(poder, () => P.usar(u, c.el, alvo, est.fase));
-    }
   });
 }, 5);
 
@@ -633,7 +661,7 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar("item d
     const pos = { x: p.location.x + (v.x / n) * 5, y: p.location.y + 0.5, z: p.location.z + (v.z / n) * 5 };
     const chefe = p.dimension.spawnEntity(SELOS[id], pos);
     espera.set(chave, system.currentTick + 100);
-    world.sendMessage(`§4§l${CHEFES[chefe.typeId].nome}§r§c despertou!`);
+    p.sendMessage({ translate: "lu.message.boss_summoned" });
     if (p.getGameMode() !== GameMode.Creative) {
       const inv = p.getComponent("minecraft:inventory").container, i = p.selectedSlotIndex, item = inv.getItem(i);
       if (item?.typeId === id) { if (item.amount > 1) { item.amount--; inv.setItem(i, item); } else inv.setItem(i, undefined); }
@@ -665,6 +693,7 @@ const PECA = { "minecraft:wither_skeleton": 0.04, "minecraft:vindicator": 0.05, 
 const sorteia = (a) => a[Math.floor(Math.random() * a.length)];
 world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tentar("drop", () => {
   if (!e) return;
+  chefesAtivos.delete(e.id);
   for (const invocado of convocados.get(e.id) ?? []) if (invocado.isValid) tentar("limpeza de invocação", () => invocado.remove());
   convocados.delete(e.id);
   relogio.delete(e.id);
@@ -679,13 +708,13 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
   if (c) {
     somChefe(e, "death", 1.3);
     for (const p of dim.getPlayers({ location: pos, maxDistance: 32 })) {
-      tentar("título de vitória", () => p.onScreenDisplay.setTitle(`§6${c.nome} derrotado`, { subtitle: "§eRecompensa obtida", fadeInDuration: 0, stayDuration: 60, fadeOutDuration: 15 }));
+      tentar("título de vitória", () => p.onScreenDisplay.setTitle({ translate: "lu.message.boss_defeated" }, { subtitle: { translate: "lu.message.reward_received" }, fadeInDuration: 0, stayDuration: 60, fadeOutDuration: 15 }));
     }
     for (let i = 0; i < 10; i++) fx(dim, c.el, "burst", roda(pos, i * 0.628, 2.5, 0.5 + (i % 3) * 0.4));
     for (const p of PECAS) solta(`lu:${c.set}_${p}`);
     solta(c.drop ?? c.espada);
     solta("lu:nucleo_lendario", 2);
-    world.sendMessage(`§6§l${c.nome}§r§e foi derrotado!`);
+    world.sendMessage({ translate: "lu.message.boss_defeated" });
     return;
   }
   // materiais vanilla só caem quando um jogador mata (evita fazenda automática)
@@ -701,6 +730,7 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   for (const key of espera.keys()) if (key.startsWith(`${playerId}|`)) espera.delete(key);
 });
 world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => {
+  chefesAtivos.delete(removedEntityId);
   const invocados = convocados.get(removedEntityId);
   if (invocados) for (const invocado of invocados) if (invocado.isValid) tentar("limpeza após remoção", () => invocado.remove());
   convocados.delete(removedEntityId);

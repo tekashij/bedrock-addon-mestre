@@ -1,1 +1,56 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:underlightangler","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_underlightangler","minecraft:display_name":{"value":"item.lu:underlightangler"},"minecraft:max_stack_size":1,"minecraft:damage":12,"minecraft:durability":{"max_durability":1800},"minecraft:hand_equipped":true,"minecraft:enchantable":{"slot":"sword","value":18},"minecraft:repairable":{"repair_items":[{"items":["minecraft:netherite_ingot"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:cooldown":{"category":"lu_underlightangler","duration":5},"minecraft:tags":{"tags":["minecraft:is_sword"]},"minecraft:allow_off_hand":true,"minecraft:lore":{"value":["§7Categoria: §fARMA LENDÁRIA","§7Dano base: §f12","§7Habilidade: §fHabilidade lendária registrada no script"]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:underlightangler",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_weapons"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_underlightangler",
+      "minecraft:display_name": {
+        "value": "item.lu:underlightangler"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 12,
+      "minecraft:durability": {
+        "max_durability": 1800
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 18
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:cooldown": {
+        "category": "lu_underlightangler",
+        "duration": 5
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword"
+        ]
+      },
+      "minecraft:allow_off_hand": true,
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §bARMA RARA",
+          "§7Dano: §f12",
+          "§7Habilidade: §fFisga até 4 inimigos e solta um maremoto",
+          "§7Recarga: §f5 s"
+        ]
+      }
+    }
+  }
+}

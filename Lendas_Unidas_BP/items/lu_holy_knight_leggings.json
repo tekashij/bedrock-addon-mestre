@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:holy_knight_leggings","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_holy_knight_leggings","minecraft:display_name":{"value":"item.lu:holy_knight_leggings"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.legs","protection":6},"minecraft:durability":{"max_durability":9000},"minecraft:enchantable":{"slot":"armor_legs","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:iron_ingot"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fADM","§7Resistência: §fCriativo: 35 golpes de espada de 25","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:holy_knight_leggings",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_adm"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_holy_knight_leggings",
+      "minecraft:display_name": {
+        "value": "item.lu:holy_knight_leggings"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 6
+      },
+      "minecraft:durability": {
+        "max_durability": 9000
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fADM",
+          "§7Resistência: §fCriativo: 35 golpes de espada de 25",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}

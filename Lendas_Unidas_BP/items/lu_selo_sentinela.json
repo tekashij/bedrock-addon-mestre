@@ -1,22 +1,29 @@
 {
- "format_version": "1.21.90",
- "minecraft:item": {
-  "description": {
-   "identifier": "lu:selo_sentinela",
-   "menu_category": {
-    "category": "items"
-   }
-  },
-  "components": {
-   "minecraft:icon": "lu_selo_sentinela",
-   "minecraft:display_name": {
-    "value": "item.lu:selo_sentinela"
-   },
-   "minecraft:max_stack_size": 16,
-   "minecraft:cooldown": {
-    "category": "selo_sentinela",
-    "duration": 5
-   }
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:selo_sentinela",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.lu_materials"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_selo_sentinela",
+      "minecraft:display_name": {
+        "value": "item.lu:selo_sentinela"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:cooldown": {
+        "category": "selo_sentinela",
+        "duration": 5
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §eSELO DE CHEFE",
+          "§7Use para invocar a Sentinela do Túmulo. Consumido no sobrevivência."
+        ]
+      }
+    }
   }
- }
 }

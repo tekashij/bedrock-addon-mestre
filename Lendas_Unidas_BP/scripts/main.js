@@ -1,7 +1,8 @@
 import "./chefes.js";
 import "./resistencia.js";
 // Lendas Unidas: poderes, golpes, passivas e efeitos próprios
-import { world, system, EquipmentSlot, GameMode, MolangVariableMap } from "@minecraft/server";
+import { world, system, EquipmentSlot, GameMode, ItemStack, MolangVariableMap } from "@minecraft/server";
+import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { ARMAS, CONJUNTOS } from "./dados.js";
 import { ARMAS_MOD, VIS, ARREMESSO } from "./dados_mod.js";
 
@@ -449,7 +450,9 @@ function arremessar(p, k, el, dano, aoAcertar, noFim) {
 }
 GOLPES["lu:machado_runico"] = (p, e, a) => {
   const n = contar(p, "lu:machado_runico", 3);
-  p.onScreenDisplay.setActionBar(`§eRunas ${"◆".repeat(n)}§8${"◇".repeat(3 - n)}`);
+  p.onScreenDisplay.setActionBar({
+    rawtext: [{ translate: "lu.hud.runes", with: [String(n)] }, { text: ` §e${"◆".repeat(n)}§8${"◇".repeat(3 - n)}` }]
+  });
   for (let i = 0; i < n; i++) marca(p.dimension, "machado_runico", alto(e.location, 2 + i * 0.4));
   if (n < 3) return;
   const pos = { ...e.location };
@@ -537,14 +540,42 @@ function gastar(p, custo) {
   }
 }
 
+async function abrirGuia(p) {
+  const capitulos = [
+    ["lu.guide.chapter.armor", "lu.guide.page.armor"],
+    ["lu.guide.chapter.weapons", "lu.guide.page.weapons"],
+    ["lu.guide.chapter.bosses", "lu.guide.page.bosses"],
+    ["lu.guide.chapter.seals", "lu.guide.page.seals"],
+    ["lu.guide.chapter.recipes", "lu.guide.page.recipes"]
+  ];
+  try {
+    const menu = new ActionFormData()
+      .title({ translate: "lu.guide.title" })
+      .body({ translate: "lu.guide.body" })
+      .button({ translate: capitulos[0][0] })
+      .button({ translate: capitulos[1][0] })
+      .button({ translate: capitulos[2][0] })
+      .button({ translate: capitulos[3][0] })
+      .button({ translate: capitulos[4][0] });
+    const resposta = await menu.show(p);
+    if (resposta.canceled || resposta.selection === undefined) return;
+    const [titulo, texto] = capitulos[resposta.selection];
+    const pagina = new MessageFormData()
+      .title({ translate: titulo })
+      .body({ translate: texto })
+      .button1({ translate: "lu.guide.back" })
+      .button2({ translate: "lu.guide.close" });
+    const acao = await pagina.show(p);
+    if (!acao.canceled && acao.selection === 0) await abrirGuia(p);
+  } catch (erro) {
+    console.warn(`[Lendas] guia interativo: ${erro}`);
+  }
+}
+
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const id = itemStack.typeId, a = ARMAS[id], fazer = HABILIDADES[id];
   if (id === "lu:guia_lendas") {
-    tentar("guia", () => {
-      p.onScreenDisplay?.setActionBar("§6Guia Lendas Unidas");
-      world.sendMessage("§eGuia: §fUse as lâminas de chefe para habilidades. Bosses: §cMalenia §7> §5Senhor das Trevas §7> §dSentinela §7> §6Herói §7> §3Evocador.");
-      world.sendMessage("§eReceitas: §fmesa de trabalho; armaduras de chefe são drops garantidos. Conjuntos ADM/prismáticos são criativo.");
-    });
+    void abrirGuia(p);
     return;
   }
   if (!a || !fazer) return;
@@ -559,6 +590,18 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
     som(p.dimension, `lu.${a.el}.cast`, p.location);
     gastar(p, 2);
   });
+});
+world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+  if (!initialSpawn || player.getDynamicProperty("lu:guia_entregue")) return;
+  system.run(() => tentar("entrega do guia", () => {
+    if (!player.isValid) return;
+    const inventario = player.getComponent("minecraft:inventory")?.container;
+    if (!inventario) throw new Error("inventário do jogador indisponível");
+    const restante = inventario.addItem(new ItemStack("lu:guia_lendas", 1));
+    if (restante) player.dimension.spawnItem(restante, player.location);
+    player.setDynamicProperty("lu:guia_entregue", true);
+    player.sendMessage({ translate: "lu.message.guide_received" });
+  }));
 });
 
 // golpe corpo a corpo: movimento e efeito próprios de cada arma
@@ -670,20 +713,35 @@ function atualizaBarra() {
       if (!ant || ant.id !== id) naMao.set(p.id, { id, t: system.currentTick });
       if (!a) return;
       const novo = system.currentTick - naMao.get(p.id).t < 60;
-      if (novo) return p.onScreenDisplay.setActionBar(`§6⚔ §l${a.nome}§r §6⚔\n§7${a.desc}`);
+      const armaKey = `item.${id}`;
+      const descricaoKey = `lu.weapon.${id.slice(3)}.desc`;
+      if (novo) return p.onScreenDisplay.setActionBar({
+        rawtext: [{ text: "§6⚔ §l" }, { translate: armaKey }, { text: "§r §6⚔\n§7" }, { translate: descricaoKey }]
+      });
       const lista = a.habs, n = lista ? escolha(p, id) : 0;
       const passo = combo.get(p.id), vivo = passo && passo.id === id && system.currentTick - passo.t < 30;
       const golpes = vivo ? passo.n + 1 : 0;
-      let texto = `§6⚔ §f${a.nome} §8| §eCombo ${"§6◆".repeat(golpes)}${"§8◇".repeat(3 - golpes)}`;
+      const linhas = [
+        { text: "§6⚔ " },
+        { translate: armaKey },
+        { text: ` §8| §eCombo ${"§6◆".repeat(golpes)}${"§8◇".repeat(3 - golpes)}` }
+      ];
       if (a.tipo !== "golpe") {
         const falta = (recargas.get(`${p.id}|${id}`) ?? 0) - system.currentTick;
-        const poder = lista ? `§e${lista[n][0]} §7[${n + 1}/${lista.length}]` : "§ePoder";
+        linhas.push({ text: "\n§e" });
+        if (lista) {
+          linhas.push({ translate: `lu.weapon.${id.slice(3)}.ability.${n}` }, { text: ` §7[${n + 1}/${lista.length}]` });
+        } else {
+          linhas.push({ translate: "lu.hud.power" });
+        }
         if (falta > 0) {
           const cheias = Math.max(0, Math.min(12, Math.round(12 * (1 - falta / (a.recarga * 20)))));
-          texto += `\n${poder} §6${"▮".repeat(cheias)}§8${"▮".repeat(12 - cheias)} §f${Math.ceil(falta / 20)}s`;
-        } else texto += `\n${poder} §a✔ PRONTO`;
+          linhas.push({ text: ` §6${"▮".repeat(cheias)}§8${"▮".repeat(12 - cheias)} §f${Math.ceil(falta / 20)}s` });
+        } else {
+          linhas.push({ text: " §a✔ " }, { translate: "lu.hud.ready" });
+        }
       }
-      p.onScreenDisplay.setActionBar(texto);
+      p.onScreenDisplay.setActionBar({ rawtext: linhas });
     });
   }
 }
@@ -1173,7 +1231,7 @@ function atualizaAgachado() {
     if (!a?.habs || a.habs.length < 2) return;
     const n = (escolha(p, id) + 1) % a.habs.length;
     escolhas.set(`${p.id}|${id}`, n);
-    p.onScreenDisplay.setTitle(" ", { subtitle: `§6${a.habs[n][0]}`, fadeInDuration: 0, stayDuration: 25, fadeOutDuration: 8 });
+    p.onScreenDisplay.setTitle(" ", { subtitle: { translate: `lu.weapon.${id.slice(3)}.ability.${n}` }, fadeInDuration: 0, stayDuration: 25, fadeOutDuration: 8 });
     som(p.dimension, `lu.${a.el}.hit`, p.location, 0.5, 1.4 + n * 0.2);
   });
 }

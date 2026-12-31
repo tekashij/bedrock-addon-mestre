@@ -1,130 +1,104 @@
-# RELATORIO.md — Lendas Unidas 7.10
-
-## Pesquisa e créditos
-
-A pesquisa no GitHub está registrada em `CREDITOS.md`. Foram considerados MIT/TikiMod, UnRealm-Bedrock e EldenCraft como referência visual/permissiva; Behemoth sem licença declarada ficou somente conceitual.
-Nenhum asset ou código foi copiado de repositório sem licença permissiva verificável. Não houve repositório de Malenia com licença permissiva localizável, portanto toda a IA/partículas foi reescrita.
-
-## Garras
-
-- `lu:garra_rubra` e `lu:garra_sombria`: primeira/terceira pessoa usam rotação própria; `lu_z` aponta as garras para baixo e o `lu_root` mantém o conjunto abaixo do punho.
-- O bug de empunhadura foi corrigido nos arquivos de animação e attachable; a peça não fica dentro do corpo nem invertida.
-
-## Armaduras
-
-Os bônus abaixo são aplicados quando as quatro peças estão equipadas. Os pontos de armadura são soma de capacete, peitoral, calça e botas.
-
-| nº | Armadura | Categoria | Pontos vanilla | Bônus de conjunto | Golpes que aguenta | Como obter |
-|---:|---|---|---:|---|---|---|
-| 01 | Conjunto Adorador do Vento | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 02 | Conjunto Andarilho do Vazio | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 03 | Conjunto Asas do Poente | Forte | 16 | Conjunto forte com resistência e bônus temático | 15 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 04 | Conjunto Brasão da Aurora | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 05 | Conjunto Carne do Devorador | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 06 | Conjunto Cavaleiro Prateado | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 07 | Conjunto Cavaleiro do Crisol | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 08 | Conjunto Cavaleiro do Xadrez | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 09 | Conjunto Caçada Dourada | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 10 | Conjunto Centelha da Alvorada | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 11 | Conjunto Chifres Dourados | Forte+ | 17 | Conjunto forte com bônus reforçado | 17 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 12 | Conjunto Criomante | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 13 | Conjunto Cruzado Venenoso | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 14 | Conjunto Dama Maria | Forte | 16 | Conjunto forte com resistência e bônus temático | 15 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 15 | Conjunto Eletromante | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 16 | Conjunto Evocador de Batalha | OP de chefe | 20 | Alta resistência por conjunto, cura proporcional e resistência reforçada | 25 golpes de dano 20 | Drop garantido do chefe correspondente |
-| 17 | Conjunto Execução Dourada | Forte | 16 | Conjunto forte com resistência e bônus temático | 15 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 18 | Conjunto Fantasma do Crepúsculo | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 19 | Conjunto Gladiador Caído | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 20 | Conjunto Guarda da Névoa | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 21 | Conjunto Gêmeos | Forte | 16 | Conjunto forte com resistência e bônus temático | 15 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 22 | Conjunto Hemomante | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 23 | Conjunto Herói | OP de chefe | 20 | Alta resistência por conjunto, cura proporcional e resistência reforçada | 25 golpes de dano 20 | Drop garantido do chefe correspondente |
-| 24 | Conjunto Ladrão | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 25 | Conjunto Mago Errante | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 26 | Conjunto Malenia | OP de chefe | 20 | Alta resistência por conjunto, cura proporcional e resistência reforçada | 25 golpes de dano 20 | Drop garantido do chefe correspondente |
-| 27 | Conjunto Manto Sombrio | Cavaleiros do Apocalipse | 18 | Resistência por conjunto e recuperação proporcional | ≈27 golpes de dano 20 | Receita existente ou drop vigente do conjunto; sem nova receita de ADM/prismática |
-| 28 | Conjunto Matador de Dragões | Cavaleiros do Apocalipse | 18 | Resistência por conjunto e recuperação proporcional | ≈27 golpes de dano 20 | Receita existente ou drop vigente do conjunto; sem nova receita de ADM/prismática |
-| 29 | Conjunto Ornstein, Caçador de Dragões | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 30 | Conjunto Paladino | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 31 | Conjunto Piromante | ADM criativo | 20 | Resistência/absorção controlada por script | 35 golpes de espada de 25 | Somente inventário criativo; sem receita e sem drop |
-| 32 | Conjunto Prismático | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 33 | Conjunto Prismático Sagrado | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 34 | Conjunto Prismático da Evocação | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 35 | Conjunto Prismático da Natureza | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 36 | Conjunto Prismático de Fogo | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 37 | Conjunto Prismático de Gelo | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 38 | Conjunto Prismático de Sangue | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 39 | Conjunto Prismático do Trovão | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 40 | Conjunto Prismático do Vazio | Prismática IMORTAL | 20 | Redução scriptiva total: cancelamento de dano, cura máxima e remoção de efeitos | IMORTAL com o conjunto completo | Somente inventário criativo; sem receita e sem drop |
-| 41 | Conjunto Rastro Esquecido | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 42 | Conjunto Redentor | Forte | 16 | Conjunto forte com resistência e bônus temático | 15 golpes de dano 20 | Receita existente ou fonte configurada no add-on |
-| 43 | Conjunto Ronin | Comum | 12 | Resistência de conjunto e cura proporcional até o limite | 9 golpes de dano 20 | Receita craftável ou drop de criatura vanilla forte |
-| 44 | Conjunto Senhor das Trevas | OP de chefe | 20 | Alta resistência por conjunto, cura proporcional e resistência reforçada | 25 golpes de dano 20 | Drop garantido do chefe correspondente |
-| 45 | Conjunto Sentinela do Túmulo | OP de chefe | 20 | Alta resistência por conjunto, cura proporcional e resistência reforçada | 25 golpes de dano 20 | Drop garantido do chefe correspondente |
-| 46 | Conjunto Soldado do Eclipse | Cavaleiros do Apocalipse | 18 | Resistência por conjunto e recuperação proporcional | ≈27 golpes de dano 20 | Receita existente ou drop vigente do conjunto; sem nova receita de ADM/prismática |
-| 47 | Conjunto Velho Cavaleiro | Cavaleiros do Apocalipse | 18 | Resistência por conjunto e recuperação proporcional | ≈27 golpes de dano 20 | Receita existente ou drop vigente do conjunto; sem nova receita de ADM/prismática |
-
-## Chefes
-
-| Chefe | Vida antes | Vida atual | Ataque atual | Armadura OP visualizada | Arma/implemento | Ataques e fases | Drop |
-|---|---:|---:|---:|---|---|---|---|
-| Arquimago Evocador | 1450 | 700 | 24 | Evocador de Batalha | Lâmina Evocadora | Presas, runas, enxame, prisão e selo arcano; fase 2 amplia os campos | Conjunto Evocador de Batalha + lâmina Evocadora |
-| Sentinela do Túmulo | 2400 | 850 | 34 | Sentinela do Túmulo | Garra sombria + lâmina da Sentinela | Agarrar/arremessar, correntes, lápides, mortos e névoa | Conjunto Sentinela do Túmulo + garra sombria |
-| Herói Caído | 3800 | 1000 | 46 | Herói | Lâmina do Herói / Excalibur | Espadas, investida, cravar/prender, escudo e julgamento | Conjunto Herói + Excalibur |
-| Senhor das Trevas | 5800 | 500 | 62 | Senhor das Trevas | Soul Reaper / lâmina sombria | Corte à distância, meteoro, buraco, passo, maldição e legião; fase 2 mais frequente | Conjunto Senhor das Trevas + Soul Reaper |
-| Malenia | 9000 | 1500 | 82 | Malenia | Lâmina Valquíria | Dashes encadeados, combate próximo rápido, combos por distância, Ecos, Dança das Aves Aquáticas, Tempestade e Podridão; fase 2 em 68% | Conjunto Malenia + lança flamejante/lâmina Valquíria |
-
-## Espadas
-
-A tabela antiga/nova completa das 63 armas está em `ETAPAS/ETAPA3_DANO_ESPADAS.md` e nos componentes `minecraft:damage`.
-
-- Armas comuns: rebalanceadas progressivamente de 5–13.
-- Armas lendárias: rebalanceadas entre 16–21.
-- Lâminas de chefes: Evocador 21, Herói 22, Sentinela 23, Senhor das Trevas 24 e Malenia 26.
-- Nenhuma arma foi removida.
-
-## Efeitos visuais
-
-Seis partículas próprias foram criadas em `Lendas_Unidas_RP/particles/boss_*.json`: runas arcanas, julgamento dourado, corte sombrio, cadeias do vazio, dança escarlate e área de podridão. Emitters usam no máximo 8 partículas e lifetime curto.
-
-## QOL
-
-- Aviso sonoro e de tela na troca de fase e golpe forte.
-- Barra personalizada mantém nome/vida e ação de fase.
-- Lore adicionada a 188 armaduras e 63 armas.
-- `lu:guia_lendas` disponível no inventário criativo com resumo de chefes, receitas e invocação.
-- Catálogo criativo organizado por equipamentos, lâminas e materiais.
+# Relatório — Lendas Unidas 7.11.0
 
 ## Bugs corrigidos
 
-- Garras apontadas para baixo e presas abaixo do punho.
-- Pivô da cintura dos cinco chefes ligado ao tronco e pernas.
-- UV excedente de Blood Knight corrigido anteriormente.
-- UV da Coralite corrigida.
-- Barra vanilla removida em favor da barra personalizada.
-- Texturas dos chefes não foram esticadas; os atlases originais foram preservados.
-- Manifests atualizados em todas as etapas; IDs e nomes de arquivos foram preservados.
+- Os cinco selos invocam o chefe correspondente, com som/efeito e recarga; cada um tem receita temática difícil.
+- Corrigidos os IDs Bedrock `minecraft:magma` e `minecraft:slime`; a receita da Provocation mantém `minecraft:chain`.
+- Mjölnir, Leviatã e chakrams ignoram água/grama no retorno do arremesso. Chefes escolhem alvo próximo ou o jogador que mais contribuiu com dano.
+- Garras Rubra e Sombria têm efeitos próprios; adicionados seus sons de cast/hit. Animações mantêm as pontas para baixo e abaixam o encaixe nas duas perspectivas.
+- Minions invocados são removidos quando o chefe morre. A barra duplicada do componente vanilla foi retirada dos cinco chefes.
 
-## Arquivos criados/alterados
+## Chefes
 
-- `CREDITOS.md`
-- `Lendas_Unidas_BP/scripts/resistencia.js`
-- `Lendas_Unidas_BP/scripts/chefes.js`
-- `Lendas_Unidas_BP/scripts/main.js`
-- `Lendas_Unidas_BP/items/` — 188 armaduras e 63 armas ajustadas
-- `Lendas_Unidas_BP/items/lu_guia_lendas.json`
-- `Lendas_Unidas_RP/particles/boss_*.json`
-- `Lendas_Unidas_RP/ui/hud_screen.json`
-- `Lendas_Unidas_RP/textures/items/lu/guia_lendas.png`
-- `ETAPAS/ETAPA1_RESISTENCIA.md` a `ETAPAS/ETAPA5_QOL.md`
-- `RELATORIO.md`
-- Commits: `b9b04cb`, `71c17b7`, `f743fe2`, `2dbe20a`, `c0d2e56`, `9a94767`.
+Todos têm três fases e seleção de ataque por distância, fase e recarga, com aviso antes de ataques fortes. Chefes rastreados lutam contra outros chefes próximos mesmo sem jogador por perto; mobs comuns não são alvos da IA dos chefes. Um jogador só passa a ser alvo após ferir aquele chefe; a contribuição de dano ajuda a escolher entre jogadores provocadores.
 
-## O que não deu para fazer ou precisa ser testado no jogo
+| Chefe | Vida antes → atual | Ataque atual | Armadura e arma visual | Ataques/fases | Drop |
+|---|---:|---:|---|---|---|
+| Arquimago Evocador | 1450 → 700 | 24 | Evocador de Batalha + Lâmina Evocadora | Presas, runas, enxame, prisão e selo arcano; pressão aumenta nas fases seguintes | Conjunto Evocador; lâmina conforme tabela de drops |
+| Sentinela do Túmulo | 2400 → 850 | 34 | Sentinela do Túmulo + Garra Sombria/lâmina | Agarrão, cortes, lápides, correntes, mortos e névoa | Conjunto Sentinela + Garra Sombria |
+| Herói Caído | 3800 → 1000 | 46 | Herói + Excalibur/lâmina do Herói | Espadas, investida, cravar, escudo e julgamento | Conjunto Herói + Excalibur |
+| Senhor das Trevas | 5800 → 500 | 62 | Senhor das Trevas + Soul Reaper/lâmina sombria | Corte, meteoro, buraco gravitacional, passo, maldição e legião; recargas menores nas fases avançadas | Conjunto Senhor das Trevas + Soul Reaper |
+| Malenia | 9000 → 1500 | 82 | Malenia + lâmina Valquíria | Combos, dash, Ecos, lanças, mergulho, julgamento escarlate, tempestade e podridão; fase 2 em 68% | Conjunto Malenia + lança flamejante |
 
-- Renderização 1ª/3ª pessoa das garras precisa de teste visual no Minecraft real.
-- Barras personalizadas, fase por action bar e partículas precisam de teste em dispositivo/jogo real.
-- Prismática imortal não é verificável só por arquivos: exige teste de todas as fontes de dano (queda, lava, void, fogo, explosão e efeitos).
-- ADM/prismática em criativo precisa ser confirmada no inventário desta versão.
-- A durabilidade/combinação dos chefes com Armor/Weapons precisa de teste em PvP e PvE.
-- Botões/rotas da barra e lore podem variar conforme a versão exata do Minecraft Bedrock.
+- Malenia empurra de leve ao acertar Podridão, Ecos, Lanças e Julgamento Escarlate. A Dança cura no máximo 75 pontos por uso (5% de 1500); a passiva cura `min(15, dano × 0,5)`.
+- Cada chefe tem sons de aparição, dano, morte e música próprios. A morte usa efeito/título e destaca o drop.
+- Dados históricos e habilidades detalhadas: [`ETAPAS/ETAPA2_CHEFES.md`](ETAPAS/ETAPA2_CHEFES.md).
+
+## Armaduras
+
+O cálculo considera conjunto completo. A soma de pontos vanilla é: Comuns 12; Fortes 16; Chifres Dourados 17; OP de chefe 20; Apocalipse 18; ADM 20; Prismáticas 20. A resistência por script completa o limite indicado; ataques de chefes ignoram esse teto. A tabela com os 47 nomes, categorias e golpes está em [`ETAPAS/ETAPA1_RESISTENCIA.md`](ETAPAS/ETAPA1_RESISTENCIA.md).
+
+| Categoria | Quantidade | Limite efetivo | Obtenção |
+|---|---:|---:|---|
+| Comum | 17 conjuntos | 9 golpes de 20 | Receitas e drops comuns configurados |
+| Forte | 5 conjuntos | 15 golpes de 20 | Receitas configuradas |
+| Chifres Dourados | 1 conjunto | 17 golpes de 20 | Receita configurada |
+| OP de chefe | 5 conjuntos | 25 golpes de 20 | Drop do chefe; removidas as receitas do Evocador |
+| Cavaleiros do Apocalipse | 4 conjuntos | 27 golpes de 20 | Receitas exigem armas/drops de chefe e netherite |
+| ADM | 6 conjuntos | 35 golpes de 25 | Apenas criativo; sem receita nem drop |
+| Prismáticas | 9 conjuntos | Imortais enquanto completo | Apenas criativo; sem receita nem drop |
+
+O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acima do teto; as Prismáticas também mantêm resistência, cura periódica, remoção de efeitos e resgate do void. O resultado de dano letal/void precisa de confirmação em jogo.
+
+## Armas
+
+- As 63 linhas de dano antigo → atual estão em [`ETAPAS/ETAPA3_DANO_ESPADAS.md`](ETAPAS/ETAPA3_DANO_ESPADAS.md). Mjölnir: 13 → 30; Leviatã: 12 → 29. As outras 61 mantêm o dano da tabela da Etapa 3.
+- As duas armas divinas não têm receita e ficam no criativo. As quatro receitas do Evocador foram removidas; conjuntos OP são obtidos dos chefes.
+- Receitas de 28 armas foram ajustadas/removidas: Nether Star caiu de 46 para 21 receitas e netherite de 43 para 20. Os itens abaixo são os ingredientes (sem contar a própria arma).
+
+| Arma | Receita antiga | Receita atual |
+|---|---|---|
+| `fireblossom_rapier` | nether_star, netherite_ingot, torchflower | blaze_rod, volcanite_shard, torchflower |
+| `insania_aeternus` | nether_star, netherite_ingot, sculk_shrieker | voidstone_shard, obsidian, sculk_shrieker |
+| `soulcalling_scepter` | ancient_debris, nether_star, netherite_ingot | ancient_debris, voidstone_shard, obsidian |
+| `spectrum` | nether_star, netherite_ingot, prismarine_crystals | amethyst_shard, avaricite_shard, prismarine_crystals |
+| `frostburn_dagger` | blue_ice, nether_star, netherite_ingot | blue_ice, ice_shard, packed_ice |
+| `ice_pike` | nether_star, netherite_ingot, packed_ice | ice_shard, packed_ice |
+| `leviata` | blaze_rod, ice_shard | sem receita |
+| `hammush` | nether_star, netherite_ingot, red_mushroom_block | floralite_shard, moss_block, red_mushroom_block |
+| `warswordsupgrade` | blaze_rod, dragon_breath, netherite_ingot | blaze_rod, dragon_breath |
+| `provocation` | chain, nether_star, netherite_ingot | chain, voidstone_shard, obsidian |
+| `meowmere` | cake, nether_star, netherite_ingot | amethyst_shard, cake, avaricite_shard |
+| `garra_sombria` | blaze_rod, voidstone_shard, nether_star | blaze_rod, voidstone_shard |
+| `ashbringer_c` | bone, netherite_ingot, wither_skeleton_skull | bone, obsidian, wither_skeleton_skull |
+| `garra_rubra` | blaze_rod, divinite_shard, nether_star | blaze_rod, divinite_shard, hemalite_shard |
+| `frieren_staff` | enchanting_table, nether_star, netherite_ingot | amethyst_shard, enchanting_table, avaricite_shard |
+| `libram` | book, gold_ingot, divinite_shard, nucleo_lendario, nether_star | book, gold_ingot, divinite_shard, nucleo_lendario |
+| `wisewood_cane` | mangrove_roots, nether_star, netherite_ingot | floralite_shard, mangrove_roots, moss_block |
+| `ravens_bane` | nether_star, netherite_ingot, wither_rose | voidstone_shard, obsidian, wither_rose |
+| `blossom_of_the_enchantress` | nether_star, netherite_ingot, spore_blossom | floralite_shard, moss_block, spore_blossom |
+| `nights_edge` | nether_star, netherite_ingot, obsidian | voidstone_shard, obsidian |
+| `muramasa` | heart_of_the_sea, nether_star, netherite_ingot | heart_of_the_sea, voidstone_shard, obsidian |
+| `malice` | nether_star, netherite_ingot, phantom_membrane | voidstone_shard, obsidian, phantom_membrane |
+| `beongae` | lightning_rod, nether_star, netherite_ingot | copper_ingot, lightning_rod, voltite_shard |
+| `white_lily_staff` | lily_of_the_valley, nether_star, netherite_ingot | lily_of_the_valley, floralite_shard, moss_block |
+| `o_fortuna` | nether_star, netherite_ingot, slime_block | floralite_shard, moss_block, slime |
+| `mjolnir` | blaze_rod, voltite_shard, nether_star | sem receita |
+| `firebrand` | magma_block, nether_star, netherite_ingot | blaze_rod, volcanite_shard, magma |
+| `vampire_knives` | fermented_spider_eye, nether_star, netherite_ingot | fermented_spider_eye, hemalite_shard, redstone |
+
+## Efeitos visuais e sons
+
+- Seis partículas exclusivas distinguem runas arcanas, julgamento dourado, corte sombrio, correntes do vazio, dança escarlate e podridão.
+- Cortes e habilidades conservam as paletas próprias de luz, fogo, sangue, gelo, natureza, vazio e sombra; emissão e tempo de vida foram limitados para reduzir poluição visual.
+- Incluídos sons próprios dos cinco chefes e das duas garras; removidas 28 definições/clipes de áudio de 14 armas sem item no pacote.
+
+## Desempenho
+
+- Partículas de marcação, tempestade da Malenia e julgamento escarlate foram reduzidas.
+- A IA consulta chefes perto de jogadores somente nas dimensões ocupadas, e mantém referência aos chefes já carregados para que lutem entre si sem jogador presente.
+- Maps de combate são limpos em saída/remoção/morte; cooldowns e habilidade escolhida são persistidos em dynamic properties.
+- Habilidades excluem animais, aldeões e pets. Avisos de chefe têm prioridade sobre a action bar.
+
+## Acabamento
+
+- Lore revisada em 63 armas e 188 peças de armadura; 15 materiais/selos receberam descrições. Nomes seguem a cor de raridade, e `pt_BR.lang`/`en_US.lang` têm chaves para os itens e mensagens.
+- Guia interativo com capítulos de armaduras, armas, chefes, selos e receitas; entregue na primeira entrada e craftável com papel/livro.
+- Grupos criativos: armas, armas divinas, comuns, fortes, Apocalipse, chefe, ADM, prismáticas e materiais/selos.
+- Versão 7.11.0 nos dois manifests. 258 ícones da atlas estão em 32×32 e nove em 16×16; `chefe_evocador.png` foi reduzido de 1024×8192 para 512×4096. Cinco texturas sem referência foram removidas.
+
+## Arquivos alterados e validação pendente
+
+Mudanças distribuídas por `Lendas_Unidas_BP` (scripts, entidades, itens, receitas, idiomas e manifest), `Lendas_Unidas_RP` (texturas, sons e manifest), `ETAPAS/` e este relatório. Nenhum nome/ID de arma ou armadura foi renomeado ou removido. `CREDITOS.md` registra as fontes e licenças consultadas.
+
+Validar no Bedrock 1.21.90+: combate chefe-chefe sem jogador, provocação e troca de alvo, barra personalizada, guia/UI, sons/partículas em celular, dano letal/void das Prismáticas e desempenho em combate prolongado. Testes automatizados do jogo não estão disponíveis neste ambiente.

@@ -1,1 +1,51 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:nights_edge","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_nights_edge","minecraft:display_name":{"value":"item.lu:nights_edge"},"minecraft:max_stack_size":1,"minecraft:damage":17,"minecraft:durability":{"max_durability":12000},"minecraft:hand_equipped":true,"minecraft:enchantable":{"slot":"sword","value":22},"minecraft:repairable":{"repair_items":[{"items":["minecraft:netherite_ingot"],"repair_amount":"q.max_durability*0.25"}]},"minecraft:tags":{"tags":["minecraft:is_sword"]},"minecraft:allow_off_hand":true,"minecraft:lore":{"value":["§7Categoria: §fARMA LENDÁRIA","§7Dano base: §f17","§7Habilidade: §fHabilidade lendária registrada no script"]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:nights_edge",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_weapons"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_nights_edge",
+      "minecraft:display_name": {
+        "value": "item.lu:nights_edge"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 17,
+      "minecraft:durability": {
+        "max_durability": 12000
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 22
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": "q.max_durability*0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword"
+        ]
+      },
+      "minecraft:allow_off_hand": true,
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §bARMA RARA",
+          "§7Dano: §f17",
+          "§7Habilidade: §f+8 de dano durante a noite"
+        ]
+      }
+    }
+  }
+}

@@ -26,6 +26,7 @@ O Senhor das Trevas recebe poucos pontos de vida por especificação, mas conser
 
 ## IA e fases
 
+- Os cinco chefes têm três fases; a IA escolhe ataques conforme distância, fase e recarga. Chefes próximos lutam entre si mesmo sem jogadores por perto. Eles não escolhem mobs comuns como alvos; um jogador só vira alvo depois de ferir aquele chefe.
 - **Arquimago Evocador:** presas, runas, enxame, prisão e selo arcano; fase 2 aumenta presas e pressão.
 - **Sentinela do Túmulo:** agarrar/arremessar, cortes, lápides, correntes, mortos e névoa.
 - **Herói Caído:** combos corpo a corpo, investidas, cravar/prender, escudo e julgamento.

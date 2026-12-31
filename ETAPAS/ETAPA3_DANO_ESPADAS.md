@@ -39,13 +39,13 @@
 | `lu:lamina_sentinela` | 20 | 23 |
 | `lu:lamina_valquiria` | 20 | 26 |
 | `lu:legionnaire_warlock_axe` | 14 | 18 |
-| `lu:leviata` | 12 | 15 |
+| `lu:leviata` | 12 | 29 |
 | `lu:libram` | 2 | 5 |
 | `lu:lightning_bident` | 11 | 14 |
 | `lu:machado_runico` | 12 | 15 |
 | `lu:malice` | 12 | 15 |
 | `lu:meowmere` | 12 | 15 |
-| `lu:mjolnir` | 13 | 17 |
+| `lu:mjolnir` | 13 | 30 |
 | `lu:muramasa` | 11 | 14 |
 | `lu:nature_spear` | 10 | 13 |
 | `lu:nights_edge` | 13 | 17 |

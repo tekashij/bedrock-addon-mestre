@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:hero_helmet","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_hero_helmet","minecraft:display_name":{"value":"item.lu:hero_helmet"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.head","protection":3},"minecraft:durability":{"max_durability":5200},"minecraft:enchantable":{"slot":"armor_head","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:diamond"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fOP DE CHEFE","§7Resistência: §f25 golpes de dano 20","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:hero_helmet",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_boss"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_hero_helmet",
+      "minecraft:display_name": {
+        "value": "item.lu:hero_helmet"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 3
+      },
+      "minecraft:durability": {
+        "max_durability": 5200
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_head",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:diamond"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fOP DE CHEFE",
+          "§7Resistência: §f25 golpes de dano 20",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}

@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:redeemer_chestplate","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_redeemer_chestplate","minecraft:display_name":{"value":"item.lu:redeemer_chestplate"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.chest","protection":6},"minecraft:durability":{"max_durability":3200},"minecraft:enchantable":{"slot":"armor_torso","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:iron_ingot"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fFORTE","§7Resistência: §f15 golpes de dano 20","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:redeemer_chestplate",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_strong"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_redeemer_chestplate",
+      "minecraft:display_name": {
+        "value": "item.lu:redeemer_chestplate"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 6
+      },
+      "minecraft:durability": {
+        "max_durability": 3200
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fFORTE",
+          "§7Resistência: §f15 golpes de dano 20",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}

@@ -1,1 +1,47 @@
-{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"lu:spark_of_dawn_boots","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"lu_spark_of_dawn_boots","minecraft:display_name":{"value":"item.lu:spark_of_dawn_boots"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.feet","protection":1},"minecraft:durability":{"max_durability":1800},"minecraft:enchantable":{"slot":"armor_feet","value":15},"minecraft:repairable":{"repair_items":[{"items":["minecraft:gold_ingot"],"repair_amount":"q.max_durability * 0.25"}]},"minecraft:lore":{"value":["§7Categoria: §fCOMUM","§7Resistência: §f9 golpes de dano 20","§7Bônus ativo somente com as 4 peças equipadas."]}}}}
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lu:spark_of_dawn_boots",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.lu_armor_common"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lu_spark_of_dawn_boots",
+      "minecraft:display_name": {
+        "value": "item.lu:spark_of_dawn_boots"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 1
+      },
+      "minecraft:durability": {
+        "max_durability": 1800
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_feet",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:gold_ingot"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:lore": {
+        "value": [
+          "§7Categoria: §fCOMUM",
+          "§7Resistência: §f9 golpes de dano 20",
+          "§7Bônus ativo somente com as 4 peças equipadas."
+        ]
+      }
+    }
+  }
+}
