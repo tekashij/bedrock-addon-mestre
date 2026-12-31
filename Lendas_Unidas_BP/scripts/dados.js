@@ -6,7 +6,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "luz",
   "dano": 10,
-  "base": 12
+  "base": 15
  },
  "lu:ashbringer_c": {
   "tipo": "golpe",
@@ -15,7 +15,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "sombra",
   "dano": 9,
-  "base": 13
+  "base": 17
  },
  "lu:ashbringer_gsr": {
   "tipo": "usar",
@@ -24,7 +24,7 @@ export const ARMAS = {
   "recarga": 14,
   "el": "luz",
   "dano": 4,
-  "base": 14
+  "base": 18
  },
  "lu:ashbringer_shat": {
   "tipo": "golpe",
@@ -33,7 +33,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "raio",
   "dano": 10,
-  "base": 14
+  "base": 18
  },
  "lu:warswordsupgrade": {
   "tipo": "usar",
@@ -42,7 +42,7 @@ export const ARMAS = {
   "recarga": 10,
   "el": "fogo",
   "dano": 9,
-  "base": 13
+  "base": 17
  },
  "lu:cloudsong": {
   "tipo": "usar",
@@ -51,7 +51,7 @@ export const ARMAS = {
   "recarga": 7,
   "el": "vento",
   "dano": 5,
-  "base": 11
+  "base": 14
  },
  "lu:thoridal": {
   "tipo": "golpe",
@@ -60,7 +60,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "luz",
   "dano": 6,
-  "base": 16
+  "base": 21
  },
  "lu:bulwark": {
   "tipo": "golpe",
@@ -69,7 +69,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "luz",
   "dano": 6,
-  "base": 5
+  "base": 8
  },
  "lu:libram": {
   "tipo": "usar",
@@ -78,7 +78,7 @@ export const ARMAS = {
   "recarga": 20,
   "el": "luz",
   "dano": 6,
-  "base": 2
+  "base": 5
  },
  "lu:underlightangler": {
   "tipo": "usar",
@@ -87,7 +87,7 @@ export const ARMAS = {
   "recarga": 5,
   "el": "agua",
   "dano": 4,
-  "base": 9
+  "base": 12
  },
  "lu:holy_sword": {
   "tipo": "usar",
@@ -96,7 +96,7 @@ export const ARMAS = {
   "recarga": 10,
   "el": "luz",
   "dano": 10,
-  "base": 11
+  "base": 14
  },
  "lu:ice_hammer": {
   "tipo": "golpe",
@@ -105,7 +105,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "gelo",
   "dano": 7,
-  "base": 12
+  "base": 15
  },
  "lu:blood_scythe": {
   "tipo": "golpe",
@@ -114,7 +114,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "sangue",
   "dano": 7,
-  "base": 11
+  "base": 14
  },
  "lu:ender_sickle": {
   "tipo": "usar",
@@ -123,7 +123,7 @@ export const ARMAS = {
   "recarga": 5,
   "el": "vazio",
   "dano": 8,
-  "base": 10
+  "base": 13
  },
  "lu:fire_chakram": {
   "tipo": "usar",
@@ -132,7 +132,7 @@ export const ARMAS = {
   "recarga": 4,
   "el": "fogo",
   "dano": 8,
-  "base": 9
+  "base": 12
  },
  "lu:nature_spear": {
   "tipo": "golpe",
@@ -141,7 +141,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "natureza",
   "dano": 6,
-  "base": 10
+  "base": 13
  },
  "lu:lightning_bident": {
   "tipo": "usar",
@@ -150,7 +150,7 @@ export const ARMAS = {
   "recarga": 8,
   "el": "raio",
   "dano": 6,
-  "base": 11
+  "base": 14
  },
  "lu:evocation_twinblade": {
   "tipo": "golpe",
@@ -159,7 +159,7 @@ export const ARMAS = {
   "recarga": 0,
   "el": "arcano",
   "dano": 6,
-  "base": 11
+  "base": 14
  },
  "lu:mjolnir": {
   "tipo": "usar",
@@ -168,7 +168,7 @@ export const ARMAS = {
   "recarga": 6,
   "el": "raio",
   "dano": 13,
-  "base": 13
+  "base": 17
  },
  "lu:leviata": {
   "tipo": "usar",
@@ -177,7 +177,7 @@ export const ARMAS = {
   "recarga": 5,
   "el": "gelo",
   "dano": 12,
-  "base": 12
+  "base": 15
  },
  "lu:machado_runico": {
   "tipo": "usar",
@@ -186,7 +186,7 @@ export const ARMAS = {
   "recarga": 9,
   "el": "arcano",
   "dano": 12,
-  "base": 12
+  "base": 15
  },
  "lu:garra_rubra": {
   "tipo": "usar",
@@ -195,7 +195,7 @@ export const ARMAS = {
   "recarga": 6,
   "el": "sangue",
   "dano": 9,
-  "base": 9
+  "base": 12
  },
  "lu:garra_sombria": {
   "tipo": "usar",
@@ -204,7 +204,7 @@ export const ARMAS = {
   "recarga": 7,
   "el": "vazio",
   "dano": 9,
-  "base": 9
+  "base": 12
  }
 };
 export const CONJUNTOS = [{"pecas": ["lu:chess_board_knight_helmet", "lu:chess_board_knight_chestplate", "lu:chess_board_knight_leggings", "lu:chess_board_knight_boots"], "efeitos": [["speed", 0], ["resistance", 1], ["health_boost", 0]], "el": "arcano"}, {"pecas": ["lu:crucible_knight_helmet", "lu:crucible_knight_chestplate", "lu:crucible_knight_leggings", "lu:crucible_knight_boots"], "efeitos": [["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "fogo"}, {"pecas": ["lu:dark_cover_helmet", "lu:dark_cover_chestplate", "lu:dark_cover_leggings", "lu:dark_cover_boots"], "efeitos": [["speed", 0], ["night_vision", 0], ["resistance", 1], ["health_boost", 0]], "el": "sombra"}, {"pecas": ["lu:dark_lord_helmet", "lu:dark_lord_chestplate", "lu:dark_lord_leggings", "lu:dark_lord_boots"], "efeitos": [["strength", 1], ["fire_resistance", 0], ["resistance", 3], ["health_boost", 0]], "el": "sombra"}, {"pecas": ["lu:dawncrest_helmet", "lu:dawncrest_chestplate", "lu:dawncrest_leggings", "lu:dawncrest_boots"], "efeitos": [["regeneration", 0], ["resistance", 1], ["health_boost", 0]], "el": "luz"}, {"pecas": ["lu:dead_gladiator_helmet", "lu:dead_gladiator_chestplate", "lu:dead_gladiator_leggings", "lu:dead_gladiator_boots"], "efeitos": [["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "sangue"}, {"pecas": ["lu:dragonslayer_helmet", "lu:dragonslayer_chestplate", "lu:dragonslayer_leggings", "lu:dragonslayer_boots"], "efeitos": [["fire_resistance", 0], ["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "fogo"}, {"pecas": ["lu:eclipse_soldier_helmet", "lu:eclipse_soldier_chestplate", "lu:eclipse_soldier_leggings", "lu:eclipse_soldier_boots"], "efeitos": [["night_vision", 0], ["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "sombra"}, {"pecas": ["lu:evening_ghost_helmet", "lu:evening_ghost_chestplate", "lu:evening_ghost_leggings", "lu:evening_ghost_boots"], "efeitos": [["speed", 0], ["slow_falling", 0], ["resistance", 1], ["health_boost", 0]], "el": "vazio"}, {"pecas": ["lu:flesh_of_the_feaster_helmet", "lu:flesh_of_the_feaster_chestplate", "lu:flesh_of_the_feaster_leggings", "lu:flesh_of_the_feaster_boots"], "efeitos": [["saturation", 0], ["resistance", 1], ["health_boost", 0]], "el": "sangue"}, {"pecas": ["lu:fog_guard_helmet", "lu:fog_guard_chestplate", "lu:fog_guard_leggings", "lu:fog_guard_boots"], "efeitos": [["water_breathing", 0], ["resistance", 1], ["health_boost", 0]], "el": "agua"}, {"pecas": ["lu:forgotten_trace_helmet", "lu:forgotten_trace_chestplate", "lu:forgotten_trace_leggings", "lu:forgotten_trace_boots"], "efeitos": [["speed", 0], ["jump_boost", 0], ["resistance", 1], ["health_boost", 0]], "el": "natureza"}, {"pecas": ["lu:gilded_hunt_helmet", "lu:gilded_hunt_chestplate", "lu:gilded_hunt_leggings", "lu:gilded_hunt_boots"], "efeitos": [["speed", 1], ["resistance", 1], ["health_boost", 0]], "el": "luz"}, {"pecas": ["lu:golden_execution_helmet", "lu:golden_execution_chestplate", "lu:golden_execution_leggings", "lu:golden_execution_boots"], "efeitos": [["strength", 2], ["resistance", 2], ["health_boost", 1]], "el": "luz"}, {"pecas": ["lu:golden_horns_helmet", "lu:golden_horns_chestplate", "lu:golden_horns_leggings", "lu:golden_horns_boots"], "efeitos": [["jump_boost", 1], ["strength", 0], ["resistance", 2], ["health_boost", 2]], "el": "luz"}, {"pecas": ["lu:grave_sentinel_helmet", "lu:grave_sentinel_chestplate", "lu:grave_sentinel_leggings", "lu:grave_sentinel_boots"], "efeitos": [["strength", 0], ["resistance", 3], ["health_boost", 0]], "el": "sombra"}, {"pecas": ["lu:hero_helmet", "lu:hero_chestplate", "lu:hero_leggings", "lu:hero_boots"], "efeitos": [["regeneration", 0], ["strength", 0], ["resistance", 3], ["health_boost", 0]], "el": "luz"}, {"pecas": ["lu:lady_maria_helmet", "lu:lady_maria_chestplate", "lu:lady_maria_leggings", "lu:lady_maria_boots"], "efeitos": [["speed", 1], ["strength", 0], ["resistance", 2], ["health_boost", 1]], "el": "sangue"}, {"pecas": ["lu:malenia_helmet", "lu:malenia_chestplate", "lu:malenia_leggings", "lu:malenia_boots"], "efeitos": [["regeneration", 1], ["speed", 1], ["strength", 1], ["resistance", 3], ["health_boost", 0]], "el": "fogo"}, {"pecas": ["lu:old_knight_helmet", "lu:old_knight_chestplate", "lu:old_knight_leggings", "lu:old_knight_boots"], "efeitos": [["resistance", 1], ["health_boost", 0]], "el": "vento"}, {"pecas": ["lu:ornstein_helmet", "lu:ornstein_chestplate", "lu:ornstein_leggings", "lu:ornstein_boots"], "efeitos": [["strength", 0], ["speed", 1], ["resistance", 1], ["health_boost", 0]], "el": "raio"}, {"pecas": ["lu:redeemer_helmet", "lu:redeemer_chestplate", "lu:redeemer_leggings", "lu:redeemer_boots"], "efeitos": [["regeneration", 1], ["fire_resistance", 0], ["strength", 0], ["resistance", 2], ["health_boost", 1]], "el": "luz"}, {"pecas": ["lu:ronin_helmet", "lu:ronin_chestplate", "lu:ronin_leggings", "lu:ronin_boots"], "efeitos": [["speed", 0], ["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "vento"}, {"pecas": ["lu:silver_knight_helmet", "lu:silver_knight_chestplate", "lu:silver_knight_leggings", "lu:silver_knight_boots"], "efeitos": [["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "luz"}, {"pecas": ["lu:spark_of_dawn_helmet", "lu:spark_of_dawn_chestplate", "lu:spark_of_dawn_leggings", "lu:spark_of_dawn_boots"], "efeitos": [["fire_resistance", 0], ["regeneration", 0], ["resistance", 1], ["health_boost", 0]], "el": "fogo"}, {"pecas": ["lu:sunset_wings_helmet", "lu:sunset_wings_chestplate", "lu:sunset_wings_leggings", "lu:sunset_wings_boots"], "efeitos": [["slow_falling", 0], ["jump_boost", 1], ["speed", 1], ["strength", 1], ["resistance", 2], ["health_boost", 1]], "el": "fogo"}, {"pecas": ["lu:thief_helmet", "lu:thief_chestplate", "lu:thief_leggings", "lu:thief_boots"], "efeitos": [["speed", 1], ["jump_boost", 0], ["resistance", 1], ["health_boost", 0]], "el": "sombra"}, {"pecas": ["lu:twinned_helmet", "lu:twinned_chestplate", "lu:twinned_leggings", "lu:twinned_boots"], "efeitos": [["strength", 0], ["resistance", 2], ["health_boost", 1]], "el": "arcano"}, {"pecas": ["lu:wandering_wizard_helmet", "lu:wandering_wizard_chestplate", "lu:wandering_wizard_leggings", "lu:wandering_wizard_boots"], "efeitos": [["regeneration", 0], ["night_vision", 0], ["resistance", 1], ["health_boost", 0]], "el": "arcano"}, {"pecas": ["lu:wind_worshipper_helmet", "lu:wind_worshipper_chestplate", "lu:wind_worshipper_leggings", "lu:wind_worshipper_boots"], "efeitos": [["jump_boost", 2], ["slow_falling", 0], ["resistance", 1], ["health_boost", 0]], "el": "vento"}, {"pecas": ["lu:holy_knight_helmet", "lu:holy_knight_chestplate", "lu:holy_knight_leggings", "lu:holy_knight_boots"], "efeitos": [["regeneration", 1], ["strength", 1], ["resistance", 3], ["health_boost", 4]], "el": "luz"}, {"pecas": ["lu:ice_knight_helmet", "lu:ice_knight_chestplate", "lu:ice_knight_leggings", "lu:ice_knight_boots"], "efeitos": [["strength", 1], ["water_breathing", 0], ["resistance", 3], ["health_boost", 4]], "el": "gelo"}, {"pecas": ["lu:blood_knight_helmet", "lu:blood_knight_chestplate", "lu:blood_knight_leggings", "lu:blood_knight_boots"], "efeitos": [["strength", 2], ["speed", 0], ["resistance", 3], ["health_boost", 4]], "el": "sangue"}, {"pecas": ["lu:ender_mage_helmet", "lu:ender_mage_chestplate", "lu:ender_mage_leggings", "lu:ender_mage_boots"], "efeitos": [["night_vision", 0], ["slow_falling", 0], ["speed", 1], ["strength", 1], ["resistance", 3], ["health_boost", 4]], "el": "vazio"}, {"pecas": ["lu:fire_knight_helmet", "lu:fire_knight_chestplate", "lu:fire_knight_leggings", "lu:fire_knight_boots"], "efeitos": [["fire_resistance", 0], ["strength", 2], ["resistance", 3], ["health_boost", 4]], "el": "fogo"}, {"pecas": ["lu:nature_knight_helmet", "lu:nature_knight_chestplate", "lu:nature_knight_leggings", "lu:nature_knight_boots"], "efeitos": [["regeneration", 1], ["jump_boost", 0], ["strength", 0], ["resistance", 1], ["health_boost", 0]], "el": "natureza"}, {"pecas": ["lu:lightning_knight_helmet", "lu:lightning_knight_chestplate", "lu:lightning_knight_leggings", "lu:lightning_knight_boots"], "efeitos": [["speed", 2], ["strength", 1], ["resistance", 3], ["health_boost", 4]], "el": "raio"}, {"pecas": ["lu:evocation_knight_helmet", "lu:evocation_knight_chestplate", "lu:evocation_knight_leggings", "lu:evocation_knight_boots"], "efeitos": [["strength", 1], ["regeneration", 0], ["resistance", 3], ["health_boost", 0]], "el": "arcano"}, {"pecas": ["lu:prismatic_knight_helmet", "lu:prismatic_knight_chestplate", "lu:prismatic_knight_leggings", "lu:prismatic_knight_boots"], "efeitos": [["strength", 0], ["resistance", 3], ["health_boost", 4]], "el": "arcano"}, {"pecas": ["lu:prismatic_knight_holy_helmet", "lu:prismatic_knight_holy_chestplate", "lu:prismatic_knight_holy_leggings", "lu:prismatic_knight_holy_boots"], "efeitos": [["strength", 0], ["regeneration", 0], ["resistance", 3], ["health_boost", 4]], "el": "luz"}, {"pecas": ["lu:prismatic_knight_ice_helmet", "lu:prismatic_knight_ice_chestplate", "lu:prismatic_knight_ice_leggings", "lu:prismatic_knight_ice_boots"], "efeitos": [["strength", 0], ["resistance", 3], ["health_boost", 4]], "el": "gelo"}, {"pecas": ["lu:prismatic_knight_blood_helmet", "lu:prismatic_knight_blood_chestplate", "lu:prismatic_knight_blood_leggings", "lu:prismatic_knight_blood_boots"], "efeitos": [["strength", 1], ["resistance", 3], ["health_boost", 4]], "el": "sangue"}, {"pecas": ["lu:prismatic_knight_ender_helmet", "lu:prismatic_knight_ender_chestplate", "lu:prismatic_knight_ender_leggings", "lu:prismatic_knight_ender_boots"], "efeitos": [["strength", 0], ["night_vision", 0], ["slow_falling", 0], ["speed", 0], ["resistance", 3], ["health_boost", 4]], "el": "vazio"}, {"pecas": ["lu:prismatic_knight_fire_helmet", "lu:prismatic_knight_fire_chestplate", "lu:prismatic_knight_fire_leggings", "lu:prismatic_knight_fire_boots"], "efeitos": [["strength", 0], ["fire_resistance", 0], ["resistance", 3], ["health_boost", 4]], "el": "fogo"}, {"pecas": ["lu:prismatic_knight_nature_helmet", "lu:prismatic_knight_nature_chestplate", "lu:prismatic_knight_nature_leggings", "lu:prismatic_knight_nature_boots"], "efeitos": [["strength", 0], ["regeneration", 0], ["jump_boost", 0], ["resistance", 3], ["health_boost", 4]], "el": "natureza"}, {"pecas": ["lu:prismatic_knight_lightning_helmet", "lu:prismatic_knight_lightning_chestplate", "lu:prismatic_knight_lightning_leggings", "lu:prismatic_knight_lightning_boots"], "efeitos": [["strength", 0], ["speed", 1], ["resistance", 3], ["health_boost", 4]], "el": "raio"}, {"pecas": ["lu:prismatic_knight_evocation_helmet", "lu:prismatic_knight_evocation_chestplate", "lu:prismatic_knight_evocation_leggings", "lu:prismatic_knight_evocation_boots"], "efeitos": [["strength", 0], ["resistance", 3], ["health_boost", 4]], "el": "arcano"}];
