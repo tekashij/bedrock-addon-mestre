@@ -2,9 +2,6 @@
  "resource_pack_name": "lendas_unidas",
  "texture_name": "atlas.items",
  "texture_data": {
-  "lu_guia_lendas": {
-   "textures": "textures/items/lu/guia_lendas"
-  },
   "lu_chess_board_knight_helmet": {
    "textures": "textures/items/lu/chess_board_knight_helmet"
   },

@@ -1,9 +1,9 @@
-# Relatório — Lendas Unidas 7.11.3
+# Relatório — Lendas Unidas 7.11.4
 
 ## Bugs corrigidos
 
 - Os cinco selos invocam o chefe correspondente, com som/efeito e recarga; cada um tem receita temática difícil.
-- Corrigidas as telas mostradas nas capturas: traduções usadas por scripts foram adicionadas ao pack de recursos; textos do guia agora são enviados como strings compatíveis com os formulários.
+- Corrigidas as telas mostradas nas capturas: traduções usadas por scripts foram adicionadas ao pack de recursos.
 - Ícones de itens usam `minecraft:icon.textures.default`; fases/ataques não chamam títulos nem mensagens na tela.
 - Corrigida a IA: os alvos de perseguição só incluem outros chefes e jogadores marcados após atacar um chefe. Os comportamentos de ataque/movimento agora têm um alvo válido, sem selecionar mobs comuns.
 - As 63 armas têm `minecraft:max_stack_size: 1`; pilhas de 64 indicam que o Behavior Pack não foi carregado.
@@ -97,12 +97,12 @@ O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acim
 ## Acabamento
 
 - Lore revisada em 63 armas e 188 peças de armadura; 15 materiais/selos receberam descrições. Nomes seguem a cor de raridade, e `pt_BR.lang`/`en_US.lang` têm chaves para os itens e mensagens.
-- Guia interativo com capítulos de armaduras, armas, chefes, selos e receitas; entregue na primeira entrada e craftável com papel/livro.
 - Grupos criativos: armas, armas divinas, comuns, fortes, Apocalipse, chefe, ADM, prismáticas e materiais/selos.
-- Versão 7.11.3 nos dois manifests. O `.mcaddon` contém os dois `.mcpack` com `manifest.json` na raiz. As texturas de armas, armaduras, itens e chefes foram restauradas às imagens originais para preservar a renderização; apenas o ícone novo do guia foi mantido.
+- Guia removido a pedido: item, receita, entrega, telas, ícone e traduções.
+- Versão 7.11.4 nos dois manifests. O `.mcaddon` contém os dois `.mcpack` com `manifest.json` na raiz. As texturas de armas, armaduras, itens e chefes foram restauradas às imagens originais para preservar a renderização.
 
 ## Arquivos alterados e validação pendente
 
 Mudanças distribuídas por `Lendas_Unidas_BP` (scripts, entidades, itens, receitas, idiomas e manifest), `Lendas_Unidas_RP` (texturas, sons e manifest), `ETAPAS/` e este relatório. Nenhum nome/ID de arma ou armadura foi renomeado ou removido. `CREDITOS.md` registra as fontes e licenças consultadas.
 
-Validar no Bedrock 1.21.90+: combate chefe-chefe sem jogador, provocação e troca de alvo, barra personalizada, guia/UI, sons/partículas em celular, dano letal/void das Prismáticas e desempenho em combate prolongado. Testes automatizados do jogo não estão disponíveis neste ambiente.
+Validar no Bedrock 1.21.90+: combate chefe-chefe sem jogador, provocação e troca de alvo, barra personalizada, sons/partículas em celular, dano letal/void das Prismáticas e desempenho em combate prolongado. Testes automatizados do jogo não estão disponíveis neste ambiente.

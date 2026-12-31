@@ -2,7 +2,6 @@ import "./chefes.js";
 import "./resistencia.js";
 // Lendas Unidas: poderes, golpes, passivas e efeitos próprios
 import { world, system, EquipmentSlot, GameMode, ItemStack, MolangVariableMap } from "@minecraft/server";
-import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { ARMAS, CONJUNTOS } from "./dados.js";
 import { ARMAS_MOD, VIS, ARREMESSO } from "./dados_mod.js";
 
@@ -540,44 +539,8 @@ function gastar(p, custo) {
   }
 }
 
-async function abrirGuia(p) {
-  const capitulos = [
-    ["Armaduras", "Comuns: 9 golpes de dano 20. Fortes: 15; Chifres Dourados: 17. Armaduras de chefe: 25. Apocalipse: 27. ADM e Prismáticas só no criativo; Prismáticas exigem o conjunto completo."],
-    ["Armas", "Equipe uma arma para ver dano e habilidade na barra. Agache para alternar habilidades quando houver mais de uma; respeite o tempo de recarga."],
-    ["Chefes", "Os cinco chefes têm três fases. Malenia é a luta mais difícil. Chefes próximos batalham entre si; jogadores atraem a atenção ao causar dano."],
-    ["Selos", "Cada selo invoca seu chefe e é consumido no modo sobrevivência. Prepare arena, armadura, comida e aliados antes de usar."],
-    ["Receitas", "Consulte receitas na mesa de trabalho. Fragmentos elementais, essência sombria e núcleo lendário são usados em forjas; materiais perigosos vêm de criaturas e chefes."]
-  ];
-  try {
-    const menu = new ActionFormData()
-      .title("Guia de Lendas Unidas")
-      .body("Escolha um capítulo para consultar.")
-      .button(capitulos[0][0])
-      .button(capitulos[1][0])
-      .button(capitulos[2][0])
-      .button(capitulos[3][0])
-      .button(capitulos[4][0]);
-    const resposta = await menu.show(p);
-    if (resposta.canceled || resposta.selection === undefined) return;
-    const [titulo, texto] = capitulos[resposta.selection];
-    const pagina = new MessageFormData()
-      .title(titulo)
-      .body(texto)
-      .button1("Voltar aos capítulos")
-      .button2("Fechar");
-    const acao = await pagina.show(p);
-    if (!acao.canceled && acao.selection === 0) await abrirGuia(p);
-  } catch (erro) {
-    console.warn(`[Lendas] guia interativo: ${erro}`);
-  }
-}
-
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const id = itemStack.typeId, a = ARMAS[id], fazer = HABILIDADES[id];
-  if (id === "lu:guia_lendas") {
-    void abrirGuia(p);
-    return;
-  }
   if (!a || !fazer) return;
   const chave = `${p.id}|${id}`;
   if ((recargas.get(chave) ?? 0) > system.currentTick) return;
@@ -590,18 +553,6 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
     som(p.dimension, `lu.${a.el}.cast`, p.location);
     gastar(p, 2);
   });
-});
-world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
-  if (!initialSpawn || player.getDynamicProperty("lu:guia_entregue")) return;
-  system.run(() => tentar("entrega do guia", () => {
-    if (!player.isValid) return;
-    const inventario = player.getComponent("minecraft:inventory")?.container;
-    if (!inventario) throw new Error("inventário do jogador indisponível");
-    const restante = inventario.addItem(new ItemStack("lu:guia_lendas", 1));
-    if (restante) player.dimension.spawnItem(restante, player.location);
-    player.setDynamicProperty("lu:guia_entregue", true);
-    player.sendMessage("Você recebeu o Guia de Lendas Unidas.");
-  }));
 });
 
 // golpe corpo a corpo: movimento e efeito próprios de cada arma
