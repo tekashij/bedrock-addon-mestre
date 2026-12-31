@@ -16,6 +16,10 @@ export const COMUNS = ["chess_board_knight", "crucible_knight", "dark_cover", "d
 
 const tentar = (r, fn) => { try { return fn(); } catch (e) { console.warn(`[Lendas] ${r}: ${e}`); } };
 const fx = (dim, el, tipo, pos) => { try { dim.spawnParticle(`lu:${el}_${tipo}`, pos); } catch { /* bloco não carregado */ } };
+const fxChefe = (u, el, tipo, pos) => {
+  try { u.dimension.spawnParticle(`lu:boss_${tipo}`, pos); }
+  catch { fx(u.dimension, el, "burst", pos); }
+};
 const som = (dim, id, pos, volume = 1, pitch = 1) => { try { dim.playSound(id, pos, { volume, pitch }); } catch { /* bloco não carregado */ } };
 const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const alto = (p, h = 1) => soma(p, { x: 0, y: h, z: 0 });
@@ -98,6 +102,7 @@ const PODERES = {
     const alvos = alvosDe(u, u.location, 26).slice(0, f > 1 ? 3 : 2);
     for (let i = 0; i < alvos.length; i++) {
       const alvo = alvos[i], centro = { ...alvo.location };
+      fxChefe(u, el, "arcano_runas", alto(centro, 0.15));
       marca(u, el, centro, 3.5, 24, () => {
         const n = golpe(u, el, centro, 3.5, 18 + f * 7, (x) => {
           efeito(x, "slowness", 35, 2);
@@ -132,6 +137,7 @@ const PODERES = {
   } },
   julgamento: { dur: 40, usar(u, el, a, f) {
     const c = { ...a.location };
+    fxChefe(u, el, "luz_julgamento", alto(c, 0.15));
     marca(u, el, c, 5, 22, () => {
       golpe(u, el, c, 5, 20);
       for (let r = 7; r <= 13; r += 3) depois((r - 5) * 2, () => { circulo(u.dimension, el, c, r, 20); for (const x of alvosDe(u, c, r + 0.8)) if (plano(c, x.location).d > r - 1.5 && x.location.y - c.y < 1) ferir(u, x, 10); });
@@ -153,6 +159,7 @@ const PODERES = {
   corte: { anim: "atacar2", dur: 44, usar(u, el, a, f) {
     const ondas = f > 1 ? 2 : 1;
     for (let onda = 0; onda < ondas; onda++) {
+      fxChefe(u, el, "sombra_corte", alto(u.location, 1.2));
       for (let t = 0; t < 10; t += 3) depois(t + onda * 15, () => {
         if (!vivo(u) || !vivo(a)) return;
         const d = plano(u.location, a.location), fim = { x: u.location.x + d.x * 17, y: u.location.y, z: u.location.z + d.z * 17 };
@@ -239,6 +246,7 @@ const PODERES = {
   } },
   agarrar: { anim: "atacar2", dur: 58, usar(u, el, a, f) {
     const c = { ...a.location };
+    fxChefe(u, el, "vazio_cadeia", alto(u.location, 1.2));
     marca(u, el, c, 2.6, 14, () => {
       if (!vivo(u) || !vivo(a) || plano(u.location, a.location).d > 6) return;
       const d = plano(u.location, a.location);
@@ -294,6 +302,7 @@ const PODERES = {
   } },
   podridao: { anim: "flor", dur: 56, usar(u, el, a, f) {
     const c = { ...u.location }, raio = f > 1 ? 11 : 8;
+    fxChefe(u, el, "sangue_podridao", alto(c, 0.15));
     marca(u, el, c, raio, 24, () => {
       for (let onda = 0; onda < (f > 1 ? 3 : 2); onda++) depois(onda * 8, () => {
         circulo(u.dimension, el, c, raio - onda * 1.5, 20);
@@ -312,6 +321,7 @@ const PODERES = {
     for (const [t, dano] of sequencia) depois(t, () => {
       if (!vivo(u) || !vivo(a)) return;
       const d = plano(u.location, a.location), fim = { x: a.location.x - d.x * 1.8, y: a.location.y, z: a.location.z - d.z * 1.8 };
+      fxChefe(u, el, "sangue_danca", alto(fim, 0.15));
       rastro(u.dimension, el, alto(u.location), alto(fim));
       voo(u, fim, f > 1 ? 2 : 3, f > 1 ? 0.5 : 0.3, () => golpe(u, el, { ...a.location }, 3.8, dano + f * 3, (x) => {
         curar(u, 24 * f);
