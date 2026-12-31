@@ -20,6 +20,7 @@ Requerem Python 3, Pillow, numpy, scipy e ffmpeg.
 - Energia animada (flipbook), halo nos pontos focais, cristais facetados, peças flutuantes e efeitos com carga, impacto e rastro.
 - Veja as prévias E quadros separados dos GIFs: procure membro solto, peça atravessando o corpo, lâmina serrilhada, aura cortada.
 - Se algo parecer "chocho" (caixas lisas, uma cor só, brilho chapado), refaça a forma antes de mexer na cor.
+- Para referências de personagens voxel, armas heroicas e cabeçalhos pixel-art, aplique as categorias e o processo de `references/referencias_visuais.md`; não trate uma captura simples do modelo como apresentação final.
 
 ### Barra de qualidade para cada item
 - Ícone legível em 64x64, com contorno; modelo 3D com silhueta própria, 3+ materiais e um ponto luminoso.
@@ -53,6 +54,9 @@ Se o usuário disser "decida você", escolha, declare as suposições e siga.
 
 ## 4. Planejamento
 Antes do código, mostre uma ficha curta: namespace, lista de IDs, arquivos, dependências entre eles e divisão em partes. Mantenha essa lista como fonte única de nomes em toda a conversa.
+Para cada modelo ou animação, defina também uma ficha visual curta: função/leitura à distância, silhueta exclusiva, escala comparada à colisão, materiais e cores focais, articulações e ações que precisam ser legíveis. Consulte `references/modelagem_animacao.md`.
+Quando houver imagens de referência, identifique o tipo de asset e extraia características gerais (paleta, densidade de detalhe, silhueta, iluminação, composição e sensação), sem reproduzir personagem, logo, texto ou combinação distintiva de outro artista. Use `references/referencias_visuais.md` para converter a referência em um brief implementável.
+Não comece pelo JSON nem por detalhes pequenos: primeiro resolva escala, silhueta e rig; depois valide a pose neutra; só então faça textura, efeitos e animações.
 
 ## 5. Estrutura
 ```
@@ -89,9 +93,11 @@ Entregue `.geo.json` completo (`format_version` 1.12.0).
 - 16 unidades = 1 bloco. Frente do mob = -Z. Pés em y = 0.
 - `description`: identifier, texture_width, texture_height, visible_bounds.
 - Hierarquia: root → body → head, braços, pernas, cauda. Pivot na articulação, nunca no centro por comodidade. Espelhe os pares.
+- Siga o fluxo e os gates visuais de `references/modelagem_animacao.md`: silhueta legível, blueprint de rig, prévia neutra e revisão de poses antes da entrega. Complexidade não substitui design.
 - Antes do JSON, dê um blueprint: tabela com bone, pai, pivot, origin, size, uv; e dimensões totais comparadas à collision_box.
 - Detalhe pela silhueta: proporções, camadas com `inflate`, rotações de cubo. Referência de complexidade: leve 6–12 cubos, médio 15–35, pesado 40–80.
 - Box UV de um cubo (w, h, d) em [u, v] ocupa 2(d+w) de largura e d+h de altura: topo em [u+d, v] (w×d); base em [u+d+w, v] (w×d); na linha v+d, da esquerda para a direita: lado (d), frente (w), lado (d), costas (w). Verifique que nada se sobrepõe nem passa do tamanho da textura.
+- Faça poses de prova antes de detalhar: repouso, amplitude máxima de cada articulação, ataque e queda. Se houver interseção indesejada, membros desconectados, peças flutuando sem intenção ou silhueta confusa, corrija a geometria/rig antes de avançar.
 - O motor já gera o `.bbmodel`. Se escrever à mão, entregue também o `.bbmodel` (meta, resolution, elements com from/to e uv, outliner com os grupos, textures), derivado da mesma geometria. Atenção: o eixo X é espelhado em relação ao `.geo.json`. O Blockbench é opcional e também importa `.geo.json`.
 
 ## 10. Animações (somente sintaxe real do Bedrock)
@@ -102,6 +108,9 @@ Entregue `.geo.json` completo (`format_version` 1.12.0).
 - Transições: animation controllers com states, transitions e `blend_transition`. Render controllers cuidam só de geometria, material, textura e visibilidade.
 - Naturalidade: antecipação antes do golpe, impacto rápido, recuperação lenta; atraso em cauda, orelhas e asas; respiração no idle; loops começam e terminam na mesma pose; passada proporcional à velocidade para os pés não deslizarem.
 - Conjunto base: idle, walk, attack, hurt, death; run, spawn e habilidades quando fizerem sentido. O momento do dano deve coincidir com o impacto visual.
+- Para cada ação, escreva primeiro a intenção e as poses-chave (antecipação → ação → impacto → recuperação), depois a curva e os efeitos. Não anime todos os ossos juntos: use apoio, contrarrotação e atraso secundário para dar peso.
+- Revise ciclos em loop e golpes quadro a quadro; catmullrom pode ultrapassar os extremos e causar clipping. Prefira interpolação linear ou ajuste os keyframes quando a pose intermediária sair do envelope aprovado.
+- Uma animação não está validada só porque o JSON parseia: confira nomes dos bones, duração, controlador, transições, efeitos, locators e timing do dano; gere GIFs/previews e inspecione as poses críticas descritas no guia.
 
 ## 11. Texturas e sons
 - **Se o chat executar código:** gere os PNG (ex.: Python + Pillow) seguindo o UV exato, com sombra, luz, contorno e variação de pixels; gere pack_icon; mostre uma prévia.

@@ -71,7 +71,7 @@ system.runInterval(() => {
                     e.furia = true;
                     e.proximo = system.currentTick + 60;
                     chefe.playAnimation(`animation.${tipo.ns}.${tipo.mob}.roar`);
-                    chefe.addEffect("speed", 20000, { amplifier: 1, showParticles: false });
+                    chefe.addEffect("speed", 200, { amplifier: 1, showParticles: false });
                 }
                 if (system.currentTick >= e.especial && system.currentTick >= e.livre) {
                     e.especial = system.currentTick + (e.furia ? 160 : 260);

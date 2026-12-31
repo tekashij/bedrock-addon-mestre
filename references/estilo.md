@@ -1,5 +1,7 @@
 # Estilo cinematográfico / futurista (receita visual)
 
+Para não trocar qualidade por excesso de detalhes, siga os gates de modelagem e animação em `modelagem_animacao.md`. Para traduzir referências de personagens voxel, armas e UI pixel-art em direção original, siga `referencias_visuais.md`.
+
 ## Forma
 - Silhueta primeiro, com 1 gesto grande: anel nas costas, juba de cristais, lâmina em arco, chifres curvos.
 - Três escalas: massa principal, placas sobrepostas (rotacionadas 6-20°) e detalhes de 1-2 unidades.

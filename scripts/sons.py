@@ -1,5 +1,5 @@
 """Síntese de sons originais (.ogg mono) para criaturas de pedra ou feras. Requer numpy, scipy e ffmpeg."""
-import subprocess, wave
+import shutil, subprocess, wave
 import numpy as np
 from scipy.signal import butter, sosfilt
 
@@ -63,8 +63,10 @@ def criar(tipo, pasta, semente=1):
             with wave.open(str(wav), "wb") as w:
                 w.setnchannels(1), w.setsampwidth(2), w.setframerate(SR)
                 w.writeframes((x*32767).astype("<i2").tobytes())
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libvorbis", "-q:a", "4",
-                            str(pasta/f"{nome}.ogg")], check=True)
-            wav.unlink()
+            ffmpeg = shutil.which("ffmpeg")
+            if ffmpeg:
+                subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libvorbis", "-q:a", "4",
+                                str(pasta/f"{nome}.ogg")], check=True)
+                wav.unlink()
             saida.setdefault(evento, []).append(nome)
     return saida

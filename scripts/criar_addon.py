@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Spec JSON -> BP + RP + .bbmodel + prévias + .mcaddon.
 Uso: python criar_addon.py spec.json pasta_saida"""
-import json, re, shutil, sys, uuid, zipfile
+import argparse, json, re, shutil, sys, uuid, zipfile
 from pathlib import Path
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+except ImportError as exc:
+    raise SystemExit("Dependência ausente: Pillow. Instale com 'python -m pip install Pillow'.") from exc
 import animar, efeitos, itens3d, modelo, sons
 from modelos_base import BASES, escalar
 
@@ -22,9 +25,77 @@ def grava(caminho, dado):
         caminho.write_text(json.dumps(dado, indent=2, ensure_ascii=False), encoding="utf-8")
 
 def checa_id(i):
+    if not isinstance(i, str):
+        raise SystemExit("identificador inválido: esperado texto")
     if not ID_OK.match(i):
         raise SystemExit(f"id inválido (use snake_case minúsculo): {i!r}")
     return i
+
+def validar_spec(spec):
+    if not isinstance(spec, dict):
+        raise SystemExit("spec.json precisa conter um objeto JSON")
+    faltando = [k for k in ("namespace", "nome_addon") if not isinstance(spec.get(k), str) or not spec[k].strip()]
+    if faltando:
+        raise SystemExit(f"campos obrigatórios ausentes ou inválidos: {', '.join(faltando)}")
+    checa_id(spec["namespace"])
+    ver = spec.get("versao", [1, 0, 0])
+    if not isinstance(ver, list) or len(ver) != 3 or any(not isinstance(v, int) or v < 0 for v in ver):
+        raise SystemExit("versao deve ser uma lista de três inteiros, por exemplo [1, 0, 0]")
+    ids_entidades, ids_itens, ids_blocos = set(), set(), set()
+    for i, e in enumerate(spec.get("entidades", [])):
+        if not isinstance(e, dict):
+            raise SystemExit(f"entidades[{i}] precisa ser um objeto")
+        eid = checa_id(e.get("id"))
+        if eid in ids_entidades:
+            raise SystemExit(f"id de entidade duplicado: {eid}")
+        ids_entidades.add(eid)
+        modelo_id = e.get("modelo")
+        if not modelo_id and not e.get("ossos"):
+            raise SystemExit(f"entidade '{eid}' precisa informar 'modelo' ou 'ossos'")
+        if modelo_id and modelo_id not in BASES:
+            raise SystemExit(f"modelo de entidade desconhecido '{modelo_id}'")
+        if not isinstance(e.get("nome_pt"), str) and not isinstance(e.get("id"), str):
+            raise SystemExit(f"entidade '{eid}' precisa informar um id válido")
+        colisao = e.get("colisao")
+        if colisao is not None and (not isinstance(colisao, list) or len(colisao) != 2 or
+                                    any(not isinstance(v, (int, float)) or v <= 0 for v in colisao)):
+            raise SystemExit(f"colisao da entidade '{eid}' deve ser [largura, altura]")
+    for i, item in enumerate(spec.get("itens", [])):
+        if not isinstance(item, dict):
+            raise SystemExit(f"itens[{i}] precisa ser um objeto")
+        iid = checa_id(item.get("id"))
+        if iid in ids_itens:
+            raise SystemExit(f"id de item duplicado: {iid}")
+        ids_itens.add(iid)
+        if not isinstance(item.get("nome_pt"), str) or not item["nome_pt"].strip():
+            raise SystemExit(f"item '{iid}' precisa informar nome_pt")
+        if item.get("modelo") and item["modelo"] not in itens3d.TIPOS:
+            raise SystemExit(f"modelo de item desconhecido '{item['modelo']}'")
+        if item.get("modelo") is None:
+            if not isinstance(item.get("nome_pt"), str):
+                raise SystemExit(f"item '{iid}' precisa informar nome_pt")
+            pixels = item.get("pixels")
+            cores = item.get("cores")
+            if not isinstance(pixels, list) or len(pixels) != 16 or any(not isinstance(l, str) or len(l) != 16 for l in pixels):
+                raise SystemExit(f"item 2D '{iid}' precisa de pixels[16][16]")
+            if not isinstance(cores, dict):
+                raise SystemExit(f"item 2D '{iid}' precisa informar cores")
+    for i, bloco in enumerate(spec.get("blocos", [])):
+        if not isinstance(bloco, dict):
+            raise SystemExit(f"blocos[{i}] precisa ser um objeto")
+        bid = checa_id(bloco.get("id"))
+        if bid in ids_blocos:
+            raise SystemExit(f"id de bloco duplicado: {bid}")
+        ids_blocos.add(bid)
+        if not isinstance(bloco.get("nome_pt"), str) or not bloco["nome_pt"].strip():
+            raise SystemExit(f"bloco '{bid}' precisa informar nome_pt")
+        pixels = bloco.get("pixels")
+        cores = bloco.get("cores")
+        if not isinstance(pixels, list) or len(pixels) != 16 or any(not isinstance(l, str) or len(l) != 16 for l in pixels):
+            raise SystemExit(f"bloco '{bid}' precisa de pixels[16][16]")
+        if not isinstance(cores, dict):
+            raise SystemExit(f"bloco '{bid}' precisa informar cores")
+    return len(ids_entidades), len(ids_itens), len(ids_blocos)
 
 def manifestos(spec, bp, rp):
     antigos = {}
@@ -101,7 +172,8 @@ def ligar_script(bp):
         m["dependencies"].append({"module_name": "@minecraft/server", "version": "2.12.0"})
     grava(bp/"manifest.json", m)
 
-def construir(spec, saida):
+def construir(spec, saida, gerar_mcaddon=True):
+    validar_spec(spec)
     ns = checa_id(spec["namespace"])
     bp, rp, fontes, previas = saida/"BP", saida/"RP", saida/"blockbench", saida/"previas"
     for pasta in (bp, rp):  # limpa arquivos gerados antes, mantendo os manifests (UUIDs)
@@ -109,6 +181,10 @@ def construir(spec, saida):
             for item in pasta.iterdir():
                 if item.name != "manifest.json":
                     shutil.rmtree(item) if item.is_dir() else item.unlink()
+    for pasta in (fontes, previas):
+        if pasta.exists():
+            shutil.rmtree(pasta)
+        pasta.mkdir(parents=True, exist_ok=True)
     manifestos(spec, bp, rp)
     pt, en, itens_tex, terreno = [], [], {}, {}
     defs, sons_ent, chefes = {}, {}, []
@@ -212,6 +288,11 @@ def construir(spec, saida):
     if scripts:
         grava(bp/"scripts/main.js", "".join(f'import "./{x}.js";\n' for x in scripts))
         ligar_script(bp)
+    else:
+        m = json.loads((bp/"manifest.json").read_text(encoding="utf-8"))
+        m["modules"] = [x for x in m["modules"] if x["type"] != "script"]
+        m["dependencies"] = [d for d in m.get("dependencies", []) if d.get("module_name") != "@minecraft/server"]
+        grava(bp/"manifest.json", m)
     if itens_tex:
         grava(rp/"textures/item_texture.json", {"resource_pack_name": ns, "texture_name": "atlas.items", "texture_data": itens_tex})
     if terreno:
@@ -224,7 +305,8 @@ def construir(spec, saida):
         if capa is None:
             capa = Image.new("RGBA", (256, 256), (60, 90, 60, 255))
         grava(pasta/"pack_icon.png", capa)
-    empacotar(ns, saida)
+    if gerar_mcaddon:
+        empacotar(ns, saida)
 
 def empacotar(ns, saida):
     with zipfile.ZipFile(saida/f"{ns}.mcaddon", "w", zipfile.ZIP_DEFLATED) as z:
@@ -234,9 +316,20 @@ def empacotar(ns, saida):
                     z.write(f, f.relative_to(saida).as_posix())
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit(__doc__)
-    spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    saida = Path(sys.argv[2])
-    construir(spec, saida)
-    print(f"OK: {saida}")
+    parser = argparse.ArgumentParser(description="Gera um addon Bedrock a partir de um spec.json.")
+    parser.add_argument("spec", type=Path, help="arquivo spec.json")
+    parser.add_argument("saida", type=Path, help="diretório de saída")
+    parser.add_argument("--sem-mcaddon", action="store_true", help="não criar o arquivo .mcaddon")
+    args = parser.parse_args()
+    try:
+        spec = json.loads(args.spec.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"não foi possível ler o spec: {exc}") from exc
+    contar_entidades, contar_itens, contar_blocos = validar_spec(spec)
+    args.saida.mkdir(parents=True, exist_ok=True)
+    construir(spec, args.saida, gerar_mcaddon=not args.sem_mcaddon)
+    if args.sem_mcaddon:
+        print(f"OK: {args.saida} ({contar_entidades} entidades, {contar_itens} itens, {contar_blocos} blocos)")
+    else:
+        print(f"OK: {args.saida}/{spec['namespace']}.mcaddon "
+              f"({contar_entidades} entidades, {contar_itens} itens, {contar_blocos} blocos)")

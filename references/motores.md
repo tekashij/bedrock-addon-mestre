@@ -1,6 +1,8 @@
 # Formato do spec.json
 Raiz: `namespace`, `nome_addon`, `descricao`, `versao`, `entidades`, `itens`, `blocos`.
 
+Para orientar o desenho e revisar silhuetas, rigs, poses, loops e golpes antes da entrega, siga `modelagem_animacao.md`.
+
 ## Entidade
 `id`, `nome_pt`, `nome_en`, `vida`, `dano`, `velocidade`, `hostil`, `chefe`, `colisao` [largura, altura] (já no tamanho final),
 `modelo` ("titan" | "fera" | "golem" | "lobo") ou `ossos`, `paleta` {principal, detalhe, escuro, olhos, brilho, osso},

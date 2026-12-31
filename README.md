@@ -11,4 +11,7 @@ Inclui motores que geram modelo, ícone, efeitos, `.bbmodel` do Blockbench, text
 3. Rode `python scripts/criar_addon.py spec.json saida/`.
 4. Valide com `python scripts/validar.py saida/ --mct`.
 
-Requer Python 3, Pillow, numpy, scipy e ffmpeg.
+Use `python scripts/criar_addon.py --help` para ver as opções. A opção
+`--sem-mcaddon` gera apenas BP, RP, prévias e arquivos de Blockbench.
+
+Requer Python 3, Pillow e numpy/scipy. `ffmpeg` é opcional: sem ele, os sons gerados são mantidos em `.wav`.
