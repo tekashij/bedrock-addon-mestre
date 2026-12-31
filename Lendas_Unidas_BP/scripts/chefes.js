@@ -2,11 +2,11 @@
 import { world, system, ItemStack, GameMode } from "@minecraft/server";
 
 const CHEFES = {
-  "lu:chefe_evocador": { nome: "Arquimago Evocador", set: "evocation_knight", espada: "lu:lamina_evocador", el: "arcano", poderes: ["presas", "runas", "enxame", "prisao", "selo_arcano"], falas: ["abriu o grimório proibido!", ""], anim: "evocador", lamina: "runas" },
-  "lu:chefe_heroi": { drop: "lu:excalibur", nome: "Herói Caído", set: "hero", espada: "lu:lamina_heroi", el: "luz", poderes: ["espadas", "investida", "cravar", "escudo", "julgamento"], falas: ["se levanta outra vez!", ""], anim: "heroi", lamina: "espadas" },
-  "lu:chefe_valquiria": { drop: "lu:war_flaming_lance", nome: "Malenia", set: "malenia", espada: "lu:lamina_valquiria", el: "sangue", poderes: ["danca", "corte_rapido", "ecos", "lancas", "mergulho", "julgamento_escarlate", "tempestade", "podridao"], falas: ["A segunda forma desperta; a praga rubra avança!"], anim: "valquiria", lamina: "flor", fases: 2, faseLimite: 0.68 },
-  "lu:chefe_senhor": { drop: "lu:soul_reaper", nome: "Senhor das Trevas", set: "dark_lord", espada: "lu:lamina_senhor", el: "sombra", poderes: ["corte", "meteoro", "buraco", "passo", "maldicao", "legiao"], falas: ["apaga a luz do mundo!", ""], anim: "senhor", lamina: "meteoro" },
-  "lu:chefe_sentinela": { drop: "lu:garra_sombria", nome: "Sentinela do Túmulo", set: "grave_sentinel", espada: "lu:lamina_sentinela", el: "vazio", poderes: ["agarrar", "cortes", "lapides", "correntes", "mortos", "nevoa"], falas: ["chama o cemitério inteiro!", ""], anim: "sentinela", lamina: "lapides" },
+  "lu:chefe_evocador": { nome: "Arquimago Evocador", set: "evocation_knight", armaVisual: "lu:lamina_evocador", espada: "lu:lamina_evocador", el: "arcano", poderes: ["presas", "runas", "enxame", "prisao", "selo_arcano"], falas: ["abriu o grimório proibido!", ""], anim: "evocador", lamina: "runas" },
+  "lu:chefe_heroi": { drop: "lu:excalibur", nome: "Herói Caído", set: "hero", armaVisual: "lu:excalibur", espada: "lu:lamina_heroi", el: "luz", poderes: ["espadas", "investida", "cravar", "escudo", "julgamento"], falas: ["se levanta outra vez!", ""], anim: "heroi", lamina: "espadas" },
+  "lu:chefe_valquiria": { drop: "lu:war_flaming_lance", nome: "Malenia", set: "malenia", armaVisual: "lu:lamina_valquiria", espada: "lu:lamina_valquiria", el: "sangue", poderes: ["danca", "corte_rapido", "ecos", "lancas", "mergulho", "julgamento_escarlate", "tempestade", "podridao"], falas: ["A segunda forma desperta; a praga rubra avança!"], anim: "valquiria", lamina: "flor", fases: 2, faseLimite: 0.68 },
+  "lu:chefe_senhor": { drop: "lu:soul_reaper", nome: "Senhor das Trevas", set: "dark_lord", armaVisual: "lu:soul_reaper", espada: "lu:lamina_senhor", el: "sombra", poderes: ["corte", "meteoro", "buraco", "passo", "maldicao", "legiao"], falas: ["apaga a luz do mundo!", ""], anim: "senhor", lamina: "meteoro" },
+  "lu:chefe_sentinela": { drop: "lu:garra_sombria", nome: "Sentinela do Túmulo", set: "grave_sentinel", armaVisual: "lu:garra_sombria", espada: "lu:lamina_sentinela", el: "vazio", poderes: ["agarrar", "cortes", "lapides", "correntes", "mortos", "nevoa"], falas: ["chama o cemitério inteiro!", ""], anim: "sentinela", lamina: "lapides" },
 };
 const SELOS = {}; // chefes nascem somente pelo ovo
 const ESPADAS = Object.fromEntries(Object.values(CHEFES).map((c) => [c.espada, c]));
@@ -306,11 +306,18 @@ const PODERES = {
     });
   } },
   danca: { dur: 52, usar(u, el, a, f) {
-    for (const [t, dano] of [[8, 11], [18, 11], [28, 14], [38, 18]]) depois(t, () => {
+    const sequencia = f > 1
+      ? [[7, 12], [15, 12], [23, 15], [31, 17], [39, 19], [47, 24]]
+      : [[8, 11], [18, 11], [28, 14], [38, 18]];
+    for (const [t, dano] of sequencia) depois(t, () => {
       if (!vivo(u) || !vivo(a)) return;
       const d = plano(u.location, a.location), fim = { x: a.location.x - d.x * 1.8, y: a.location.y, z: a.location.z - d.z * 1.8 };
       rastro(u.dimension, el, alto(u.location), alto(fim));
-      voo(u, fim, 3, 0.3, () => golpe(u, el, { ...a.location }, 3.6, dano + f * 2, () => curar(u, 20 * f)));
+      voo(u, fim, f > 1 ? 2 : 3, f > 1 ? 0.5 : 0.3, () => golpe(u, el, { ...a.location }, 3.8, dano + f * 3, (x) => {
+        curar(u, 24 * f);
+        empurra(x, d.x, d.z, f > 1 ? 0.68 : 0.42);
+        efeito(x, "slowness", 18, f);
+      }));
     });
   } },
   flor: { dur: 54, usar(u, el, a, f) {
@@ -340,13 +347,17 @@ const PODERES = {
     });
   } },
   tempestade: { dur: 70, usar(u, el, a, f) {
-    for (let t = 12; t <= 60; t += 4) depois(t, () => {
+    for (let t = 10; t <= (f > 1 ? 62 : 60); t += f > 1 ? 3 : 4) depois(t, () => {
       if (!vivo(u) || !vivo(a)) return;
       const d = plano(u.location, a.location);
       if (d.d > 1.5) tentar("tempestade", () => u.tryTeleport({ x: u.location.x + d.x * 0.9, y: u.location.y, z: u.location.z + d.z * 0.9 }));
-      for (let i = 0; i < 5; i++) fx(u.dimension, el, "trail", roda(u.location, t * 0.5 + i * 1.256, 4.5, 0.5 + (i % 3) * 0.7));
+      for (let i = 0; i < (f > 1 ? 7 : 5); i++) fx(u.dimension, el, "trail", roda(u.location, t * 0.5 + i * 1.256, 4.5, 0.5 + (i % 3) * 0.7));
       circulo(u.dimension, el, u.location, 4.5, 14);
-      golpe(u, el, { ...u.location }, 4.5, 5 + f, () => curar(u, 8 * f));
+      golpe(u, el, { ...u.location }, 4.7, 7 + f * 3, (x) => {
+        const afastar = plano(u.location, x.location);
+        empurra(x, afastar.x, afastar.z, f > 1 ? 0.62 : 0.38);
+        curar(u, 10 * f);
+      });
     });
   } },
   julgamento_escarlate: { anim: "julgamento", dur: 40, usar(u, el, a, f) {
