@@ -35,15 +35,14 @@ const fxChefe = (u, el, tipo, pos) => {
   try { u.dimension.spawnParticle(`lu:boss_${tipo}`, pos); }
   catch { fx(u.dimension, el, "burst", pos); }
 };
-const avisoChefe = (u, fase, mensagem) => {
+const avisoChefe = (u, fase) => {
   tentar("aviso chefe", () => {
     somChefe(u, "hit", 0.5);
-    const aviso = mensagem === "ataque forte" ? "lu.message.strong_attack" : "lu.message.phase_change";
     for (const p of u.dimension.getPlayers({ location: u.location, maxDistance: 32 })) {
       try {
         p.onScreenDisplay?.setTitle(
           { translate: `entity.${u.typeId}.name` },
-          { subtitle: { rawtext: [{ translate: "lu.message.phase_label", with: [String(fase)] }, { text: " — " }, { translate: aviso }] }, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }
+          { subtitle: { translate: "lu.message.phase_label", with: [String(fase)] }, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }
         );
       }
       catch { world.sendMessage({ translate: "lu.message.phase_warning" }); }
@@ -491,6 +490,7 @@ const danoPorJogador = new Map();
 const convocados = new Map();
 const musicaEm = new Map();
 const ultimoSomDano = new Map();
+const jogadoresProvocados = new Map();
 const CALMA = 20 * 45; // 45 s sem apanhar nem acertar ninguém e ele se acalma
 function escolherAlvo(u) {
   const candidatos = alvosDe(u, u.location, 32);
@@ -508,6 +508,8 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage })
   const u = damageSource.damagingEntity;
   if (!vivo(u) || !vivo(e)) return;
   if (CHEFES[e.typeId] && jogador(u)) {
+    u.addTag("lu_boss_provoked");
+    jogadoresProvocados.set(u.id, { jogador: u, tick: system.currentTick });
     provocado.set(e.id, system.currentTick);
     if (!danoPorJogador.has(e.id)) danoPorJogador.set(e.id, new Map());
     const contribuicao = danoPorJogador.get(e.id);
@@ -556,7 +558,7 @@ system.runInterval(() => {
       if (fase > est.fase) {
         est.fase = fase; est.t = system.currentTick + 50; est.n = 0;
         anima("rugido"); efeito(u, "resistance", 40, 3); efeito(u, "slowness", 40, 6);
-        avisoChefe(u, fase, "mudança de fase");
+        avisoChefe(u, fase);
         if (u.typeId === "lu:chefe_valquiria") {
           efeito(u, "strength", 200, 2);
           efeito(u, "speed", 200, 1);
@@ -618,7 +620,6 @@ system.runInterval(() => {
         anima(P.anim ?? poder);
         som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
         fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-        if (P.dur >= 42) avisoChefe(u, fase, "ataque forte");
         tentar(poder, () => P.usar(u, c.el, alvo, fase));
         return;
       }
@@ -633,10 +634,16 @@ system.runInterval(() => {
       efeito(u, "slowness", P.dur, 6);
       som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
       fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-      if (P.dur >= 42) avisoChefe(u, est.fase, "ataque forte");
       tentar(poder, () => P.usar(u, c.el, alvo, est.fase));
   });
 }, 5);
+system.runInterval(() => {
+  for (const [id, registro] of jogadoresProvocados) {
+    if (system.currentTick - registro.tick < CALMA) continue;
+    tentar("remover provocação", () => registro.jogador.isValid && registro.jogador.removeTag("lu_boss_provoked"));
+    jogadoresProvocados.delete(id);
+  }
+}, 20);
 
 // cada chefe também tem uma característica nos golpes comuns
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage }) => tentar("passiva", () => {
@@ -723,6 +730,9 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
   if (Math.random() < (PECA[e.typeId] ?? 0)) solta(`lu:${sorteia(COMUNS)}_${sorteia(PECAS)}`);
 }));
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  const registro = jogadoresProvocados.get(playerId);
+  if (registro) tentar("limpar provocação ao sair", () => registro.jogador.isValid && registro.jogador.removeTag("lu_boss_provoked"));
+  jogadoresProvocados.delete(playerId);
   for (const [bossId, contribuicoes] of danoPorJogador) {
     contribuicoes.delete(playerId);
     if (!contribuicoes.size) danoPorJogador.delete(bossId);
