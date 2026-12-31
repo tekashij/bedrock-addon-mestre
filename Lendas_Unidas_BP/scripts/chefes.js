@@ -20,6 +20,15 @@ const fxChefe = (u, el, tipo, pos) => {
   try { u.dimension.spawnParticle(`lu:boss_${tipo}`, pos); }
   catch { fx(u.dimension, el, "burst", pos); }
 };
+const avisoChefe = (u, nome, fase, mensagem) => {
+  tentar("aviso chefe", () => {
+    som(u.dimension, "mob.wither.spawn", u.location, 0.8, 1.25);
+    for (const p of u.dimension.getPlayers({ location: u.location, maxDistance: 32 })) {
+      try { p.onScreenDisplay?.setActionBar(`§6${nome} - Fase ${fase}§r | §c${mensagem}`); }
+      catch { world.sendMessage(`§6${nome} - Fase ${fase}§r | §c${mensagem}`); }
+    }
+  });
+};
 const som = (dim, id, pos, volume = 1, pitch = 1) => { try { dim.playSound(id, pos, { volume, pitch }); } catch { /* bloco não carregado */ } };
 const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const alto = (p, h = 1) => soma(p, { x: 0, y: h, z: 0 });
@@ -414,6 +423,7 @@ system.runInterval(() => {
       if (fase > est.fase) {
         est.fase = fase; est.t = system.currentTick + 50; est.n = 0;
         anima("rugido"); efeito(u, "resistance", 40, 3); efeito(u, "slowness", 40, 6);
+        avisoChefe(u, c.nome, fase, "mudança de fase");
         if (u.typeId === "lu:chefe_valquiria") {
           efeito(u, "strength", 200, 2);
           efeito(u, "speed", 200, 1);
@@ -474,6 +484,7 @@ system.runInterval(() => {
         anima(P.anim ?? poder);
         som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
         fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
+        if (P.dur >= 50) avisoChefe(u, c.nome, fase, "ataque forte");
         tentar(poder, () => P.usar(u, c.el, alvo, fase));
         continue;
       }
@@ -486,6 +497,7 @@ system.runInterval(() => {
       efeito(u, "slowness", P.dur, 6);
       som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
       fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
+      if (P.dur >= 50) avisoChefe(u, c.nome, est.fase, "ataque forte");
       tentar(poder, () => P.usar(u, c.el, alvo, est.fase));
     }
   });

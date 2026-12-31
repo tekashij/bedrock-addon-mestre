@@ -333,3 +333,4 @@ entity.lu:chefe_sentinela.name=Sentinela do Túmulo
 item.spawn_egg.entity.lu:chefe_sentinela.name=Ovo: Sentinela do Túmulo
 lu:itemGroup.name.materiais=Materiais das Lendas
 lu:itemGroup.name.laminas=Lâminas de Chefe
+item.lu:guia_lendas=§6Guia de Lendas Unidas

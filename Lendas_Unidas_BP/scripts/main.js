@@ -533,6 +533,14 @@ function gastar(p, custo) {
 
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const id = itemStack.typeId, a = ARMAS[id], fazer = HABILIDADES[id];
+  if (id === "lu:guia_lendas") {
+    tentar("guia", () => {
+      p.onScreenDisplay?.setActionBar("§6Guia Lendas Unidas");
+      world.sendMessage("§eGuia: §fUse as lâminas de chefe para habilidades. Bosses: §cMalenia §7> §5Senhor das Trevas §7> §dSentinela §7> §6Herói §7> §3Evocador.");
+      world.sendMessage("§eReceitas: §fmesa de trabalho; armaduras de chefe são drops garantidos. Conjuntos ADM/prismáticos são criativo.");
+    });
+    return;
+  }
   if (!a || !fazer) return;
   const chave = `${p.id}|${id}`;
   if ((recargas.get(chave) ?? 0) > system.currentTick) return;
