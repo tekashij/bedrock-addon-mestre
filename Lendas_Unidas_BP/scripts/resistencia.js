@@ -92,34 +92,13 @@ function curarPara(player, dano, categoriaPlayer) {
 }
 
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage }) => {
-  tentar("resistência", () => {
+  tentar("resistência após dano", () => {
     if (player?.typeId !== "minecraft:player" || !player.isValid) return;
     const prefixo = prefixoConjunto(player);
     if (!prefixo) return;
-    curarPara(player, Number(damage) || 0, categoria(prefixo));
+    curarPara(player, Math.max(0, Number(damage) || 0), categoria(prefixo));
   });
 });
-
-try {
-  world.beforeEvents.entityHurt.subscribe((evento) => {
-    const player = evento.hurtEntity ?? evento.entity;
-    if (player?.typeId !== "minecraft:player" || !player.isValid) return;
-    const prefixo = prefixoConjunto(player);
-    if (!prefixo) return;
-    const classe = categoria(prefixo);
-    if (classe === "prismatico") {
-      evento.damage = 0;
-      try { evento.cancel = true; } catch {}
-      return;
-    }
-    const teto = TETO[classe];
-    if (teto !== undefined && Number(evento.damage) > teto) {
-      evento.damage = teto;
-    }
-  });
-} catch (erro) {
-  console.warn(`[Lendas] resistência preventiva indisponível: ${erro}`);
-}
 
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
@@ -127,6 +106,7 @@ system.runInterval(() => {
       if (!player.isValid) return;
       const prefixo = prefixoConjunto(player);
       if (!prefixo || categoria(prefixo) !== "prismatico") return;
+      player.addEffect("resistance", 10, { amplifier: 4, showParticles: false });
       const vida = player.getComponent("minecraft:health");
       if (vida) vida.setCurrentValue(vida.effectiveMax);
       const efeitos = [

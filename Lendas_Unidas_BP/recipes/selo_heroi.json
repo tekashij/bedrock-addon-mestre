@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lu:selo_heroi" },
+    "tags": ["crafting_table"],
+    "pattern": [" G ", "DND", " C "],
+    "key": {
+      "G": { "item": "minecraft:gold_block" },
+      "D": { "item": "lu:divinite_shard" },
+      "N": { "item": "minecraft:nether_star" },
+      "C": { "item": "lu:nucleo_lendario" }
+    },
+    "unlock": [{ "item": "minecraft:nether_star" }],
+    "result": { "item": "lu:selo_heroi" }
+  }
+}

@@ -8,7 +8,13 @@ const CHEFES = {
   "lu:chefe_senhor": { drop: "lu:soul_reaper", nome: "Senhor das Trevas", set: "dark_lord", armaVisual: "lu:soul_reaper", espada: "lu:lamina_senhor", el: "sombra", poderes: ["corte", "meteoro", "buraco", "passo", "maldicao", "legiao"], falas: ["apaga a luz do mundo!", ""], anim: "senhor", lamina: "meteoro" },
   "lu:chefe_sentinela": { drop: "lu:garra_sombria", nome: "Sentinela do Túmulo", set: "grave_sentinel", armaVisual: "lu:garra_sombria", espada: "lu:lamina_sentinela", el: "vazio", poderes: ["agarrar", "cortes", "lapides", "correntes", "mortos", "nevoa"], falas: ["chama o cemitério inteiro!", ""], anim: "sentinela", lamina: "lapides" },
 };
-const SELOS = {}; // chefes nascem somente pelo ovo
+const SELOS = {
+  "lu:selo_evocador": "lu:chefe_evocador",
+  "lu:selo_heroi": "lu:chefe_heroi",
+  "lu:selo_valquiria": "lu:chefe_valquiria",
+  "lu:selo_senhor": "lu:chefe_senhor",
+  "lu:selo_sentinela": "lu:chefe_sentinela",
+};
 const ESPADAS = Object.fromEntries(Object.values(CHEFES).map((c) => [c.espada, c]));
 const PECAS = ["helmet", "chestplate", "leggings", "boots"];
 // conjuntos normais que podem cair de mobs vanilla fortes
@@ -83,7 +89,15 @@ function voo(u, fim, ticks, altura, chegou) {
 const rastro = (dim, el, a, b, n = 12) => { for (let i = 0; i <= n; i++) fx(dim, el, "trail", soma(a, { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, i / n)); };
 function invoca(u, tipo, max, raio, el) {
   const ja = u.dimension.getEntities({ type: tipo, location: u.location, maxDistance: 24 }).length;
-  for (let i = ja; i < max; i++) { const p = roda(u.location, (i * 6.283) / max, raio, 0.5); fx(u.dimension, el, "burst", p); tentar("invocação", () => u.dimension.spawnEntity(tipo, p)); }
+  for (let i = ja; i < max; i++) {
+    const p = roda(u.location, (i * 6.283) / max, raio, 0.5);
+    fx(u.dimension, el, "burst", p);
+    const entidade = tentar("invocação", () => u.dimension.spawnEntity(tipo, p));
+    if (entidade) {
+      if (!convocados.has(u.id)) convocados.set(u.id, new Set());
+      convocados.get(u.id).add(entidade);
+    }
+  }
 }
 
 // Cada chefe tem poderes só dele. "f" é a fase (1, 2 ou 3).
@@ -396,12 +410,29 @@ const relogio = new Map();
 // chefes são neutros: só usam poderes depois que um jogador bate neles
 const provocado = new Map();
 const maleniaAtingida = new Map();
+const danoPorJogador = new Map();
+const convocados = new Map();
 const CALMA = 20 * 45; // 45 s sem apanhar nem acertar ninguém e ele se acalma
-world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource }) => tentar("provocação", () => {
+function escolherAlvo(u) {
+  const candidatos = alvosDe(u, u.location, 32);
+  if (!candidatos.length) return undefined;
+  const contribuicoes = danoPorJogador.get(u.id);
+  return candidatos.reduce((melhor, atual) => {
+    if (!melhor) return atual;
+    const danoAtual = contribuicoes?.get(atual.id) ?? 0;
+    const danoMelhor = contribuicoes?.get(melhor.id) ?? 0;
+    if (danoAtual !== danoMelhor) return danoAtual > danoMelhor ? atual : melhor;
+    return plano(u.location, atual.location).d < plano(u.location, melhor.location).d ? atual : melhor;
+  }, undefined);
+}
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage }) => tentar("provocação", () => {
   const u = damageSource.damagingEntity;
   if (!vivo(u) || !vivo(e)) return;
   if (CHEFES[e.typeId] && jogador(u)) {
     provocado.set(e.id, system.currentTick);
+    if (!danoPorJogador.has(e.id)) danoPorJogador.set(e.id, new Map());
+    const contribuicao = danoPorJogador.get(e.id);
+    contribuicao.set(u.id, (contribuicao.get(u.id) ?? 0) + (Number(damage) || 0));
     if (e.typeId === "lu:chefe_valquiria") maleniaAtingida.set(e.id, system.currentTick);
   }
   else if (CHEFES[u.typeId] && jogador(e) && provocado.has(u.id)) provocado.set(u.id, system.currentTick);
@@ -411,8 +442,12 @@ system.runInterval(() => {
     for (const u of world.getDimension(nome).getEntities({ families: ["lu_chefe"] })) {
       const c = CHEFES[u.typeId];
       if (!c || !vivo(u)) continue;
-      if (system.currentTick - (provocado.get(u.id) ?? -CALMA) >= CALMA) { provocado.delete(u.id); continue; }
-      const alvo = alvosDe(u, u.location, 32)[0];
+      if (system.currentTick - (provocado.get(u.id) ?? -CALMA) >= CALMA) {
+        provocado.delete(u.id);
+        danoPorJogador.delete(u.id);
+        continue;
+      }
+      const alvo = escolherAlvo(u);
       if (!alvo) continue;
       const v = u.getComponent("minecraft:health");
       const parte = v ? v.currentValue / v.effectiveMax : 1;
@@ -522,12 +557,13 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar("item d
   const id = itemStack.typeId, chave = `${p.id}|${id}`;
   if ((espera.get(chave) ?? 0) > system.currentTick) return;
   if (SELOS[id]) {
-    espera.set(chave, system.currentTick + 100);
     const v = p.getViewDirection(), n = Math.hypot(v.x, v.z) || 1;
     const pos = { x: p.location.x + (v.x / n) * 5, y: p.location.y + 0.5, z: p.location.z + (v.z / n) * 5 };
     const chefe = p.dimension.spawnEntity(SELOS[id], pos);
+    espera.set(chave, system.currentTick + 100);
     fx(p.dimension, CHEFES[SELOS[id]].el, "ring", pos);
-    som(p.dimension, "mob.wither.spawn", pos, 1, 0.9);
+    fx(p.dimension, CHEFES[chefe.typeId].el, "burst", alto(pos, 1));
+    som(p.dimension, `lu.${CHEFES[chefe.typeId].el}.cast`, pos, 1.4, 0.75);
     world.sendMessage(`§4§l${CHEFES[chefe.typeId].nome}§r§c despertou!`);
     if (p.getGameMode() !== GameMode.Creative) {
       const inv = p.getComponent("minecraft:inventory").container, i = p.selectedSlotIndex, item = inv.getItem(i);
@@ -559,6 +595,13 @@ const DROPS = {
 const PECA = { "minecraft:wither_skeleton": 0.04, "minecraft:vindicator": 0.05, "minecraft:ravager": 0.25, "minecraft:piglin_brute": 0.15 };
 const sorteia = (a) => a[Math.floor(Math.random() * a.length)];
 world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tentar("drop", () => {
+  if (!e) return;
+  for (const invocado of convocados.get(e.id) ?? []) if (invocado.isValid) tentar("limpeza de invocação", () => invocado.remove());
+  convocados.delete(e.id);
+  relogio.delete(e.id);
+  provocado.delete(e.id);
+  danoPorJogador.delete(e.id);
+  maleniaAtingida.delete(e.id);
   if (!e.isValid) return;
   const c = CHEFES[e.typeId], dim = e.dimension, pos = { ...e.location };
   const solta = (id, n = 1) => tentar("solta " + id, () => dim.spawnItem(new ItemStack(id, n), alto(pos, 0.5)));
@@ -567,8 +610,6 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
     solta(c.drop ?? c.espada);
     solta("lu:nucleo_lendario", 2);
     world.sendMessage(`§6§l${c.nome}§r§e foi derrotado!`);
-    relogio.delete(e.id); provocado.delete(e.id);
-    maleniaAtingida.delete(e.id);
     return;
   }
   // materiais vanilla só caem quando um jogador mata (evita fazenda automática)

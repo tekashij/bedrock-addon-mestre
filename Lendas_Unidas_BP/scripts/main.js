@@ -7,6 +7,10 @@ import { ARMAS_MOD, VIS, ARREMESSO } from "./dados_mod.js";
 
 // cada arma tem a própria chave visual (cor, forma e som)
 Object.assign(ARMAS, ARMAS_MOD);
+Object.assign(VIS, {
+  garra_rubra: { cor: [0.92, 0.08, 0.16], forma: "slash", tom: 0.82 },
+  garra_sombria: { cor: [0.36, 0.08, 0.62], forma: "shard", tom: 0.76 },
+});
 for (const [id, a] of Object.entries(ARMAS)) a.el = id.slice(3);
 
 const SLOTS = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
@@ -774,7 +778,10 @@ function lancar(p, el, dano, aoAcertar, noImpacto) {
       if (!voltando) {
         const q = soma(pos, v, 1.5);
         let livre = true;
-        try { livre = dim.getBlock(q)?.isAir ?? true; } catch { livre = false; }
+        try {
+          const bloco = dim.getBlock(q);
+          livre = !bloco || bloco.isAir || bloco.isLiquid || !bloco.isSolid;
+        } catch { livre = false; }
         if (livre && t < 14) pos = q;
         else { voltando = true; noImpacto?.({ ...pos }); feitos.clear(); }
       } else {

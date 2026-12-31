@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lu:selo_senhor" },
+    "tags": ["crafting_table"],
+    "pattern": [" O ", "SNS", " C "],
+    "key": {
+      "O": { "item": "minecraft:obsidian" },
+      "S": { "item": "lu:voidstone_shard" },
+      "N": { "item": "minecraft:nether_star" },
+      "C": { "item": "lu:nucleo_lendario" }
+    },
+    "unlock": [{ "item": "minecraft:nether_star" }],
+    "result": { "item": "lu:selo_senhor" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lu:selo_valquiria" },
+    "tags": ["crafting_table"],
+    "pattern": [" R ", "SNS", " C "],
+    "key": {
+      "R": { "item": "minecraft:wither_rose" },
+      "S": { "item": "lu:hemalite_shard" },
+      "N": { "item": "minecraft:nether_star" },
+      "C": { "item": "lu:nucleo_lendario" }
+    },
+    "unlock": [{ "item": "minecraft:nether_star" }],
+    "result": { "item": "lu:selo_valquiria" }
+  }
+}
