@@ -14,13 +14,13 @@
   ],
   "key": {
    "X": {
-    "item": "minecraft:copper_ingot"
+    "item": "minecraft:netherite_ingot"
    },
    "A": {
-    "item": "minecraft:quartz"
+    "item": "lu:soul_reaper"
    },
    "M": {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   },
   "unlock": [
@@ -28,10 +28,10 @@
     "item": "minecraft:copper_ingot"
    },
    {
-    "item": "minecraft:quartz"
+    "item": "lu:soul_reaper"
    },
    {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   ],
   "result": {

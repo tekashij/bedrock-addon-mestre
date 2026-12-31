@@ -167,8 +167,8 @@ export const ARMAS = {
   "desc": "Arremessa e volta; agachado: tempestade",
   "recarga": 6,
   "el": "raio",
-  "dano": 13,
-  "base": 17
+  "dano": 30,
+  "base": 30
  },
  "lu:leviata": {
   "tipo": "usar",
@@ -176,8 +176,8 @@ export const ARMAS = {
   "desc": "Arremessa, congela o caminho e volta",
   "recarga": 5,
   "el": "gelo",
-  "dano": 12,
-  "base": 15
+  "dano": 29,
+  "base": 29
  },
  "lu:machado_runico": {
   "tipo": "usar",

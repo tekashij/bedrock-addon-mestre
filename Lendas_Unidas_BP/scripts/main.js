@@ -696,10 +696,8 @@ system.runInterval(() => {
       const conj = CONJUNTOS.find((c) => c.pecas.every((id, i) => vestindo[i] === id));
       if (conj) {
         for (const [id, nivel] of conj.efeitos) {
-          if (id === "health_boost") {
-            const ativo = p.getEffect(id);
-            if (!ativo || ativo.duration < 100 || ativo.amplifier < nivel) efeito(p, id, 20, nivel);
-          } else efeito(p, id, id === "night_vision" ? 15 : 4, nivel);
+          if (id === "resistance" || id === "health_boost") continue;
+          efeito(p, id, id === "night_vision" ? 15 : 4, nivel);
         }
       }
       const principal = mao(p)?.typeId;

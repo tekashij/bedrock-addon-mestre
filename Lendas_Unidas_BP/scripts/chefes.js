@@ -18,7 +18,7 @@ const SELOS = {
 const ESPADAS = Object.fromEntries(Object.values(CHEFES).map((c) => [c.espada, c]));
 const PECAS = ["helmet", "chestplate", "leggings", "boots"];
 // conjuntos normais que podem cair de mobs vanilla fortes
-export const COMUNS = ["chess_board_knight", "crucible_knight", "dark_cover", "dawncrest", "dead_gladiator", "dragonslayer", "eclipse_soldier", "evening_ghost", "flesh_of_the_feaster", "fog_guard", "forgotten_trace", "gilded_hunt", "old_knight", "ornstein", "ronin", "silver_knight", "spark_of_dawn", "thief", "wandering_wizard", "wind_worshipper", "nature_knight"];
+export const COMUNS = ["chess_board_knight", "crucible_knight", "dawncrest", "dead_gladiator", "evening_ghost", "flesh_of_the_feaster", "fog_guard", "forgotten_trace", "gilded_hunt", "ornstein", "ronin", "silver_knight", "spark_of_dawn", "thief", "wandering_wizard", "wind_worshipper", "nature_knight"];
 
 const tentar = (r, fn) => { try { return fn(); } catch (e) { console.warn(`[Lendas] ${r}: ${e}`); } };
 const fx = (dim, el, tipo, pos) => { try { dim.spawnParticle(`lu:${el}_${tipo}`, pos); } catch { /* bloco não carregado */ } };
@@ -51,7 +51,8 @@ function alvosDe(u, centro, raio) {
 }
 function ferir(u, e, dano) {
   if (!u.isValid || !e.isValid) return;
-  tentar("dano", () => e.applyDamage(dano, { cause: "entityAttack", damagingEntity: u }));
+  const danoAplicado = e.typeId === "minecraft:player" && u.typeId.startsWith("lu:chefe_") ? dano * 1.25 : dano;
+  tentar("dano", () => e.applyDamage(danoAplicado, { cause: "entityAttack", damagingEntity: u }));
 }
 // ---------- apoio ----------
 const vivo = (e) => e && e.isValid;
@@ -232,7 +233,7 @@ const PODERES = {
   } },
   maldicao: { dur: 46, usar(u, el, a, f) {
     depois(14, () => { for (const x of alvosDe(u, u.location, 22)) { rastro(u.dimension, el, alto(u.location, 2), alto(x.location)); efeito(x, "wither", 220, f - 1); efeito(x, "darkness", 240); efeito(x, "weakness", 100); } });
-    for (let t = 24; t <= 44; t += 10) depois(t, () => { for (const x of alvosDe(u, u.location, 22)) { rastro(u.dimension, el, alto(x.location), alto(u.location, 2), 8); efeito(x, "wither", 120, f - 1); ferir(u, x, 4 + f * 2); curar(u, 12 * f); } });
+    for (let t = 24; t <= 44; t += 10) depois(t, () => { for (const x of alvosDe(u, u.location, 22)) { rastro(u.dimension, el, alto(x.location), alto(u.location, 2), 8); efeito(x, "wither", 120, f - 1); ferir(u, x, 4 + f * 2); curar(u, (u.getComponent("minecraft:health")?.effectiveMax ?? 500) * 0.024 * f); } });
   } },
   legiao: { anim: "maldicao", dur: 52, usar(u, el, a, f) {
     const quantidade = f > 1 ? 4 : 2;
@@ -318,7 +319,11 @@ const PODERES = {
       rastro(u.dimension, el, alto(u.location, 1.2), alto(alvo, 1.2), 10);
       marca(u, el, alvo, 2.4, 6, () => {
         if (!vivo(u)) return;
-        const acertados = golpe(u, el, alvo, 2.4, 12 + f * 7, (x) => efeito(x, "wither", 80, f - 1));
+        const acertados = golpe(u, el, alvo, 2.4, 12 + f * 7, (x) => {
+          efeito(x, "wither", 80, f - 1);
+          const d = plano(u.location, x.location);
+          empurra(x, d.x * 0.3, d.z * 0.3, 0.12);
+        });
         if (acertados) curar(u, 12 * f);
       });
     });
@@ -332,6 +337,8 @@ const PODERES = {
         const n = golpe(u, el, c, raio - onda * 1.5, 9 + f * 3, (x) => {
           efeito(x, "wither", 100, f - 1);
           efeito(x, "poison", 100, f - 1);
+          const d = plano(u.location, x.location);
+          empurra(x, d.x * 0.32, d.z * 0.32, 0.14);
         });
         curar(u, n * (8 + f * 4));
       });
@@ -341,13 +348,16 @@ const PODERES = {
     const sequencia = f > 1
       ? [[7, 12], [15, 12], [23, 15], [31, 17], [39, 19], [47, 24]]
       : [[8, 11], [18, 11], [28, 14], [38, 18]];
+    let curaTotal = 0;
     for (const [t, dano] of sequencia) depois(t, () => {
       if (!vivo(u) || !vivo(a)) return;
       const d = plano(u.location, a.location), fim = { x: a.location.x - d.x * 1.8, y: a.location.y, z: a.location.z - d.z * 1.8 };
       fxChefe(u, el, "sangue_danca", alto(fim, 0.15));
       rastro(u.dimension, el, alto(u.location), alto(fim));
       voo(u, fim, f > 1 ? 2 : 3, f > 1 ? 0.5 : 0.3, () => golpe(u, el, { ...a.location }, 3.8, dano + f * 3, (x) => {
-        curar(u, 24 * f);
+        const cura = Math.min(75 / sequencia.length, 6 + f * 4, 75 - curaTotal);
+        curaTotal += cura;
+        curar(u, cura);
         empurra(x, d.x, d.z, f > 1 ? 0.68 : 0.42);
         efeito(x, "slowness", 18, f);
       }));
@@ -375,7 +385,10 @@ const PODERES = {
       const l = alvosDe(u, u.location, 30); if (!l.length) return;
       const x = l[n % l.length], v = x.getVelocity();
       const c = { x: x.location.x + v.x * 8 + (n % 3 ? Math.random() * 5 - 2.5 : 0), y: x.location.y, z: x.location.z + v.z * 8 + (n % 3 ? Math.random() * 5 - 2.5 : 0) };
-      marca(u, el, c, 2, 16, () => golpe(u, el, c, 2, 14 + f * 2));
+      marca(u, el, c, 2, 16, () => golpe(u, el, c, 2, 14 + f * 2, (e) => {
+        const d = plano(u.location, e.location);
+        empurra(e, d.x * 0.28, d.z * 0.28, 0.12);
+      }));
       for (let t = 0; t < 8; t++) depois(8 + t, () => { for (let h = 0; h < 4; h++) fx(u.dimension, el, "trail", alto(c, 10 - t * 1.3 + h * 0.5)); });
     });
   } },
@@ -399,7 +412,7 @@ const PODERES = {
     depois(22, () => {
       if (!vivo(u)) return;
       const feitos = new Set();
-      for (let i = 1; i <= 18; i++) for (const x of alvosDe(u, { x: o.x + d.x * i, y: o.y, z: o.z + d.z * i }, 2)) if (!feitos.has(x.id)) { feitos.add(x.id); ferir(u, x, 28 + f * 4); efeito(x, "slowness", 60, 2); }
+      for (let i = 1; i <= 18; i++) for (const x of alvosDe(u, { x: o.x + d.x * i, y: o.y, z: o.z + d.z * i }, 2)) if (!feitos.has(x.id)) { feitos.add(x.id); ferir(u, x, 28 + f * 4); efeito(x, "slowness", 60, 2); empurra(x, d.x * 0.35, d.z * 0.35, 0.14); }
       voo(u, { x: o.x + d.x * 14, y: o.y, z: o.z + d.z * 14 }, 4, 0);
     });
   } },
@@ -542,7 +555,7 @@ system.runInterval(() => {
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage }) => tentar("passiva", () => {
   const u = damageSource.damagingEntity;
   if (!vivo(u) || !vivo(e) || damageSource.cause !== "entityAttack") return;
-  if (u.typeId === "lu:chefe_valquiria" && jogador(e)) curar(u, Math.min(90, damage * 4));
+  if (u.typeId === "lu:chefe_valquiria" && jogador(e)) curar(u, Math.min(15, damage * 0.5));
   else if (u.typeId === "lu:chefe_senhor" && jogador(e)) { efeito(e, "wither", 100); efeito(e, "darkness", 100); }
   else if (u.typeId === "lu:chefe_sentinela" && jogador(e)) efeito(e, "slowness", 40, 1);
   else if (e.typeId === "lu:chefe_evocador" && jogador(u) && Math.random() < 0.3) {

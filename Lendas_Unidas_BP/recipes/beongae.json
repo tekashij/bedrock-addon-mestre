@@ -17,15 +17,15 @@
     "item": "minecraft:lightning_rod"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:voltite_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:copper_ingot"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:voltite_shard"
    }
   ],
   "result": {

@@ -17,15 +17,15 @@
     "item": "minecraft:enchanting_table"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:avaricite_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:amethyst_shard"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:avaricite_shard"
    }
   ],
   "result": {

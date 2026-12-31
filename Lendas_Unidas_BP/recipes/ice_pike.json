@@ -17,15 +17,15 @@
     "item": "minecraft:packed_ice"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:ice_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:packed_ice"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:ice_shard"
    }
   ],
   "result": {

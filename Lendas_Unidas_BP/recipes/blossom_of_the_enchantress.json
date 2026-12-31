@@ -17,15 +17,15 @@
     "item": "minecraft:spore_blossom"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:floralite_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:moss_block"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:floralite_shard"
    }
   ],
   "result": {

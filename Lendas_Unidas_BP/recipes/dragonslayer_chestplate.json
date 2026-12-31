@@ -14,13 +14,13 @@
   ],
   "key": {
    "X": {
-    "item": "minecraft:copper_ingot"
+    "item": "minecraft:netherite_ingot"
    },
    "A": {
-    "item": "minecraft:bone"
+    "item": "lu:war_flaming_lance"
    },
    "M": {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   },
   "unlock": [
@@ -28,10 +28,10 @@
     "item": "minecraft:copper_ingot"
    },
    {
-    "item": "minecraft:bone"
+    "item": "lu:war_flaming_lance"
    },
    {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   ],
   "result": {

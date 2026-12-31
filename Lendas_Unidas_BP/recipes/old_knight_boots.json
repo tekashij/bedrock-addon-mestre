@@ -13,13 +13,13 @@
   ],
   "key": {
    "X": {
-    "item": "minecraft:iron_ingot"
+    "item": "minecraft:netherite_ingot"
    },
    "A": {
-    "item": "minecraft:paper"
+    "item": "lu:garra_sombria"
    },
    "M": {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   },
   "unlock": [
@@ -30,7 +30,7 @@
     "item": "minecraft:paper"
    },
    {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   ],
   "result": {

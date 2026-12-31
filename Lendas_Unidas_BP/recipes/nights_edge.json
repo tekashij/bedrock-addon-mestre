@@ -17,15 +17,15 @@
     "item": "minecraft:obsidian"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:voidstone_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:obsidian"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:voidstone_shard"
    }
   ],
   "result": {

@@ -17,15 +17,15 @@
     "item": "minecraft:magma"
    },
    "N": {
-    "item": "minecraft:nether_star"
+    "item": "lu:volcanite_shard"
    },
    "I": {
-    "item": "minecraft:netherite_ingot"
+    "item": "minecraft:blaze_rod"
    }
   },
   "unlock": [
    {
-    "item": "minecraft:nether_star"
+    "item": "lu:volcanite_shard"
    }
   ],
   "result": {

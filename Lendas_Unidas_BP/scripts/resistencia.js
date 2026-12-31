@@ -1,4 +1,6 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
+import { ARMAS } from "./dados.js";
+import { ARMAS_MOD } from "./dados_mod.js";
 
 const PECAS = [
   EquipmentSlot.Head,
@@ -75,7 +77,7 @@ function categoria(prefixo) {
   return null;
 }
 
-function curarPara(player, dano, categoriaPlayer) {
+function curarPara(player, dano, categoriaPlayer, tetoOverride) {
   if (!player?.isValid) return;
   const vida = player.getComponent("minecraft:health");
   if (!vida) return;
@@ -83,7 +85,7 @@ function curarPara(player, dano, categoriaPlayer) {
     vida.setCurrentValue(vida.effectiveMax);
     return;
   }
-  const teto = TETO[categoriaPlayer];
+  const teto = tetoOverride ?? TETO[categoriaPlayer];
   if (teto === undefined) return;
   const excesso = Math.max(0, dano - teto);
   if (excesso > 0) {
@@ -91,12 +93,23 @@ function curarPara(player, dano, categoriaPlayer) {
   }
 }
 
-world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage }) => {
+function limitePvp(atacante, categoriaPlayer) {
+  const arma = atacante?.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
+  const dados = ARMAS[arma?.typeId] ?? ARMAS_MOD[arma?.typeId];
+  return TETO[categoriaPlayer] * Math.max(0.5, (dados?.base ?? 12) / 12);
+}
+
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSource }) => {
   tentar("resistência após dano", () => {
     if (player?.typeId !== "minecraft:player" || !player.isValid) return;
     const prefixo = prefixoConjunto(player);
     if (!prefixo) return;
-    curarPara(player, Math.max(0, Number(damage) || 0), categoria(prefixo));
+    const classe = categoria(prefixo);
+    if (damageSource.damagingEntity?.typeId?.startsWith("lu:chefe_")) return;
+    const teto = damageSource.damagingEntity?.typeId === "minecraft:player"
+      ? limitePvp(damageSource.damagingEntity, classe)
+      : TETO[classe];
+    curarPara(player, Number(damage) || 0, classe, teto);
   });
 });
 

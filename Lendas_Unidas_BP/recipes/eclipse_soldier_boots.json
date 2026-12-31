@@ -13,13 +13,13 @@
   ],
   "key": {
    "X": {
-    "item": "minecraft:iron_ingot"
+    "item": "minecraft:netherite_ingot"
    },
    "A": {
-    "item": "minecraft:leather"
+    "item": "lu:excalibur"
    },
    "M": {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   },
   "unlock": [
@@ -30,7 +30,7 @@
     "item": "minecraft:leather"
    },
    {
-    "item": "minecraft:diamond"
+    "item": "lu:nucleo_lendario"
    }
   ],
   "result": {
