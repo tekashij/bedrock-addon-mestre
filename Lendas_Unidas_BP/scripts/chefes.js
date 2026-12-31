@@ -4,9 +4,17 @@ import { world, system, ItemStack, GameMode } from "@minecraft/server";
 const CHEFES = {
   "lu:chefe_evocador": { nome: "Arquimago Evocador", set: "evocation_knight", armaVisual: "lu:lamina_evocador", espada: "lu:lamina_evocador", el: "arcano", poderes: ["presas", "runas", "enxame", "prisao", "selo_arcano"], falas: ["abriu o grimório proibido!", ""], anim: "evocador", lamina: "runas" },
   "lu:chefe_heroi": { drop: "lu:excalibur", nome: "Herói Caído", set: "hero", armaVisual: "lu:excalibur", espada: "lu:lamina_heroi", el: "luz", poderes: ["espadas", "investida", "cravar", "escudo", "julgamento"], falas: ["se levanta outra vez!", ""], anim: "heroi", lamina: "espadas" },
-  "lu:chefe_valquiria": { drop: "lu:war_flaming_lance", nome: "Malenia", set: "malenia", armaVisual: "lu:lamina_valquiria", espada: "lu:lamina_valquiria", el: "sangue", poderes: ["danca", "corte_rapido", "ecos", "lancas", "mergulho", "julgamento_escarlate", "tempestade", "podridao"], falas: ["A segunda forma desperta; a praga rubra avança!"], anim: "valquiria", lamina: "flor", fases: 2, faseLimite: 0.68 },
+  "lu:chefe_valquiria": { drop: "lu:war_flaming_lance", nome: "Malenia", set: "malenia", armaVisual: "lu:lamina_valquiria", espada: "lu:lamina_valquiria", el: "sangue", poderes: ["danca", "corte_rapido", "ecos", "lancas", "mergulho", "julgamento_escarlate", "tempestade", "podridao"], falas: ["A Deusa da Podridão desperta!", "A podridão escarlate consome tudo!"], anim: "valquiria", lamina: "flor", fases: 3, faseLimite: 0.68 },
   "lu:chefe_senhor": { drop: "lu:soul_reaper", nome: "Senhor das Trevas", set: "dark_lord", armaVisual: "lu:soul_reaper", espada: "lu:lamina_senhor", el: "sombra", poderes: ["corte", "meteoro", "buraco", "passo", "maldicao", "legiao"], falas: ["apaga a luz do mundo!", ""], anim: "senhor", lamina: "meteoro" },
   "lu:chefe_sentinela": { drop: "lu:garra_sombria", nome: "Sentinela do Túmulo", set: "grave_sentinel", armaVisual: "lu:garra_sombria", espada: "lu:lamina_sentinela", el: "vazio", poderes: ["agarrar", "cortes", "lapides", "correntes", "mortos", "nevoa"], falas: ["chama o cemitério inteiro!", ""], anim: "sentinela", lamina: "lapides" },
+};
+for (const chefe of Object.values(CHEFES)) chefe.fases = 3;
+const SOM_CHEFE = {
+  "lu:chefe_evocador": "evocador",
+  "lu:chefe_heroi": "heroi",
+  "lu:chefe_valquiria": "malenia",
+  "lu:chefe_senhor": "senhor",
+  "lu:chefe_sentinela": "sentinela",
 };
 const SELOS = {
   "lu:selo_evocador": "lu:chefe_evocador",
@@ -28,14 +36,25 @@ const fxChefe = (u, el, tipo, pos) => {
 };
 const avisoChefe = (u, nome, fase, mensagem) => {
   tentar("aviso chefe", () => {
-    som(u.dimension, "mob.wither.spawn", u.location, 0.8, 1.25);
+    somChefe(u, "hit", 0.5);
     for (const p of u.dimension.getPlayers({ location: u.location, maxDistance: 32 })) {
-      try { p.onScreenDisplay?.setActionBar(`§6${nome} - Fase ${fase}§r | §c${mensagem}`); }
-      catch { world.sendMessage(`§6${nome} - Fase ${fase}§r | §c${mensagem}`); }
+      try { p.onScreenDisplay?.setTitle(`§6${nome}`, { subtitle: `§cFase ${fase} — ${mensagem}`, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }); }
+      catch { world.sendMessage(`§6${nome} - Fase ${fase} | ${mensagem}`); }
     }
   });
 };
 const som = (dim, id, pos, volume = 1, pitch = 1) => { try { dim.playSound(id, pos, { volume, pitch }); } catch { /* bloco não carregado */ } };
+function somChefe(u, tipo, volume = 1) {
+  const chefe = SOM_CHEFE[u.typeId];
+  if (!chefe) return;
+  tentar("som de chefe", () => u.dimension.playSound(`lu.boss.${chefe}.${tipo}`, u.location, { volume }));
+}
+world.afterEvents.entitySpawn.subscribe(({ entity }) => tentar("aparição de chefe", () => {
+  if (!CHEFES[entity.typeId]) return;
+  somChefe(entity, "appear", 1.2);
+  fx(entity.dimension, CHEFES[entity.typeId].el, "ring", entity.location);
+  fx(entity.dimension, CHEFES[entity.typeId].el, "burst", alto(entity.location, 1));
+}));
 const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const alto = (p, h = 1) => soma(p, { x: 0, y: h, z: 0 });
 const roda = (c, g, r, h = 0) => ({ x: c.x + Math.cos(g) * r, y: c.y + h, z: c.z + Math.sin(g) * r });
@@ -419,12 +438,34 @@ const PODERES = {
 };
 
 // ---------- inteligência ----------
+const PODERES_PROXIMOS = new Set(["agarrar", "cortes", "espadas", "cravar", "investida", "escudo", "passo", "corte_rapido", "danca", "tempestade", "mergulho"]);
+const PODERES_DISTANTES = new Set(["presas", "meteoro", "julgamento_escarlate", "lancas", "correntes", "selo_arcano"]);
+function sortearPoder(c, u, alvo, fase, estado) {
+  const distancia = plano(u.location, alvo.location).d;
+  let opcoes = c.poderes.filter((nome) => {
+    if (distancia > 12 && PODERES_PROXIMOS.has(nome)) return false;
+    if (distancia < 3.2 && PODERES_DISTANTES.has(nome)) return false;
+    return true;
+  });
+  if (!opcoes.length) opcoes = c.poderes;
+  const semRepetir = opcoes.filter((nome) => nome !== estado.ultimoPoder);
+  if (semRepetir.length) opcoes = semRepetir;
+  if (fase === 3 && Math.random() < 0.65) {
+    const fortes = opcoes.filter((nome) => PODERES[nome].dur >= 40);
+    if (fortes.length) opcoes = fortes;
+  }
+  const poder = opcoes[Math.floor(Math.random() * opcoes.length)];
+  estado.ultimoPoder = poder;
+  return poder;
+}
 const relogio = new Map();
 // chefes são neutros: só usam poderes depois que um jogador bate neles
 const provocado = new Map();
 const maleniaAtingida = new Map();
 const danoPorJogador = new Map();
 const convocados = new Map();
+const musicaEm = new Map();
+const ultimoSomDano = new Map();
 const CALMA = 20 * 45; // 45 s sem apanhar nem acertar ninguém e ele se acalma
 function escolherAlvo(u) {
   const candidatos = alvosDe(u, u.location, 32);
@@ -446,6 +487,10 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource, damage })
     if (!danoPorJogador.has(e.id)) danoPorJogador.set(e.id, new Map());
     const contribuicao = danoPorJogador.get(e.id);
     contribuicao.set(u.id, (contribuicao.get(u.id) ?? 0) + (Number(damage) || 0));
+    if (system.currentTick - (ultimoSomDano.get(e.id) ?? -100) >= 8) {
+      somChefe(e, "hit", 0.8);
+      ultimoSomDano.set(e.id, system.currentTick);
+    }
     if (e.typeId === "lu:chefe_valquiria") maleniaAtingida.set(e.id, system.currentTick);
   }
   else if (CHEFES[u.typeId] && jogador(e) && provocado.has(u.id)) provocado.set(u.id, system.currentTick);
@@ -458,10 +503,15 @@ system.runInterval(() => {
       if (system.currentTick - (provocado.get(u.id) ?? -CALMA) >= CALMA) {
         provocado.delete(u.id);
         danoPorJogador.delete(u.id);
+        musicaEm.delete(u.id);
         continue;
       }
       const alvo = escolherAlvo(u);
       if (!alvo) continue;
+      if (system.currentTick - (musicaEm.get(u.id) ?? -1000) >= 200) {
+        somChefe(u, "music", 0.28);
+        musicaEm.set(u.id, system.currentTick);
+      }
       const v = u.getComponent("minecraft:health");
       const parte = v ? v.currentValue / v.effectiveMax : 1;
       const est = relogio.get(u.id) ?? { t: system.currentTick + 60, n: 0, fase: 1 };
@@ -501,26 +551,26 @@ system.runInterval(() => {
         const saudeAlvo = alvo.getComponent("minecraft:health");
         const vulneravel = saudeAlvo && saudeAlvo.currentValue / saudeAlvo.effectiveMax < 0.35;
         const desdeAtaque = agora - (est.ultimaAtaque ?? -1000);
-        const combo = (est.combo ?? 0) > 0 && desdeAtaque <= 110 && Math.random() < (fase === 2 ? 0.68 : 0.48);
+        const combo = (est.combo ?? 0) > 0 && desdeAtaque <= 110 && Math.random() < (fase > 1 ? 0.68 : 0.48);
         let poder;
         if (combo && distancia <= 8) {
           est.combo--;
           poder = distancia < 4.2 ? "corte_rapido" : "julgamento_escarlate";
         } else if (revidou || distancia < 3.6) {
           poder = "corte_rapido";
-          est.combo = fase === 2 ? 2 : 1;
+          est.combo = fase > 1 ? 2 : 1;
         } else if (vulneravel) {
-          poder = fase === 2 ? "podridao" : "julgamento_escarlate";
+          poder = fase > 1 ? "podridao" : "julgamento_escarlate";
           est.combo = 0;
-        } else if (distancia >= 3.8 && distancia <= 9 && agora - (est.ultimaDanca ?? -300) >= 260 && Math.random() < (fase === 2 ? 0.32 : 0.2)) {
+        } else if (distancia >= 3.8 && distancia <= 9 && agora - (est.ultimaDanca ?? -300) >= 260 && Math.random() < (fase > 1 ? 0.32 : 0.2)) {
           poder = "danca";
           est.ultimaDanca = agora;
           est.combo = 0;
         } else if (distancia > 7.5) {
-          poder = fase === 2 && Math.random() < 0.35 ? "mergulho" : "julgamento_escarlate";
+          poder = fase > 1 && Math.random() < 0.35 ? "mergulho" : "julgamento_escarlate";
           est.combo = 0;
         } else {
-          const opcoes = fase === 2 ? ["podridao", "tempestade", "mergulho", "lancas", "ecos"] : ["lancas", "mergulho", "corte_rapido"];
+          const opcoes = fase > 1 ? ["podridao", "tempestade", "mergulho", "lancas", "ecos"] : ["lancas", "mergulho", "corte_rapido"];
           poder = opcoes[Math.floor(Math.random() * opcoes.length)];
           est.combo = poder === "corte_rapido" ? 1 : 0;
         }
@@ -528,24 +578,26 @@ system.runInterval(() => {
         est.n++;
         est.ultimaAtaque = agora;
         est.ocupadaAte = agora + P.dur;
-        est.t = agora + P.dur + (fase === 2 ? 18 : 28);
+        est.t = agora + P.dur + (fase > 1 ? 18 : 28);
         anima(P.anim ?? poder);
         som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
         fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-        if (P.dur >= 50) avisoChefe(u, c.nome, fase, "ataque forte");
+        if (P.dur >= 42) avisoChefe(u, c.nome, fase, "ataque forte");
         tentar(poder, () => P.usar(u, c.el, alvo, fase));
         continue;
       }
       if (system.currentTick < est.t) continue;
-      const poder = c.poderes[est.n % c.poderes.length], P = PODERES[poder];
+      const poder = sortearPoder(c, u, alvo, est.fase, est), P = PODERES[poder];
       est.n++;
       const recarga = u.typeId === "lu:chefe_senhor" ? [55, 24, 18][est.fase - 1] : [70, 45, 22][est.fase - 1];
-      est.t = system.currentTick + P.dur + recarga;
+      const distancia = plano(u.location, alvo.location).d;
+      const fatorDistancia = distancia < 5 ? 0.82 : distancia > 16 ? 1.12 : 1;
+      est.t = system.currentTick + P.dur + Math.max(8, recarga * fatorDistancia);
       anima(P.anim ?? poder);
       efeito(u, "slowness", P.dur, 6);
       som(u.dimension, `lu.${c.el}.cast`, u.location, 1.5, 0.8);
       fx(u.dimension, c.el, "ring", alto(u.location, 0.2));
-      if (P.dur >= 50) avisoChefe(u, c.nome, est.fase, "ataque forte");
+      if (P.dur >= 42) avisoChefe(u, c.nome, est.fase, "ataque forte");
       tentar(poder, () => P.usar(u, c.el, alvo, est.fase));
     }
   });
@@ -574,9 +626,6 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar("item d
     const pos = { x: p.location.x + (v.x / n) * 5, y: p.location.y + 0.5, z: p.location.z + (v.z / n) * 5 };
     const chefe = p.dimension.spawnEntity(SELOS[id], pos);
     espera.set(chave, system.currentTick + 100);
-    fx(p.dimension, CHEFES[SELOS[id]].el, "ring", pos);
-    fx(p.dimension, CHEFES[chefe.typeId].el, "burst", alto(pos, 1));
-    som(p.dimension, `lu.${CHEFES[chefe.typeId].el}.cast`, pos, 1.4, 0.75);
     world.sendMessage(`§4§l${CHEFES[chefe.typeId].nome}§r§c despertou!`);
     if (p.getGameMode() !== GameMode.Creative) {
       const inv = p.getComponent("minecraft:inventory").container, i = p.selectedSlotIndex, item = inv.getItem(i);
@@ -615,10 +664,17 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
   provocado.delete(e.id);
   danoPorJogador.delete(e.id);
   maleniaAtingida.delete(e.id);
+  musicaEm.delete(e.id);
+  ultimoSomDano.delete(e.id);
   if (!e.isValid) return;
   const c = CHEFES[e.typeId], dim = e.dimension, pos = { ...e.location };
   const solta = (id, n = 1) => tentar("solta " + id, () => dim.spawnItem(new ItemStack(id, n), alto(pos, 0.5)));
   if (c) {
+    somChefe(e, "death", 1.3);
+    for (const p of dim.getPlayers({ location: pos, maxDistance: 32 })) {
+      tentar("título de vitória", () => p.onScreenDisplay.setTitle(`§6${c.nome} derrotado`, { subtitle: "§eRecompensa obtida", fadeInDuration: 0, stayDuration: 60, fadeOutDuration: 15 }));
+    }
+    for (let i = 0; i < 10; i++) fx(dim, c.el, "burst", roda(pos, i * 0.628, 2.5, 0.5 + (i % 3) * 0.4));
     for (const p of PECAS) solta(`lu:${c.set}_${p}`);
     solta(c.drop ?? c.espada);
     solta("lu:nucleo_lendario", 2);
