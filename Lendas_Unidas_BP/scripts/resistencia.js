@@ -39,11 +39,11 @@ const PRISMATICOS = new Set([
 ]);
 
 const TETO = {
-  comum: 20 / 9,
-  forte: 20 / 15,
-  chifres: 20 / 17,
-  op: 20 / 25,
-  apocalipse: 20 / 27,
+  comum: 20 / 12,
+  forte: 20 / 18,
+  chifres: 20 / 20,
+  op: 20 / 30,
+  apocalipse: 20 / 32,
   adm: 25 / 35,
   prismatico: 0,
 };
@@ -105,10 +105,13 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSour
     const prefixo = prefixoConjunto(player);
     if (!prefixo) return;
     const classe = categoria(prefixo);
-    if (damageSource.damagingEntity?.typeId?.startsWith("lu:chefe_")) return;
-    const teto = damageSource.damagingEntity?.typeId === "minecraft:player"
-      ? limitePvp(damageSource.damagingEntity, classe)
-      : TETO[classe];
+    const atacante = damageSource.damagingEntity;
+    const teto = atacante?.typeId === "minecraft:player"
+      ? limitePvp(atacante, classe)
+      : atacante?.typeId?.startsWith("lu:chefe_") &&
+        ["op", "apocalipse", "adm"].includes(classe)
+        ? Math.max(TETO[classe], Number(damage) * 0.25)
+        : TETO[classe];
     curarPara(player, Number(damage) || 0, classe, teto);
   });
 });

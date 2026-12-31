@@ -55,8 +55,9 @@ const perto = (p, centro, raio) => p.dimension.getEntities({ location: centro, m
 function ferir(p, e, dano, el) {
   tentar("dano", () => {
     if (!e.isValid) return;
-    const arma = ARMAS[mao(p)?.typeId];
-    dano = Math.max(1, Math.min((arma?.base ?? 12) + 4, Math.round(dano * 0.6)));
+    const id = mao(p)?.typeId;
+    const arma = ARMAS[id] ?? ARMAS_MOD[id];
+    dano = Math.max(1, Math.min((arma?.base ?? 12) + 8, Math.round(dano * 0.8)));
     fx(e.dimension, el, "burst", alto(e.location));
     som(e.dimension, `lu.${el}.hit`, e.location, 0.7);
     e.applyDamage(dano, { cause: "entityAttack", damagingEntity: p });
@@ -1182,7 +1183,6 @@ function atualizaAgachado() {
     if (!a?.habs || a.habs.length < 2) return;
     const n = (escolha(p, id) + 1) % a.habs.length;
     escolhas.set(`${p.id}|${id}`, n);
-    p.onScreenDisplay.setTitle(" ", { subtitle: { translate: `lu.weapon.${id.slice(3)}.ability.${n}` }, fadeInDuration: 0, stayDuration: 25, fadeOutDuration: 8 });
     som(p.dimension, `lu.${a.el}.hit`, p.location, 0.5, 1.4 + n * 0.2);
   });
 }

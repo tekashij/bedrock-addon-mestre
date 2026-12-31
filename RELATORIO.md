@@ -1,10 +1,11 @@
-# Relatório — Lendas Unidas 7.11.4
+# Relatório — Lendas Unidas 7.11.5
 
 ## Bugs corrigidos
 
 - Os cinco selos invocam o chefe correspondente, com som/efeito e recarga; cada um tem receita temática difícil.
 - Corrigidas as telas mostradas nas capturas: traduções usadas por scripts foram adicionadas ao pack de recursos.
 - Ícones de itens usam `minecraft:icon.textures.default`; fases/ataques não chamam títulos nem mensagens na tela.
+- O arquivo 7.11.4 enviado ainda incluía o guia e repetia a versão instalada; a build 7.11.5 remove o guia e incrementa a versão para invalidar o cache do Bedrock.
 - Corrigida a IA: os alvos de perseguição só incluem outros chefes e jogadores marcados após atacar um chefe. Os comportamentos de ataque/movimento agora têm um alvo válido, sem selecionar mobs comuns.
 - As 63 armas têm `minecraft:max_stack_size: 1`; pilhas de 64 indicam que o Behavior Pack não foi carregado.
 - Corrigidos os IDs Bedrock `minecraft:magma` e `minecraft:slime`; a receita da Provocation mantém `minecraft:chain`.
@@ -18,35 +19,35 @@ Todos têm três fases e seleção de ataque por distância, fase e recarga, com
 
 | Chefe | Vida antes → atual | Ataque atual | Armadura e arma visual | Ataques/fases | Drop |
 |---|---:|---:|---|---|---|
-| Arquimago Evocador | 1450 → 700 | 24 | Evocador de Batalha + Lâmina Evocadora | Presas, runas, enxame, prisão e selo arcano; pressão aumenta nas fases seguintes | Conjunto Evocador; lâmina conforme tabela de drops |
-| Sentinela do Túmulo | 2400 → 850 | 34 | Sentinela do Túmulo + Garra Sombria/lâmina | Agarrão, cortes, lápides, correntes, mortos e névoa | Conjunto Sentinela + Garra Sombria |
-| Herói Caído | 3800 → 1000 | 46 | Herói + Excalibur/lâmina do Herói | Espadas, investida, cravar, escudo e julgamento | Conjunto Herói + Excalibur |
-| Senhor das Trevas | 5800 → 500 | 62 | Senhor das Trevas + Soul Reaper/lâmina sombria | Corte, meteoro, buraco gravitacional, passo, maldição e legião; recargas menores nas fases avançadas | Conjunto Senhor das Trevas + Soul Reaper |
-| Malenia | 9000 → 1500 | 82 | Malenia + lâmina Valquíria | Combos, dash, Ecos, lanças, mergulho, julgamento escarlate, tempestade e podridão; fase 2 em 68% | Conjunto Malenia + lança flamejante |
+| Arquimago Evocador | 700 → 1200 | 24 | Evocador de Batalha + Lâmina Evocadora | Presas, runas, enxame, prisão e selo arcano; pressão aumenta nas fases seguintes | Conjunto Evocador; lâmina conforme tabela de drops |
+| Sentinela do Túmulo | 850 → 1600 | 34 | Sentinela do Túmulo + Garra Sombria/lâmina | Agarrão, cortes, lápides, correntes, mortos e névoa | Conjunto Sentinela + Garra Sombria |
+| Herói Caído | 1000 → 1800 | 46 | Herói + Excalibur/lâmina do Herói | Espadas, investida, cravar, escudo e julgamento | Conjunto Herói + Excalibur |
+| Senhor das Trevas | 500 → 1200 | 62 | Senhor das Trevas + Soul Reaper/lâmina sombria | Corte, meteoro, buraco gravitacional, passo, maldição e legião; recargas menores nas fases avançadas | Conjunto Senhor das Trevas + Soul Reaper |
+| Malenia | 1500 → 2800 | 82 | Malenia + lâmina Valquíria | Combos, dash, Ecos, lanças, mergulho, julgamento escarlate, tempestade e podridão; fase 2 em 68% | Conjunto Malenia + lança flamejante |
 
-- Malenia empurra de leve ao acertar Podridão, Ecos, Lanças e Julgamento Escarlate. A Dança cura no máximo 75 pontos por uso (5% de 1500); a passiva cura `min(15, dano × 0,5)`.
-- Cada chefe tem sons de aparição, dano, morte e música próprios. A morte usa efeito/título e destaca o drop.
+- Malenia empurra de leve ao acertar Podridão, Ecos, Lanças e Julgamento Escarlate. A Dança cura no máximo 75 pontos por uso (2,7% de 2800; abaixo do limite de 5%); a passiva cura `min(15, dano × 0,5)`.
+- Cada chefe tem sons de aparição, dano, morte e música próprios. A morte usa efeito e destaca o drop.
 - Dados históricos e habilidades detalhadas: [`ETAPAS/ETAPA2_CHEFES.md`](ETAPAS/ETAPA2_CHEFES.md).
 
 ## Armaduras
 
-O cálculo considera conjunto completo. A soma de pontos vanilla é: Comuns 12; Fortes 16; Chifres Dourados 17; OP de chefe 20; Apocalipse 18; ADM 20; Prismáticas 20. A resistência por script completa o limite indicado; ataques de chefes ignoram esse teto. A tabela com os 47 nomes, categorias e golpes está em [`ETAPAS/ETAPA1_RESISTENCIA.md`](ETAPAS/ETAPA1_RESISTENCIA.md).
+O cálculo considera conjunto completo. A soma de pontos vanilla é: Comuns 12; Fortes 16; Chifres Dourados 17; OP de chefe 20; Apocalipse 18; ADM 20; Prismáticas 20. A resistência por script completa os limites indicados; contra conjuntos OP/Apocalipse/ADM, chefes ainda causam pelo menos 25% do dano do golpe. A tabela com os 47 nomes, categorias e golpes está em [`ETAPAS/ETAPA1_RESISTENCIA.md`](ETAPAS/ETAPA1_RESISTENCIA.md).
 
 | Categoria | Quantidade | Limite efetivo | Obtenção |
 |---|---:|---:|---|
-| Comum | 17 conjuntos | 9 golpes de 20 | Receitas e drops comuns configurados |
-| Forte | 5 conjuntos | 15 golpes de 20 | Receitas configuradas |
-| Chifres Dourados | 1 conjunto | 17 golpes de 20 | Receita configurada |
-| OP de chefe | 5 conjuntos | 25 golpes de 20 | Drop do chefe; removidas as receitas do Evocador |
-| Cavaleiros do Apocalipse | 4 conjuntos | 27 golpes de 20 | Receitas exigem armas/drops de chefe e netherite |
+| Comum | 17 conjuntos | 12 golpes de 20 | Receitas e drops comuns configurados |
+| Forte | 5 conjuntos | 18 golpes de 20 | Receitas configuradas |
+| Chifres Dourados | 1 conjunto | 20 golpes de 20 | Receita configurada |
+| OP de chefe | 5 conjuntos | 30 golpes de 20 | Drop do chefe; removidas as receitas do Evocador |
+| Cavaleiros do Apocalipse | 4 conjuntos | 32 golpes de 20 | Receitas exigem armas/drops de chefe e netherite |
 | ADM | 6 conjuntos | 35 golpes de 25 | Apenas criativo; sem receita nem drop |
 | Prismáticas | 9 conjuntos | Imortais enquanto completo | Apenas criativo; sem receita nem drop |
 
-O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acima do teto; as Prismáticas também mantêm resistência, cura periódica, remoção de efeitos e resgate do void. O resultado de dano letal/void precisa de confirmação em jogo.
+O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acima do teto; golpes de chefe agora preservam pelo menos 25% do dano recebido contra conjuntos OP/Apocalipse/ADM. As Prismáticas continuam imortais. O resultado de dano letal/void precisa de confirmação em jogo.
 
 ## Armas
 
-- As 63 linhas de dano antigo → atual estão em [`ETAPAS/ETAPA3_DANO_ESPADAS.md`](ETAPAS/ETAPA3_DANO_ESPADAS.md). Mjölnir: 13 → 30; Leviatã: 12 → 29. As outras 61 mantêm o dano da tabela da Etapa 3.
+- As 63 linhas de dano antigo → atual estão em [`ETAPAS/ETAPA3_DANO_ESPADAS.md`](ETAPAS/ETAPA3_DANO_ESPADAS.md). Mjölnir: 13 → 30; Leviatã: 12 → 29. Habilidades agora aplicam 80% do dano definido, com limite ligado ao dano-base de cada arma (incluindo armas modificadas).
 - As duas armas divinas não têm receita e ficam no criativo. As quatro receitas do Evocador foram removidas; conjuntos OP são obtidos dos chefes.
 - Receitas de 28 armas foram ajustadas/removidas: Nether Star caiu de 46 para 21 receitas e netherite de 43 para 20. Os itens abaixo são os ingredientes (sem contar a própria arma).
 
@@ -99,7 +100,8 @@ O sistema de conjunto usa `afterEvents.entityHurt` e cura somente o excesso acim
 - Lore revisada em 63 armas e 188 peças de armadura; 15 materiais/selos receberam descrições. Nomes seguem a cor de raridade, e `pt_BR.lang`/`en_US.lang` têm chaves para os itens e mensagens.
 - Grupos criativos: armas, armas divinas, comuns, fortes, Apocalipse, chefe, ADM, prismáticas e materiais/selos.
 - Guia removido a pedido: item, receita, entrega, telas, ícone e traduções.
-- Versão 7.11.4 nos dois manifests. O `.mcaddon` contém os dois `.mcpack` com `manifest.json` na raiz. As texturas de armas, armaduras, itens e chefes foram restauradas às imagens originais para preservar a renderização.
+- Dano de habilidade das armas aumentado e progressão de vida dos chefes reforçada; mensagens grandes de troca de poder removidas da tela central.
+- Versão 7.11.5 nos dois manifests para forçar atualização do cache do Bedrock. O `.mcaddon` contém os dois `.mcpack` com `manifest.json` na raiz.
 
 ## Arquivos alterados e validação pendente
 

@@ -16,13 +16,13 @@ Todos já carregam os ossos `armorHead`, `armorBody`, `armorRightArm`, `armorLef
 
 | Chefe | Vida anterior | Vida atual | Ataque atual | Conjunto dropado |
 |---|---:|---:|---:|---|
-| Arquimago Evocador | 1450 | 700 | 24 | Evocador de Batalha |
-| Sentinela do Túmulo | 2400 | 850 | 34 | Sentinela do Túmulo |
-| Herói Caído | 3800 | 1000 | 46 | Herói |
-| Senhor das Trevas | 5800 | 500 | 62 | Senhor das Trevas |
-| Malenia | 9000 | 1500 | 82 | Malenia |
+| Arquimago Evocador | 1450 | 1200 | 24 | Evocador de Batalha |
+| Sentinela do Túmulo | 2400 | 1600 | 34 | Sentinela do Túmulo |
+| Herói Caído | 3800 | 1800 | 46 | Herói |
+| Senhor das Trevas | 5800 | 1200 | 62 | Senhor das Trevas |
+| Malenia | 9000 | 2800 | 82 | Malenia |
 
-O Senhor das Trevas recebe poucos pontos de vida por especificação, mas conserva o maior dano e resistência a fases entre os chefes anteriores a Malenia.
+As vidas foram reforçadas em 7.11.5 para que o aumento de dano das armas não encurte demais as lutas; as curas percentuais das fases permanecem proporcionais.
 
 ## IA e fases
 
