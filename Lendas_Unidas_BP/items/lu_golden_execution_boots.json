@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_golden_execution_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_golden_execution_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:golden_execution_boots"
       },

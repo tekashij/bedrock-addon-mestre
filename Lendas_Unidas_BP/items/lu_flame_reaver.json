@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_flame_reaver",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_flame_reaver"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:flame_reaver"
       },

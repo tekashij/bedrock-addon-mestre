@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_legionnaire_warlock_axe",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_legionnaire_warlock_axe"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:legionnaire_warlock_axe"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_forgotten_trace_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_forgotten_trace_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:forgotten_trace_leggings"
       },

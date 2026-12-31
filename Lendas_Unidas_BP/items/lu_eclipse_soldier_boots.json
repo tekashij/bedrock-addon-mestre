@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_eclipse_soldier_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_eclipse_soldier_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:eclipse_soldier_boots"
       },

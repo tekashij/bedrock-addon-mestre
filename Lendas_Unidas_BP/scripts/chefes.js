@@ -35,20 +35,6 @@ const fxChefe = (u, el, tipo, pos) => {
   try { u.dimension.spawnParticle(`lu:boss_${tipo}`, pos); }
   catch { fx(u.dimension, el, "burst", pos); }
 };
-const avisoChefe = (u, fase) => {
-  tentar("aviso chefe", () => {
-    somChefe(u, "hit", 0.5);
-    for (const p of u.dimension.getPlayers({ location: u.location, maxDistance: 32 })) {
-      try {
-        p.onScreenDisplay?.setTitle(
-          { translate: `entity.${u.typeId}.name` },
-          { subtitle: { translate: "lu.message.phase_label", with: [String(fase)] }, fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 }
-        );
-      }
-      catch { world.sendMessage({ translate: "lu.message.phase_warning" }); }
-    }
-  });
-};
 const som = (dim, id, pos, volume = 1, pitch = 1) => { try { dim.playSound(id, pos, { volume, pitch }); } catch { /* bloco não carregado */ } };
 function somChefe(u, tipo, volume = 1) {
   const chefe = SOM_CHEFE[u.typeId];
@@ -558,7 +544,6 @@ system.runInterval(() => {
       if (fase > est.fase) {
         est.fase = fase; est.t = system.currentTick + 50; est.n = 0;
         anima("rugido"); efeito(u, "resistance", 40, 3); efeito(u, "slowness", 40, 6);
-        avisoChefe(u, fase);
         if (u.typeId === "lu:chefe_valquiria") {
           efeito(u, "strength", 200, 2);
           efeito(u, "speed", 200, 1);
@@ -567,8 +552,6 @@ system.runInterval(() => {
         }
         som(u.dimension, `lu.${c.el}.cast`, u.location, 2, 0.6);
         depois(14, () => vivo(u) && golpe(u, c.el, { ...u.location }, 7, 6, (x) => { const d = plano(u.location, x.location); empurra(x, d.x * 2.5, d.z * 2.5, 0.6); }));
-        const fala = c.falas[fase - 2];
-        if (fala) world.sendMessage({ translate: `lu.boss.phase.${SOM_CHEFE[u.typeId]}.${fase}` });
         if (fase === 3) depois(30, () => { if (vivo(u)) curar(u, (v?.effectiveMax ?? 0) * 0.2); });
         return;
       }
@@ -714,14 +697,11 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource }) => tenta
   const solta = (id, n = 1) => tentar("solta " + id, () => dim.spawnItem(new ItemStack(id, n), alto(pos, 0.5)));
   if (c) {
     somChefe(e, "death", 1.3);
-    for (const p of dim.getPlayers({ location: pos, maxDistance: 32 })) {
-      tentar("título de vitória", () => p.onScreenDisplay.setTitle({ translate: "lu.message.boss_defeated" }, { subtitle: { translate: "lu.message.reward_received" }, fadeInDuration: 0, stayDuration: 60, fadeOutDuration: 15 }));
-    }
     for (let i = 0; i < 10; i++) fx(dim, c.el, "burst", roda(pos, i * 0.628, 2.5, 0.5 + (i % 3) * 0.4));
     for (const p of PECAS) solta(`lu:${c.set}_${p}`);
     solta(c.drop ?? c.espada);
     solta("lu:nucleo_lendario", 2);
-    world.sendMessage({ translate: "lu.message.boss_defeated" });
+    world.sendMessage("Um chefe foi derrotado!");
     return;
   }
   // materiais vanilla só caem quando um jogador mata (evita fazenda automática)

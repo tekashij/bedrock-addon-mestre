@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_crucible_knight_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_crucible_knight_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:crucible_knight_helmet"
       },

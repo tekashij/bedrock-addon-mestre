@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_soul_reaper",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_soul_reaper"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:soul_reaper"
       },

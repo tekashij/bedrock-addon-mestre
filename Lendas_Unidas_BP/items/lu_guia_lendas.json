@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_guia_lendas",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_guia_lendas"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:guia_lendas"
       },

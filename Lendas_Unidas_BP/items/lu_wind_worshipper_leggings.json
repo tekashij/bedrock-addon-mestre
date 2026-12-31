@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_wind_worshipper_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_wind_worshipper_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:wind_worshipper_leggings"
       },

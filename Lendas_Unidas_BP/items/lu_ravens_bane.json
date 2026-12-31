@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ravens_bane",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ravens_bane"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ravens_bane"
       },

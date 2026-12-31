@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_garra_sombria",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_garra_sombria"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:garra_sombria"
       },

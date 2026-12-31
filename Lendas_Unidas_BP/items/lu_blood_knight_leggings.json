@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_blood_knight_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_blood_knight_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:blood_knight_leggings"
       },

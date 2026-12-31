@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_bulwark",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_bulwark"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:bulwark"
       },

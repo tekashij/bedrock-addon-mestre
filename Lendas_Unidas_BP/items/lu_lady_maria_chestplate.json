@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lady_maria_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lady_maria_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lady_maria_chestplate"
       },

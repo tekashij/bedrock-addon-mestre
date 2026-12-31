@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_crucible_knight_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_crucible_knight_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:crucible_knight_chestplate"
       },

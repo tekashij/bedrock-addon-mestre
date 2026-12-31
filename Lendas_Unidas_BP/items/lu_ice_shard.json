@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ice_shard",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ice_shard"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ice_shard"
       },

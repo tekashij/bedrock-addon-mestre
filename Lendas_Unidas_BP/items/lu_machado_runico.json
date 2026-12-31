@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_machado_runico",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_machado_runico"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:machado_runico"
       },

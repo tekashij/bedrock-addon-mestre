@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_excalibur",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_excalibur"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:excalibur"
       },

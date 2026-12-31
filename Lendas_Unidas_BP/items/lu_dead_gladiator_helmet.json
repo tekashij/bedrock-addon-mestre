@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dead_gladiator_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dead_gladiator_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dead_gladiator_helmet"
       },

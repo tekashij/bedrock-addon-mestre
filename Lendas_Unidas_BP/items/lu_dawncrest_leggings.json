@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dawncrest_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dawncrest_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dawncrest_leggings"
       },

@@ -542,29 +542,29 @@ function gastar(p, custo) {
 
 async function abrirGuia(p) {
   const capitulos = [
-    ["lu.guide.chapter.armor", "lu.guide.page.armor"],
-    ["lu.guide.chapter.weapons", "lu.guide.page.weapons"],
-    ["lu.guide.chapter.bosses", "lu.guide.page.bosses"],
-    ["lu.guide.chapter.seals", "lu.guide.page.seals"],
-    ["lu.guide.chapter.recipes", "lu.guide.page.recipes"]
+    ["Armaduras", "Comuns: 9 golpes de dano 20. Fortes: 15; Chifres Dourados: 17. Armaduras de chefe: 25. Apocalipse: 27. ADM e Prismáticas só no criativo; Prismáticas exigem o conjunto completo."],
+    ["Armas", "Equipe uma arma para ver dano e habilidade na barra. Agache para alternar habilidades quando houver mais de uma; respeite o tempo de recarga."],
+    ["Chefes", "Os cinco chefes têm três fases. Malenia é a luta mais difícil. Chefes próximos batalham entre si; jogadores atraem a atenção ao causar dano."],
+    ["Selos", "Cada selo invoca seu chefe e é consumido no modo sobrevivência. Prepare arena, armadura, comida e aliados antes de usar."],
+    ["Receitas", "Consulte receitas na mesa de trabalho. Fragmentos elementais, essência sombria e núcleo lendário são usados em forjas; materiais perigosos vêm de criaturas e chefes."]
   ];
   try {
     const menu = new ActionFormData()
-      .title({ translate: "lu.guide.title" })
-      .body({ translate: "lu.guide.body" })
-      .button({ translate: capitulos[0][0] })
-      .button({ translate: capitulos[1][0] })
-      .button({ translate: capitulos[2][0] })
-      .button({ translate: capitulos[3][0] })
-      .button({ translate: capitulos[4][0] });
+      .title("Guia de Lendas Unidas")
+      .body("Escolha um capítulo para consultar.")
+      .button(capitulos[0][0])
+      .button(capitulos[1][0])
+      .button(capitulos[2][0])
+      .button(capitulos[3][0])
+      .button(capitulos[4][0]);
     const resposta = await menu.show(p);
     if (resposta.canceled || resposta.selection === undefined) return;
     const [titulo, texto] = capitulos[resposta.selection];
     const pagina = new MessageFormData()
-      .title({ translate: titulo })
-      .body({ translate: texto })
-      .button1({ translate: "lu.guide.back" })
-      .button2({ translate: "lu.guide.close" });
+      .title(titulo)
+      .body(texto)
+      .button1("Voltar aos capítulos")
+      .button2("Fechar");
     const acao = await pagina.show(p);
     if (!acao.canceled && acao.selection === 0) await abrirGuia(p);
   } catch (erro) {
@@ -600,7 +600,7 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
     const restante = inventario.addItem(new ItemStack("lu:guia_lendas", 1));
     if (restante) player.dimension.spawnItem(restante, player.location);
     player.setDynamicProperty("lu:guia_entregue", true);
-    player.sendMessage({ translate: "lu.message.guide_received" });
+    player.sendMessage("Você recebeu o Guia de Lendas Unidas.");
   }));
 });
 

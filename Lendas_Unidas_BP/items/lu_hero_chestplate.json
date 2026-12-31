@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_hero_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_hero_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:hero_chestplate"
       },

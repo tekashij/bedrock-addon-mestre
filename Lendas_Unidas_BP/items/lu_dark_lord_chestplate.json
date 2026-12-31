@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dark_lord_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dark_lord_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dark_lord_chestplate"
       },

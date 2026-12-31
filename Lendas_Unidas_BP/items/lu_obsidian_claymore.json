@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_obsidian_claymore",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_obsidian_claymore"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:obsidian_claymore"
       },

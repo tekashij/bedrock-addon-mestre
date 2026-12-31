@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_redeemer_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_redeemer_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:redeemer_leggings"
       },

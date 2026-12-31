@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_flesh_of_the_feaster_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_flesh_of_the_feaster_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:flesh_of_the_feaster_helmet"
       },

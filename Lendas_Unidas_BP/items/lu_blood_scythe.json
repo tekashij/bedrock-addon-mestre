@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_blood_scythe",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_blood_scythe"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:blood_scythe"
       },

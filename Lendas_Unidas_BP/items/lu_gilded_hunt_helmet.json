@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_gilded_hunt_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_gilded_hunt_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:gilded_hunt_helmet"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_golden_execution_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_golden_execution_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:golden_execution_chestplate"
       },

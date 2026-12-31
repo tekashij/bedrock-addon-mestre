@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_meowmere",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_meowmere"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:meowmere"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_draconic_splitter",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_draconic_splitter"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:draconic_splitter"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_white_lily_staff",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_white_lily_staff"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:white_lily_staff"
       },

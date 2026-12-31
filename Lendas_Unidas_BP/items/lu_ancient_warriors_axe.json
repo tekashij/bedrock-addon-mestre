@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ancient_warriors_axe",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ancient_warriors_axe"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ancient_warriors_axe"
       },

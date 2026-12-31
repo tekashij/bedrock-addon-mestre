@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dawncrest_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dawncrest_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dawncrest_helmet"
       },

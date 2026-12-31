@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_nature_spear",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_nature_spear"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:nature_spear"
       },

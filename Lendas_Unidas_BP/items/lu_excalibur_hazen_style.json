@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_excalibur_hazen_style",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_excalibur_hazen_style"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:excalibur_hazen_style"
       },

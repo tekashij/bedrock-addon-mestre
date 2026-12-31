@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_prismatic_knight_nature_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_prismatic_knight_nature_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:prismatic_knight_nature_chestplate"
       },

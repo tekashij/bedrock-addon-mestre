@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_sunset_wings_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_sunset_wings_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:sunset_wings_helmet"
       },

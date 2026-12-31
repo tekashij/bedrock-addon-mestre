@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_malenia_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_malenia_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:malenia_boots"
       },

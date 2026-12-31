@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_hemalite_shard",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_hemalite_shard"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:hemalite_shard"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_war_flaming_lance",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_war_flaming_lance"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:war_flaming_lance"
       },

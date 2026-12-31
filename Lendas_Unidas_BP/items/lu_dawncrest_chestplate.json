@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dawncrest_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dawncrest_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dawncrest_chestplate"
       },

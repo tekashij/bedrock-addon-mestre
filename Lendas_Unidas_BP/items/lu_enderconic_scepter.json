@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_enderconic_scepter",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_enderconic_scepter"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:enderconic_scepter"
       },

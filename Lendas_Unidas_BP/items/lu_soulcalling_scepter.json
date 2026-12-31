@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_soulcalling_scepter",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_soulcalling_scepter"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:soulcalling_scepter"
       },

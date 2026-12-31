@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ice_hammer",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ice_hammer"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ice_hammer"
       },

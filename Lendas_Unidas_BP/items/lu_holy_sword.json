@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_holy_sword",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_holy_sword"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:holy_sword"
       },

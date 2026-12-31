@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_cloudsong",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_cloudsong"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:cloudsong"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_voltite_shard",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_voltite_shard"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:voltite_shard"
       },

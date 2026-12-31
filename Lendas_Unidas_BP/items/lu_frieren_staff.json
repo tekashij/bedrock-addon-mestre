@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_frieren_staff",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_frieren_staff"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:frieren_staff"
       },

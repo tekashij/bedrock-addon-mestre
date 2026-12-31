@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_twinned_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_twinned_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:twinned_boots"
       },

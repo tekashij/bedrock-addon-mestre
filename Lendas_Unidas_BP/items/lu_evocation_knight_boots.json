@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_evocation_knight_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_evocation_knight_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:evocation_knight_boots"
       },

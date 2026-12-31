@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_evocation_knight_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_evocation_knight_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:evocation_knight_chestplate"
       },

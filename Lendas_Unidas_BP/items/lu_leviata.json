@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_leviata",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_leviata"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:leviata"
       },

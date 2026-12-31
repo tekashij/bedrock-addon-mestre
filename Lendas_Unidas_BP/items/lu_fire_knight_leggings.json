@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_fire_knight_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_fire_knight_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:fire_knight_leggings"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lamina_sentinela",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lamina_sentinela"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lamina_sentinela"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lady_maria_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lady_maria_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lady_maria_leggings"
       },

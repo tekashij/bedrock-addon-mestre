@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lamina_senhor",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lamina_senhor"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lamina_senhor"
       },

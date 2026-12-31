@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_thoridal",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_thoridal"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:thoridal"
       },

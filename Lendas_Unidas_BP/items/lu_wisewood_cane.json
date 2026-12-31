@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_wisewood_cane",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_wisewood_cane"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:wisewood_cane"
       },

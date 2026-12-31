@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_mjolnir",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_mjolnir"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:mjolnir"
       },

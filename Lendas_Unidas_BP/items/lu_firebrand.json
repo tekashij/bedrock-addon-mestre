@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_firebrand",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_firebrand"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:firebrand"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_blossom_of_the_enchantress",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_blossom_of_the_enchantress"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:blossom_of_the_enchantress"
       },

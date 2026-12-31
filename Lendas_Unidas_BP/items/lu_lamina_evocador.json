@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lamina_evocador",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lamina_evocador"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lamina_evocador"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_blood_knight_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_blood_knight_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:blood_knight_chestplate"
       },

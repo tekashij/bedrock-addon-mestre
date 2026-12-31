@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_nights_edge",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_nights_edge"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:nights_edge"
       },

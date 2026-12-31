@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_grave_sentinel_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_grave_sentinel_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:grave_sentinel_helmet"
       },

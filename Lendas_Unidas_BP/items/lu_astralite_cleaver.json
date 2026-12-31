@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_astralite_cleaver",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_astralite_cleaver"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:astralite_cleaver"
       },

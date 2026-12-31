@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_evening_ghost_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_evening_ghost_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:evening_ghost_chestplate"
       },

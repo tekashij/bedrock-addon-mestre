@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_frostburn_dagger",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_frostburn_dagger"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:frostburn_dagger"
       },

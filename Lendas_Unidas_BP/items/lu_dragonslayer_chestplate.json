@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_dragonslayer_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_dragonslayer_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:dragonslayer_chestplate"
       },

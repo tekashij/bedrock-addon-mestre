@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_nucleo_lendario",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_nucleo_lendario"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:nucleo_lendario"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_o_fortuna",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_o_fortuna"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:o_fortuna"
       },

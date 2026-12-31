@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_beongae",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_beongae"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:beongae"
       },

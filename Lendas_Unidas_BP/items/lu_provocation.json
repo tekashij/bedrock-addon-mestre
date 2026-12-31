@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_provocation",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_provocation"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:provocation"
       },

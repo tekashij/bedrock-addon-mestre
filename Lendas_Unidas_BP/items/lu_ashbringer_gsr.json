@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ashbringer_gsr",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ashbringer_gsr"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ashbringer_gsr"
       },

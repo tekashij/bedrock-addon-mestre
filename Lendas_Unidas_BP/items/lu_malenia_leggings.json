@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_malenia_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_malenia_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:malenia_leggings"
       },

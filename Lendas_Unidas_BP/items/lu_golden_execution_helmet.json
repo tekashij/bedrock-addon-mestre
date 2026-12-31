@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_golden_execution_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_golden_execution_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:golden_execution_helmet"
       },

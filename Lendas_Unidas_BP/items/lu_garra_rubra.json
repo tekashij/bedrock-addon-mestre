@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_garra_rubra",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_garra_rubra"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:garra_rubra"
       },

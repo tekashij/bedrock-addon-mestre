@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_wandering_wizard_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_wandering_wizard_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:wandering_wizard_boots"
       },

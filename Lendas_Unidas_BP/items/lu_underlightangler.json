@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_underlightangler",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_underlightangler"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:underlightangler"
       },

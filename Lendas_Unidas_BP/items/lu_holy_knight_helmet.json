@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_holy_knight_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_holy_knight_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:holy_knight_helmet"
       },

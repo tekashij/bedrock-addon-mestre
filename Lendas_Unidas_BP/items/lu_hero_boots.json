@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_hero_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_hero_boots"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:hero_boots"
       },

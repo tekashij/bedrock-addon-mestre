@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_prismatic_knight_holy_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_prismatic_knight_holy_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:prismatic_knight_holy_helmet"
       },

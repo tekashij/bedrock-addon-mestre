@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_silver_knight_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_silver_knight_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:silver_knight_leggings"
       },

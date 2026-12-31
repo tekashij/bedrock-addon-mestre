@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_spectrum",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_spectrum"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:spectrum"
       },

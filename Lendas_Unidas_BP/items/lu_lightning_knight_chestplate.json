@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_lightning_knight_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_lightning_knight_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:lightning_knight_chestplate"
       },

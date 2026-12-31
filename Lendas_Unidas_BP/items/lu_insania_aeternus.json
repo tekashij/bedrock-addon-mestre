@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_insania_aeternus",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_insania_aeternus"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:insania_aeternus"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_hammush",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_hammush"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:hammush"
       },

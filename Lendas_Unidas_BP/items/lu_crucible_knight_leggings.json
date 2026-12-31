@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_crucible_knight_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_crucible_knight_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:crucible_knight_leggings"
       },

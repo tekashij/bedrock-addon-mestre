@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_nature_knight_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_nature_knight_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:nature_knight_chestplate"
       },

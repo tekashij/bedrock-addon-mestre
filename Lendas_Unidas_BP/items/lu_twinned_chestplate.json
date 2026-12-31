@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_twinned_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_twinned_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:twinned_chestplate"
       },

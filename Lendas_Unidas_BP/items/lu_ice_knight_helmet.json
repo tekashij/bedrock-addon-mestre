@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ice_knight_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ice_knight_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ice_knight_helmet"
       },

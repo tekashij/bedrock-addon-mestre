@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_hero_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_hero_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:hero_leggings"
       },

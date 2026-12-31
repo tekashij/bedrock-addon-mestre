@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_evening_ghost_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_evening_ghost_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:evening_ghost_leggings"
       },

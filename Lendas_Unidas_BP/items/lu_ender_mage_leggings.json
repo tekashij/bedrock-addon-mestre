@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_ender_mage_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_ender_mage_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:ender_mage_leggings"
       },

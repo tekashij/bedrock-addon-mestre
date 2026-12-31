@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_devastator",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_devastator"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:devastator"
       },

@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_libram",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_libram"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:libram"
       },

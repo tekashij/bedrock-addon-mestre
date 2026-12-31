@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_spark_of_dawn_chestplate",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_spark_of_dawn_chestplate"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:spark_of_dawn_chestplate"
       },

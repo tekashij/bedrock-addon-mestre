@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_selo_senhor",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_selo_senhor"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:selo_senhor"
       },

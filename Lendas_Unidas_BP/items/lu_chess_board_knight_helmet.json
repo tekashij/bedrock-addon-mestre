@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_chess_board_knight_helmet",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_chess_board_knight_helmet"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:chess_board_knight_helmet"
       },

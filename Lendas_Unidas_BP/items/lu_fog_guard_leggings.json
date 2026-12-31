@@ -9,7 +9,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "lu_fog_guard_leggings",
+      "minecraft:icon": {
+        "textures": {
+          "default": "lu_fog_guard_leggings"
+        }
+      },
       "minecraft:display_name": {
         "value": "item.lu:fog_guard_leggings"
       },
